@@ -1,4 +1,4 @@
-export type GamePhase = 'ready' | 'playing' | 'paused' | 'victory' | 'defeat';
+export type GamePhase = 'ready' | 'playing' | 'paused' | 'destroying' | 'victory' | 'defeat';
 export type Team = 'blue' | 'red';
 
 export interface InputFrame {
@@ -82,6 +82,7 @@ export type GameEvent =
   | { type: 'EliteHit'; id: string; hp: number }
   | { type: 'EliteDefeated'; id: string; x: number; z: number }
   | { type: 'TankFired' }
+  | { type: 'TankDestroyed' }
   | { type: 'CannonLost'; count: number; remaining: number }
   | { type: 'GameEnded'; result: 'victory' | 'defeat' };
 

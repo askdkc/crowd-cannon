@@ -1,4 +1,5 @@
 import { balance } from '../game/balance';
+import type { GamePhase } from '../game/types';
 import type { Simulation } from '../game/Simulation';
 import type { Input } from './Input';
 
@@ -34,19 +35,19 @@ export class GameLoop {
       if (!this.running) return;
       const dt = Math.min((now - this.last) / 1000, 0.1);
       this.last = now;
-      if (this.simulation.phase === 'playing') {
+      if (!document.hidden && (this.simulation.phase === 'playing' || this.simulation.phase === 'destroying')) {
         this.accumulator += dt;
         let steps = 0;
         while (this.accumulator >= STEP && steps < MAX_STEPS_PER_FRAME) {
-          const before = this.simulation.phase;
+          const before: GamePhase = this.simulation.phase;
           const frameInput = this.input.sample();
           this.simulation.step(STEP, frameInput);
           this.input.setTarget(this.simulation.playerTargetX);
           this.accumulator -= STEP;
           steps++;
-          if (this.simulation.phase !== 'playing') {
+          if (before !== this.simulation.phase) {
             this.accumulator = 0;
-            if (before !== this.simulation.phase) this.hooks.onPhaseChanged();
+            this.hooks.onPhaseChanged();
             break;
           }
         }

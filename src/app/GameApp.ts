@@ -69,9 +69,8 @@ export class GameApp {
     window.addEventListener('resize', () => {
       this.input.worldPerPixel = this.renderer.worldPerPixel();
     });
-    this.audio.onStateChange = () => this.hud.setMuted(this.audio.muted || !this.audio.running);
     this.audio.unlock();
-    this.hud.setMuted(this.audio.muted || !this.audio.running);
+    this.hud.setMuted(this.audio.muted);
     this.hud.showPhase('ready');
     this.syncMusic();
     const unlockTitle = (event: Event) => {
@@ -123,7 +122,7 @@ export class GameApp {
       },
       onTogglePause: () => this.togglePause(),
       onToggleMute: () => {
-        const mute = this.audio.running && !this.audio.muted;
+        const mute = !this.audio.muted;
         if (!mute) this.audio.unlock();
         this.audio.setMuted(mute);
         this.hud.setMuted(this.audio.muted);
@@ -193,7 +192,7 @@ export class GameApp {
     this.view.update(
       sim,
       sim.phase === 'playing' ? alpha : 1,
-      sim.phase === 'playing' ? Math.min(0.08, interval / 1000) : 0,
+      sim.phase === 'playing' || sim.phase === 'destroying' ? Math.min(0.08, interval / 1000) : 0,
     );
     const t1 = performance.now();
 
@@ -242,6 +241,10 @@ export class GameApp {
         case 'EliteDefeated':
           this.audio.wallBreak();
           break;
+        case 'TankDestroyed':
+          this.audio.tankExplosion();
+          this.hud.showPhase('destroying');
+          break;
         case 'TankFired':
           this.audio.tankFired();
           break;
@@ -260,7 +263,7 @@ export class GameApp {
     if (sim.phase === 'playing' || sim.phase === 'paused') {
       this.hud.setSnapshot(sim.snapshot());
     }
-    this.renderer.render(alpha, sim.playerX);
+    this.renderer.render(alpha, sim.playerX, sim.destructionTime);
 
     // FPS / adaptive quality with hysteresis.
     const frameMs = t1 - t0;
@@ -296,7 +299,7 @@ export class GameApp {
       stepTicks: (n: number) => {
         const dt = 1 / balance.simulationHz;
         for (let i = 0; i < n; i++) {
-          if (this.simulation.phase !== 'playing') break;
+          if (this.simulation.phase !== 'playing' && this.simulation.phase !== 'destroying') break;
           this.simulation.step(dt, { targetX: this.simulation.playerTargetX, moveAxis: 0 });
         }
       },
@@ -372,19 +375,16 @@ export class GameApp {
       case 'victory': {
         sim.walls[0].hp = 0;
         sim.walls[0].status = 'destroyed';
-        sim.cannonCount = 8;
+        sim.cannonCount = 216;
+        sim.lanes[1].collected = 2;
+        sim.walls[1].hp = 0;
+        sim.walls[1].status = 'destroyed';
         for (const e of sim.elites) {
           e.alive = false;
           e.hp = 0;
         }
         for (let i = 0; i < sim.units.size; i++)
           if (sim.units.get(i) && sim.units.team[i] === 1) sim.units.kill(i);
-        if (name === 'boss') {
-          sim.cannonCount = 216;
-          sim.lanes[1].collected = 2;
-          sim.walls[1].hp = 0;
-          sim.walls[1].status = 'destroyed';
-        }
         sim.elapsed = bridge01.waves[0].to + 1;
         sim.playerX = sim.playerTargetX = 0;
         this.input.setTarget(0);

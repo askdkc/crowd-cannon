@@ -76,12 +76,15 @@ export class Renderer {
     this.camera.updateProjectionMatrix();
   };
 
-  render(alpha: number, cameraFollowX: number): void {
+  render(alpha: number, cameraFollowX: number, destructionTime = 0): void {
     if (!this.supported || this.disposed) return;
     // Weak follow of the formation: 25% of player X, smoothed.
     const targetX = 1.65 + cameraFollowX * 0.5;
     this.camera.position.x += (targetX - this.camera.position.x) * (0.05 + alpha * 0.05);
-    this.camera.lookAt(cameraFollowX * 0.1, 0, -10);
+    const focus = THREE.MathUtils.smoothstep(destructionTime, 0, 1.0);
+    this.camera.position.y = 12.5 - focus * 2.2;
+    this.camera.position.z = 11 - focus * 4.0;
+    this.camera.lookAt(cameraFollowX * 0.1 * (1 - focus), focus * 1.4, -10 - focus * 4);
     this.gl.render(this.scene, this.camera);
   }
 

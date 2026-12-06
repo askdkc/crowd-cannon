@@ -155,6 +155,7 @@ export class Simulation {
   phase: GamePhase = 'ready';
   tick = 0;
   elapsed = 0;
+  destructionTime = 0;
 
   private rng: Rng;
   readonly units = new UnitPool();
@@ -193,6 +194,7 @@ export class Simulation {
     this.phase = 'ready';
     this.tick = 0;
     this.elapsed = 0;
+    this.destructionTime = 0;
     this.units.clear();
     this.playerX = stage.player.x;
     this.playerTargetX = stage.player.x;
@@ -273,6 +275,11 @@ export class Simulation {
 
   // One fixed tick. Order follows PLAN section 7.4.
   step(dt: number, input: InputFrame): void {
+    if (this.phase === 'destroying') {
+      this.destructionTime = Math.min(balance.boss.destructionDuration, this.destructionTime + dt);
+      if (this.destructionTime >= balance.boss.destructionDuration) this.finishVictory();
+      return;
+    }
     if (this.phase !== 'playing') return;
     this.tick++;
     this.elapsed += dt;
@@ -513,13 +520,13 @@ export class Simulation {
     if (volley.firedAt === null) {
       if (boss.attackCooldown <= 0) {
         volley.firedAt = this.elapsed;
-        boss.attackCooldown = attack.interval;
+        boss.attackCooldown = boss.hp < boss.maxHp * 0.5 ? attack.rapidInterval : attack.interval;
         this.events.push({ type: 'TankFired' });
       }
       return;
     }
     if (volley.impactAt !== null) {
-      if (this.elapsed - volley.impactAt > 0.28) boss.volley = null;
+      if (this.elapsed - volley.impactAt > attack.impactDuration) boss.volley = null;
       return;
     }
     volley.prevZ = volley.z;
@@ -657,9 +664,20 @@ export class Simulation {
         this.pendingBoss = undefined;
         return;
       }
-      this.phase = 'victory';
-      this.events.push({ type: 'GameEnded', result: 'victory' });
+      if (this.elites.some((e) => e.kind === 'boss')) {
+        this.phase = 'destroying';
+        this.units.clear();
+        this.upgrades = [];
+        this.events.push({ type: 'TankDestroyed' });
+      } else {
+        this.finishVictory();
+      }
     }
+  }
+
+  private finishVictory(): void {
+    this.phase = 'victory';
+    this.events.push({ type: 'GameEnded', result: 'victory' });
   }
 
   snapshot(): GameSnapshot {

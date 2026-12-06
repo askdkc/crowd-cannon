@@ -939,3 +939,7 @@ html[lang='ja'] .intel strong {
 }
 
 [hidden] { display: none !important; }
+
+body[data-phase='destroying'] :is(.battle-bar, .live-count, .field-message) {
+  visibility: hidden;
+}

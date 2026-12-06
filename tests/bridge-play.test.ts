@@ -36,8 +36,8 @@ it.each([1, 2])('tests the full route against regenerating armor with %i gold up
   let gold = 0;
   let firingLane = 0;
   let bossTicks = 0;
-  let incoming = 0;
-  for (let i = 0; i < 60 * 115 && sim.phase === 'playing'; i++) {
+  const fireTimes: number[] = [];
+  for (let i = 0; i < 60 * 115 && (sim.phase === 'playing' || sim.phase === 'destroying'); i++) {
     const boss = sim.elites.find((e) => e.kind === 'boss');
     if (boss) {
       bossTicks++;
@@ -48,16 +48,19 @@ it.each([1, 2])('tests the full route against regenerating armor with %i gold up
     sim.step(dt, { targetX, moveAxis: 0 });
     for (const event of sim.drainEvents()) {
       if (event.type === 'UpgradeCollected' && event.value === 99) gold++;
-      if (event.type === 'TankFired') incoming++;
+      if (event.type === 'TankFired') fireTimes.push(sim.elapsed);
     }
     if (bossTicks >= 60 * 35) break;
   }
   expect(gold).toBe(goldGoal);
-  expect(incoming).toBeGreaterThan(2);
+  const gaps = fireTimes.slice(1).map((time, i) => time - fireTimes[i]);
+  expect(gaps.length).toBeGreaterThan(2);
+  expect(Math.max(...gaps)).toBeLessThan(1.74);
   const boss = sim.elites.find((e) => e.kind === 'boss')!;
   if (goldGoal === 2) {
     expect(sim.phase).toBe('victory');
     expect(boss.hp).toBe(0);
+    expect(Math.min(...gaps)).toBeLessThan(1.42);
   } else {
     expect(boss.hp).toBeGreaterThan(boss.maxHp * 0.95);
     expect(sim.phase).toBe('playing');

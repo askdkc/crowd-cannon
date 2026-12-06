@@ -130,6 +130,12 @@ describe('lifecycle', () => {
     expect(sim2.elites).toHaveLength(3);
     boss.alive = false;
     sim2.checkOutcome();
+    expect(sim2.phase).toBe('destroying');
+    for (let i = 0; i < 120; i++) sim2.step(STEP, idle);
+    expect(sim2.phase).toBe('destroying');
+    expect(sim2.drainEvents().some((e) => e.type === 'GameEnded')).toBe(false);
+    for (let i = 0; i < 90; i++) sim2.step(STEP, idle);
+    expect(sim2.drainEvents().filter((e) => e.type === 'GameEnded')).toEqual([{ type: 'GameEnded', result: 'victory' }]);
     expect(sim2.phase).toBe('victory');
     sim2.reset();
     expect(sim2.elites).toHaveLength(2);

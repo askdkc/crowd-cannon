@@ -18,8 +18,8 @@ export const balance = {
   combat: { blueVsRed: 1, blueVsElite: 1 },
   elite: { speed: 1.25, radius: 0.95, contactZ: -1.2, reachX: 1.6, attackInterval: 0.65, cannonLossPerHit: 1 },
   boss: {
-    width: 10.5, depth: 4.8, muzzleZ: 3.65, shellSpeed: 9, blastRadius: 1.48,
-    interval: 2.65, warning: 0.78, cannonLoss: 24, repairPerSecond: 1200,
+    width: 10.5, depth: 4.8, muzzleZ: 3.65, shellSpeed: 16, blastRadius: 1.48,
+    interval: 1.7, rapidInterval: 1.38, warning: 0.52, impactDuration: 0.18, destructionDuration: 2.8, cannonLoss: 24, repairPerSecond: 1200,
   },
   upgrade: { speed: 4.8, pickupHalfWidth: 1.0, pickupHalfDepth: 0.65 },
   limits: {

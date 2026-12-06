@@ -199,7 +199,7 @@ export class WorldView {
         if (o instanceof THREE.Mesh || o instanceof THREE.Line) o.geometry.dispose();
       });
       group.traverse((o) => {
-        if (o instanceof THREE.Mesh && o.material instanceof THREE.MeshBasicMaterial)
+        if (o instanceof THREE.Mesh && (o.material instanceof THREE.MeshBasicMaterial || o.material instanceof THREE.ShaderMaterial))
           o.material.dispose();
       });
       barTex.dispose();
@@ -332,7 +332,9 @@ export class WorldView {
         entry.bar.visible = false;
         this.effects.debris(elite.x, z, 14);
       }
-      if (entry.dead) {
+      if (entry.dead && entry.attack instanceof SiegeTank) {
+        entry.attack.showDestruction(sim.destructionTime);
+      } else if (entry.dead) {
         // Short fall-over animation; the corpse is removed afterwards.
         entry.deathT += dt;
         if (elite.kind === 'ace') entry.group.rotation.x = Math.min(Math.PI / 2, entry.deathT * 2.5);

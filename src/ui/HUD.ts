@@ -78,7 +78,7 @@ export class HUD {
       byId('screen-' + name).classList.toggle('hidden', name !== phase);
     byId('btn-pause').style.visibility = phase === 'playing' ? 'visible' : 'hidden';
     byId('status-text').textContent = localText(
-      phase === 'ready' ? 'System ready' : phase === 'playing' ? 'Mission active' : phase,
+      phase === 'ready' ? 'System ready' : (phase === 'playing' || phase === 'destroying') ? 'Mission active' : phase,
     );
     if ((phase === 'victory' || phase === 'defeat') && stats) {
       byId(phase + '-stats').textContent = missionStats(stats.redDefeated, stats.pickups);

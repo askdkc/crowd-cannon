@@ -9,12 +9,6 @@ export class Audio {
   private lastShot = 0;
   private music?: BattleMusic;
 
-  get running(): boolean {
-    return this.ctx?.state === 'running';
-  }
-
-  onStateChange?: () => void;
-
   unlock(): void {
     if (this.ctx) {
       if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => {});
@@ -24,7 +18,6 @@ export class Audio {
       const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!Ctor) return;
       this.ctx = new Ctor();
-      this.ctx.onstatechange = () => this.onStateChange?.();
       this.master = this.ctx.createGain();
       this.master.gain.value = this.muted ? 0 : 0.5;
       this.master.connect(this.ctx.destination);
@@ -75,6 +68,11 @@ export class Audio {
   tankFired(): void {
     this.noise(0.19, 0.16);
     this.blip(66, 0.24, 'triangle', 0.29);
+  }
+
+  tankExplosion(): void {
+    this.noise(0.95, 0.40);
+    this.blip(58, 1.1, 'triangle', 0.40);
   }
 
   cannonLost(): void {

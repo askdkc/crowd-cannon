@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { TankExplosion } from './TankExplosion';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { balance } from '../game/balance';
 import type { EliteState } from '../game/types';
@@ -113,6 +114,7 @@ function signal(geo: THREE.BufferGeometry, color: number) {
 export class SiegeTank {
   readonly root = new THREE.Group();
   private hull = tankHull();
+  private explosion?: TankExplosion;
   private lanes = balance.road.laneX.map((x) => {
     const barrel = cannon();
     const height = x === 0 ? 2.53 : 2.01;
@@ -160,7 +162,7 @@ export class SiegeTank {
         lane.shell.position.set(lane.x, THREE.MathUtils.lerp(lane.height, .48, (z - balance.boss.muzzleZ) / path), z);
       }
       if (volley.impactAt !== null) {
-        const fade = Math.min(1, (elapsed - volley.impactAt) / .28);
+        const fade = Math.min(1, (elapsed - volley.impactAt) / balance.boss.impactDuration);
         lane.blast.position.set(lane.x,.11,distance);
         lane.blast.scale.setScalar(.45 + fade * balance.boss.blastRadius);
         lane.blast.material.opacity = 1 - fade;
@@ -168,8 +170,25 @@ export class SiegeTank {
     }
   }
 
+  showDestruction(time: number) {
+    if (!this.explosion) {
+      this.explosion = new TankExplosion();
+      this.root.add(this.explosion.root);
+    }
+    this.explosion.update(time);
+    const collapse = THREE.MathUtils.smoothstep(time, 0.54, 1.45);
+    this.hull.position.y = -0.52 * collapse;
+    this.hull.rotation.z = 0.085 * collapse;
+    if (collapse > 0.6) this.hull.material = materials.eliteDead;
+    for (const lane of this.lanes) {
+      const age = Math.max(0, time - 0.54);
+      lane.barrel.position.set(lane.x * (1 + age * 0.16),
+        Math.max(0.42, lane.height + age * 3.6 - 4.8 * age * age), Math.min(age, 1.4) * 2);
+      lane.barrel.rotation.set(Math.min(age, 1.35) * -0.62, lane.x * Math.min(age, 1.35) * 0.18, 0);
+    }
+  }
+
   defeat() {
-    this.hull.material = materials.eliteDead;
     for (const lane of this.lanes) lane.warning.visible = lane.shell.visible = lane.blast.visible = false;
   }
 }
