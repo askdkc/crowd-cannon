@@ -249,7 +249,8 @@ export class GameApp {
           this.audio.tankFired();
           break;
         case 'CannonLost':
-          this.hud.flashVignette();
+          this.hud.showCannonLoss(ev.count);
+          if (ev.count > 1) this.view.effects.debris(sim.playerX, balance.road.playerZ, 12);
           this.audio.cannonLost();
           break;
         case 'GameEnded':

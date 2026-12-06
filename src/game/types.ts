@@ -101,6 +101,7 @@ export interface GameSnapshot {
   cannonCount: number;
   redAlive: number;
   blueAlive: number;
+  bridgeHealth: number;
   walls: ReadonlyArray<Pick<WallState, 'id' | 'hp' | 'maxHp' | 'status'>>;
   elites: ReadonlyArray<Pick<EliteState, 'kind' | 'id' | 'hp' | 'maxHp' | 'alive'>>;
   lanes: ReadonlyArray<{ id: string; released: boolean; collected: number }>;

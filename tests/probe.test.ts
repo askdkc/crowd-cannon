@@ -16,7 +16,7 @@ it('rewards holding the left lane with reinforcements during the opening ten sec
   expect(snapshot.cannonCount).toBeGreaterThan(1);
 });
 
-it('can recover from leaving the supply lane and reach the siege tank using only blue panels', () => {
+it('loses to an infantry breakthrough after returning to the supply lane for too long', () => {
   const sim = new Simulation();
   sim.start();
   let openingPickups = 0;
@@ -34,6 +34,39 @@ it('can recover from leaving the supply lane and reach the siege tank using only
   }
   expect(goldPickups).toBe(0);
   expect(openingPickups).toBeGreaterThanOrEqual(8);
-  expect(sim.elites.find((e) => e.kind === 'boss')).toMatchObject({ alive: true });
+  expect(sim.bridgeHealth).toBe(0);
+  expect(sim.elites.some((e) => e.kind === 'boss')).toBe(false);
   expect(sim.phase).toBe('defeat');
+});
+
+it('loses the bridge while cannons are still collecting +1s if infantry pass unopposed', () => {
+  const sim = new Simulation();
+  sim.start();
+  for (let i = 0; i < 60 * 25 && sim.phase === 'playing'; i++) {
+    sim.step(1 / 60, { targetX: -3.4, moveAxis: 0 });
+    sim.drainEvents();
+  }
+  expect(sim.cannonCount).toBeGreaterThan(1);
+  expect(sim.bridgeHealth).toBe(0);
+  expect(sim.phase).toBe('defeat');
+});
+
+it('counts each soldier crossing the rear line once, across every lane, and restores defense on retry', () => {
+  const sim = new Simulation();
+  sim.start();
+  sim.units.clear();
+  sim.cannonCount = 200;
+  for (const x of balance.road.laneX) sim.units.spawn(x, balance.defense.lineZ - 0.01, 1, 3);
+  sim.step(1 / 60, { targetX: -3.4, moveAxis: 0 });
+  expect(sim.bridgeHealth).toBe(balance.defense.capacity - 9);
+  sim.step(1 / 60, { targetX: -3.4, moveAxis: 0 });
+  expect(sim.bridgeHealth).toBe(balance.defense.capacity - 9);
+
+  sim.units.spawn(3.4, balance.defense.lineZ, 1, sim.bridgeHealth);
+  sim.step(1 / 60, { targetX: -3.4, moveAxis: 0 });
+  expect(sim.phase).toBe('defeat');
+  expect(sim.cannonCount).toBe(200);
+  expect(sim.stats.redDefeated).toBe(0);
+  sim.start();
+  expect(sim.snapshot().bridgeHealth).toBe(balance.defense.capacity);
 });

@@ -53,14 +53,18 @@ it('raises the ace’s arms before contact and shows the impact on the damage ti
   expect(scene.getObjectByName(elite.id)).toBeUndefined();
 });
 
-it.each([false, true])('fires from a fixed hull and resolves damage when the shell arrives (dodge: %s)', (dodge) => {
+it.each([
+  { squad: 36, dodge: false, remaining: 4 },
+  { squad: 216, dodge: false, remaining: 129 },
+  { squad: 216, dodge: true, remaining: 216 },
+])('resolves a tank shell against $squad cannons at impact (dodge: $dodge)', ({ squad, dodge, remaining }) => {
   const sim = new Simulation();
   sim.start();
   sim.units.clear();
   for (const ace of sim.elites) ace.alive = false;
   sim.elapsed = 30;
   sim.allWavesSpawned = true;
-  sim.cannonCount = 36;
+  sim.cannonCount = squad;
   sim.playerX = sim.playerTargetX = 0;
   const { scene, view } = createBattleView();
   view.syncStage(sim);
@@ -74,7 +78,7 @@ it.each([false, true])('fires from a fixed hull and resolves damage when the she
   expect(volley.firedAt).not.toBeNull();
   expect(volley.lanes).toEqual([startX]);
   expect(volley.z).toBeLessThan(-5);
-  expect(sim.cannonCount).toBe(36);
+  expect(sim.cannonCount).toBe(squad);
   view.update(sim, 1, 1 / 60);
   const hull = scene.getObjectByName('tank-hull')!;
   const size = new THREE.Box3().setFromObject(hull).getSize(new THREE.Vector3());
@@ -82,10 +86,11 @@ it.each([false, true])('fires from a fixed hull and resolves damage when the she
   const muzzleZ = volley.z;
   for (let i = 0; i < 15; i++) step(dodge ? 3.4 : startX);
   expect(volley.z).toBeGreaterThan(muzzleZ);
-  expect(sim.cannonCount).toBe(36);
+  expect(sim.cannonCount).toBe(squad);
   for (let i = 0; i < 90 && volley.impactAt === null; i++) step(dodge ? 3.4 : startX);
   expect(volley.impactAt).not.toBeNull();
-  expect(sim.cannonCount).toBe(dodge ? 36 : 12);
+  expect(sim.cannonCount).toBe(remaining);
+  expect(sim.stats.cannonLosses).toBe(squad - remaining);
   expect(boss.z).toBe(spawnZ);
   view.resetStage();
 });

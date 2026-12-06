@@ -2,6 +2,10 @@ const japanese = navigator.language.startsWith('ja');
 const copy: Record<string, string> = {
   'Crimson Regent': '紅蓮の覇王',
   'Boss health': 'ボスの体力',
+  'Your last cannon was destroyed.': '最後の砲台が破壊されました。',
+  'Bridge defense': '橋の耐久',
+  'Enemy infantry broke through the defense line.': '敵兵の突破で橋の耐久が尽きました。',
+  'Infantry breaking through! Intercept them': '敵兵が防衛線を突破中！ 進路に回って迎撃しよう',
   'Final boss': '最終ボス',
   'Dodge the shells. Keep firing from any lane': '砲弾を横にかわせ！ どのレーンからでも反撃できる',
   'Repairing armor — collect two gold +99 panels': '戦車の装甲が再生中！ 右の「+99」を2回拾って火力を上げよう',
@@ -44,8 +48,8 @@ const copy: Record<string, string> = {
   'Drag left or right': '左右にドラッグ',
   'Pause mission': '一時停止',
   Understood: '閉じる',
-  'Your cannon fires automatically. Break the left barrier and catch the blue panels to grow your squad. Line up with the red-haired aces to take them down.':
-    '砲台は自動で射撃します。まず左の防壁を壊し、流れてくる青いパネルを拾って砲台を増やしましょう。赤髪のエースには、正面に回り込んで集中攻撃を。',
+  'Your cannon fires automatically. Break the left barrier and catch the blue panels to grow your squad. Intercept infantry before they cross the gold line behind you. If bridge defense reaches zero, the mission ends.':
+    '砲台は自動で射撃します。まず左の防壁を壊し、流れてくる青いパネルを拾って砲台を増やしましょう。背後の金色の防衛線を敵兵が越える前に迎撃してください。橋の耐久が0になると敗北です。',
   'Drag to rotate': 'ドラッグで回転',
   'Vanguard / Squad leader': '前衛部隊・隊長',
   'Crimson Legion / Assault ace': '紅蓮軍団・突撃隊長',

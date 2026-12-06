@@ -44,7 +44,7 @@ it.each([1, 2])('tests the full route against regenerating armor with %i gold up
       if (boss.volley?.lanes.includes(firingLane)) firingLane = firingLane === 0 ? -3.4 : 0;
       if (boss.volley?.lanes.includes(firingLane)) firingLane = 3.4;
     }
-    const targetX = sim.elapsed < 10.5 ? -3.4 : gold < goldGoal ? 3.4 : firingLane;
+    const targetX = sim.elapsed < 8 ? -3.4 : sim.elapsed < 15 ? 0 : gold < goldGoal ? 3.4 : firingLane;
     sim.step(dt, { targetX, moveAxis: 0 });
     for (const event of sim.drainEvents()) {
       if (event.type === 'UpgradeCollected' && event.value === 99) gold++;

@@ -1,3 +1,4 @@
+import { balance } from '../game/balance';
 import type { GameSnapshot, GamePhase } from '../game/types';
 import { applyLocale, localText, battleTally, missionStats } from './Locale';
 import { setupGuide } from './FieldGuide';
@@ -18,6 +19,11 @@ export class HUD {
   private cannonCount = byId('cannon-count');
   private muteBtn = byId('btn-mute');
   private message = byId('field-message');
+  private bridgePoints = byId('bridge-points');
+  private bridgeStrength = byId('bridge-strength');
+  private previousHealth: number = balance.defense.capacity;
+  private lastBreach = -Infinity;
+  private lossTimer = 0;
   private lastMessage = '';
   private fieldTally = byId('field-tally');
   private battleName = byId('battle-name');
@@ -73,6 +79,10 @@ export class HUD {
   }
   showPhase(phase: GamePhase, stats?: GameSnapshot['stats']) {
     this.phase = phase;
+    if (phase === 'playing') {
+      byId('squad-loss').hidden = true;
+      byId('red-vignette').classList.remove('on');
+    }
     document.body.dataset.phase = phase;
     for (const name of ['paused', 'victory', 'defeat'])
       byId('screen-' + name).classList.toggle('hidden', name !== phase);
@@ -103,6 +113,17 @@ export class HUD {
     const boss = s.elites.find((enemy) => enemy.kind === 'boss' && enemy.alive);
     this.battleName.textContent = localText(boss ? 'Crimson Regent' : 'Kurohama Bridge');
     this.bossHealth.hidden = !boss;
+    this.bridgeStrength.hidden = !!boss;
+    if (s.bridgeHealth < this.previousHealth) this.lastBreach = s.elapsed;
+    if (s.bridgeHealth > this.previousHealth || s.elapsed < this.lastBreach) this.lastBreach = -Infinity;
+    this.previousHealth = s.bridgeHealth;
+    this.bridgePoints.textContent = s.bridgeHealth + ' / ' + balance.defense.capacity;
+    this.bridgeStrength.classList.toggle('critical', s.bridgeHealth <= balance.defense.capacity / 3);
+    if (s.phase === 'defeat') {
+      byId('defeat-reason').textContent = localText(
+        s.bridgeHealth === 0 ? 'Enemy infantry broke through the defense line.' : 'Your last cannon was destroyed.',
+      );
+    }
     if (boss) {
       this.bossHealth.max = boss.maxHp;
       this.bossHealth.value = boss.hp;
@@ -112,6 +133,7 @@ export class HUD {
     let text: string;
     if (boss && s.lanes[1].collected < 2) text = 'Repairing armor — collect two gold +99 panels';
     else if (boss) text = 'Dodge the shells. Keep firing from any lane';
+    else if (s.elapsed - this.lastBreach < 1.2) text = 'Infantry breaking through! Intercept them';
     else if (!s.lanes[0].released) text = 'Break the left barrier';
     else if (!s.lanes[1].released && s.cannonCount < 18) text = 'Catch the +1 panels on the left';
     else if (!s.lanes[1].released) text = 'Shift right to open the gold lane';
@@ -123,9 +145,16 @@ export class HUD {
       this.message.textContent = localText(text);
     }
   }
-  flashVignette() {
+  showCannonLoss(count: number) {
+    const loss = byId('squad-loss');
+    loss.textContent = '−' + count;
+    loss.hidden = false;
     const el = byId('red-vignette');
     el.classList.add('on');
-    window.setTimeout(() => el.classList.remove('on'), 220);
+    window.clearTimeout(this.lossTimer);
+    this.lossTimer = window.setTimeout(() => {
+      el.classList.remove('on');
+      loss.hidden = true;
+    }, 650);
   }
 }

@@ -57,4 +57,10 @@ export function buildRoad(scene: THREE.Object3D): void {
   dashes.count = k;
   dashes.instanceMatrix.needsUpdate = true;
   scene.add(dashes);
+
+  const defenseLine = new THREE.Mesh(new THREE.PlaneGeometry(width, 0.13),
+    new THREE.MeshBasicMaterial({ color: '#dcc285' }));
+  defenseLine.rotation.x = -Math.PI / 2;
+  defenseLine.position.set(0, 0.02, balance.defense.lineZ);
+  scene.add(defenseLine);
 }

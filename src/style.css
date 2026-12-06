@@ -943,3 +943,18 @@ html[lang='ja'] .intel strong {
 body[data-phase='destroying'] :is(.battle-bar, .live-count, .field-message) {
   visibility: hidden;
 }
+
+#bridge-strength {
+  font: 11px/1.6 var(--mono);
+  color: #bfd5c8;
+}
+#bridge-points {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+#bridge-strength.critical, #squad-loss {
+  color: #ff977c;
+}
+#squad-loss {
+  font: 800 21px var(--display);
+}

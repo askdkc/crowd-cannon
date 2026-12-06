@@ -164,8 +164,9 @@ export class Simulation {
   playerX = 0;
   playerTargetX = 0;
   cannonCount = 0;
+  bridgeHealth: number = balance.defense.capacity;
   private shotAccumulator = 0;
-  private breachAccumulator = 0;
+  private ramAccumulator = 0;
   private hullCooldown = 0;
 
   walls: WallState[] = [];
@@ -199,8 +200,9 @@ export class Simulation {
     this.playerX = stage.player.x;
     this.playerTargetX = stage.player.x;
     this.cannonCount = stage.player.cannonCount;
+    this.bridgeHealth = balance.defense.capacity;
     this.shotAccumulator = 0;
-    this.breachAccumulator = 0;
+    this.ramAccumulator = 0;
     this.hullCooldown = 0;
     this.waveSpawnAccumulator = 0;
     this.allWavesSpawned = false;
@@ -534,7 +536,8 @@ export class Simulation {
     if (volley.z >= balance.road.playerZ) {
       volley.impactAt = this.elapsed;
       if (volley.lanes.some((x) => Math.abs(this.playerX - x) <= attack.blastRadius)) {
-        this.loseCannons(attack.cannonLoss);
+        const losses = Math.max(attack.minCannonLoss, Math.ceil(this.cannonCount * attack.squadDamageFraction));
+        this.loseCannons(losses);
       }
     }
   }
@@ -544,19 +547,22 @@ export class Simulation {
     this.updateElitesAndLosses(STEP);
     const pool = this.units;
     const reachZ = balance.road.playerZ - 0.9;
-    let breached = 0;
+    let rammed = 0;
     for (let i = 0; i < pool.size; i++) {
       if (pool.alive[i] === 0 || pool.team[i] !== 1) continue;
       if (pool.pz[i] >= reachZ && pool.pz[i] <= .45 && Math.abs(pool.px[i] - this.playerX) < 1.4) {
+        rammed += pool.count[i];
         pool.kill(i);
-        breached += 1;
+      } else if (pool.pz[i] >= balance.defense.lineZ) {
+        this.bridgeHealth = Math.max(0, this.bridgeHealth - pool.count[i]);
+        pool.kill(i);
       }
     }
-    if (breached > 0) {
-      this.breachAccumulator += breached;
+    if (rammed > 0) {
+      this.ramAccumulator += rammed;
       const perLoss = balance.cannon.breachHitsPerLoss;
-      if (this.breachAccumulator >= perLoss) {
-        this.breachAccumulator %= perLoss;
+      if (this.ramAccumulator >= perLoss) {
+        this.ramAccumulator %= perLoss;
         this.loseCannons(1);
       }
     }
@@ -642,7 +648,7 @@ export class Simulation {
       if (pool.team[i] === 0 && (pool.age[i] > balance.blue.lifetime || pool.pz[i] < -balance.road.length / 2 - 6)) {
         pool.kill(i);
         this.stats.blueConsumed += 1;
-      } else if (pool.pz[i] > ROAD_HALF * 0 + balance.road.playerZ + 8) {
+      } else if (pool.pz[i] > balance.road.playerZ + 8) {
         pool.kill(i);
       }
     }
@@ -652,7 +658,7 @@ export class Simulation {
   // Exposed for fixtures/tests: evaluates victory/defeat without a full step.
   checkOutcome(): void {
     if (this.phase !== 'playing') return;
-    if (this.cannonCount <= 0) {
+    if (this.cannonCount <= 0 || this.bridgeHealth === 0) {
       this.phase = 'defeat';
       this.events.push({ type: 'GameEnded', result: 'defeat' });
       return;
@@ -689,6 +695,7 @@ export class Simulation {
       cannonCount: this.cannonCount,
       redAlive: this.units.aliveRed,
       blueAlive: this.units.aliveBlue,
+      bridgeHealth: this.bridgeHealth,
       walls: this.walls.map((w) => ({ id: w.id, hp: w.hp, maxHp: w.maxHp, status: w.status })),
       elites: this.elites.map((e) => ({ kind: e.kind, id: e.id, hp: e.hp, maxHp: e.maxHp, alive: e.alive })),
       lanes: this.lanes.map((l) => ({ id: l.id, released: l.released, collected: l.collected })),
