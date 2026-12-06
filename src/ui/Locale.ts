@@ -1,0 +1,99 @@
+const japanese = navigator.language.startsWith('ja');
+const copy: Record<string, string> = {
+  'Crimson Regent': '紅蓮の覇王',
+  'Boss health': 'ボスの体力',
+  'Final boss': '最終ボス',
+  'Dodge the shells. Keep firing from any lane': '砲弾を横にかわせ！ どのレーンからでも反撃できる',
+  'Repairing armor — collect two gold +99 panels': '戦車の装甲が再生中！ 右の「+99」を2回拾って火力を上げよう',
+  'Mission control': '作戦本部',
+  'Field guide': '隊員名鑑',
+  'Sound on': '音声オン',
+  'Sound off': '音声オフ',
+  'Deploy squad': '出撃する',
+  Controls: '操作方法',
+  'Break the barriers. Build your squad.': '防壁を破り、仲間を増やそう。',
+  'Hold the bridge against the Crimson Legion.': '紅蓮軍団を迎え撃ち、黒浜大橋を守り抜け。',
+  Battlefield: '作戦区域',
+  'Kurohama Bridge': '黒浜大橋',
+  'Hostile faction': '敵勢力',
+  'Crimson Legion': '紅蓮軍団',
+  'Game mode': 'ゲームモード',
+  'Single-player defense': 'ひとり用・橋上防衛戦',
+  Squad: '砲台',
+  'Mission paused': '一時停止',
+  'Resume mission': '作戦を再開',
+  'Restart mission': '最初から',
+  'Title screen': 'タイトルへ',
+  'Mission report': '作戦報告',
+  'Bridge secured': '防衛成功',
+  'Bridge overrun': '防衛失敗',
+  'Deploy again': 'もう一度出撃',
+  'Retry mission': '再挑戦',
+  'System ready': '出撃準備完了',
+  'Mission active': '交戦中',
+  paused: '一時停止',
+  victory: '防衛成功',
+  defeat: '防衛失敗',
+  Keyboard: 'キーボード',
+  'Touch supported': 'タッチ操作対応',
+  'Field manual': '作戦マニュアル',
+  'Move squad': '左右に移動',
+  Touch: 'タッチ',
+  Mouse: 'マウス',
+  'Swipe one lane left or right': '横スワイプで1レーン移動',
+  'Drag left or right': '左右にドラッグ',
+  'Pause mission': '一時停止',
+  Understood: '閉じる',
+  'Your cannon fires automatically. Break the left barrier and catch the blue panels to grow your squad. Line up with the red-haired aces to take them down.':
+    '砲台は自動で射撃します。まず左の防壁を壊し、流れてくる青いパネルを拾って砲台を増やしましょう。赤髪のエースには、正面に回り込んで集中攻撃を。',
+  'Drag to rotate': 'ドラッグで回転',
+  'Vanguard / Squad leader': '前衛部隊・隊長',
+  'Crimson Legion / Assault ace': '紅蓮軍団・突撃隊長',
+  'Mica commands the launch rover. Steer her toward a barrier to open a supply lane, then catch its panels to reinforce the formation.':
+    'ミカは前衛部隊の砲手。砲台を左右に操り、防壁を壊して補給路を開く。流れてくるパネルを拾うたびに、新しい砲台が隊列に加わる。',
+  'Rook leads the legion across Kurohama Bridge. His heavy armor absorbs volleys. Move into his lane with a reinforced squad, then pull away before he reaches the rover.':
+    '重装甲をまとい、黒浜大橋へ攻め込むルーク。砲台を増やして正面から集中攻撃し、接近されたら横へかわそう。',
+  'Break the left barrier': '左の防壁を壊そう',
+  'Catch the +1 panels on the left': '左の「+1」で砲台を増やそう',
+  'Shift right to open the gold lane': '右の防壁を壊して金色の補給路を開こう',
+  'Collect two gold +99 panels for the siege tank': '巨大戦車に備えて、金色の「+99」を2回拾おう',
+  'Line up with the enemy aces': '赤髪のエースを正面から狙おう',
+  'Hold the bridge until the last wave passes': '最後の敵部隊をしのごう',
+  '3D rendering unavailable': '3Dを表示できません',
+  'Enable hardware acceleration in your browser to deploy.':
+    'ブラウザーのハードウェアアクセラレーションを有効にしてください。',
+  'Reload game': '再読み込み',
+  'Graphics interrupted': '描画が中断されました',
+  'Reload the mission to reconnect to the GPU.': '再読み込みして作戦をやり直してください。',
+  'Mute sound': 'ミュート',
+  'Enable sound': '音声をオン',
+  'Enter fullscreen': '全画面表示',
+  'Exit fullscreen': '全画面表示を終了',
+  'Close controls': '操作説明を閉じる',
+  'Close field guide': '隊員名鑑を閉じる',
+};
+export const localText = (en: string) => (japanese ? (copy[en] ?? en) : en);
+export function battleTally(aces: number, reds: number) {
+  const count = reds.toLocaleString();
+  return japanese
+    ? 'エース ' + aces + '人 ・ 敵兵 ' + count + '人'
+    : aces + ' aces • ' + count + ' hostiles';
+}
+export function missionStats(enemies: number, pickups: number) {
+  return japanese
+    ? '敵撃破 ' + enemies + '人\n補給パネル ' + pickups + '枚'
+    : enemies + ' hostiles neutralized\n' + pickups + ' reinforcements collected';
+}
+export function applyLocale() {
+  if (!japanese) return;
+  document.documentElement.lang = 'ja';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const value = node.textContent ?? '';
+    const key = value.trim().replace(/\s+/g, ' ');
+    if (copy[key]) node.textContent = value.replace(value.trim(), copy[key]);
+  }
+  document
+    .querySelectorAll('[aria-label]')
+    .forEach((el) => el.setAttribute('aria-label', localText(el.getAttribute('aria-label')!)));
+}
