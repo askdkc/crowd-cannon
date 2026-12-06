@@ -1,5 +1,7 @@
 # Crowd Cannon
 
+<img src="public/art/bridge-vanguard.webp" alt="Crowd Cannon タイトル画像" width="350">
+
 黒浜大橋を舞台に、砲手ミカの部隊で紅蓮軍団を迎え撃つ一人用の3Dブラウザーゲームです。タイトル画面の「Field guide／隊員名鑑」では、ミカと敵のエース・ルークのモデルを回転して確認できます。画面の操作説明はブラウザーの言語設定に合わせて日本語または英語になります。
 
 ## 起動
