@@ -111,7 +111,7 @@ export class HUD {
   setSnapshot(s: GameSnapshot) {
     this.cannonCount.textContent = String(s.cannonCount).padStart(2, '0');
     const boss = s.elites.find((enemy) => enemy.kind === 'boss' && enemy.alive);
-    this.battleName.textContent = localText(boss ? 'Crimson Regent' : 'Kurohama Bridge');
+    this.battleName.textContent = localText(boss ? 'Crimson Regent' : 'Rubicon River Bridge');
     this.bossHealth.hidden = !boss;
     this.bridgeStrength.hidden = !!boss;
     if (s.bridgeHealth < this.previousHealth) this.lastBreach = s.elapsed;

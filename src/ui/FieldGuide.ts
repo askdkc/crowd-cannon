@@ -11,7 +11,7 @@ const profiles = {
   rook: [
     'Rook',
     'Crimson Legion / Assault ace',
-    'Rook leads the legion across Kurohama Bridge. His heavy armor absorbs volleys. Move into his lane with a reinforced squad, then pull away before he reaches the rover.',
+    'Rook leads the legion across Rubicon River Bridge. His heavy armor absorbs volleys. Move into his lane with a reinforced squad, then pull away before he reaches the rover.',
   ],
 };
 

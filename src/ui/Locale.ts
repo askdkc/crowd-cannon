@@ -16,9 +16,10 @@ const copy: Record<string, string> = {
   'Deploy squad': '出撃する',
   Controls: '操作方法',
   'Break the barriers. Build your squad.': '防壁を破り、仲間を増やそう。',
-  'Hold the bridge against the Crimson Legion.': '紅蓮軍団を迎え撃ち、黒浜大橋を守り抜け。',
-  Battlefield: '作戦区域',
-  'Kurohama Bridge': '黒浜大橋',
+  'Hold the bridge against the Crimson Legion.': '紅蓮軍団を迎え撃ち、ルビコン川橋を守り抜け。',
+  'Battle Field': '作戦区域',
+  'Rubicon River': 'ルビコン川',
+  'Rubicon River Bridge': 'ルビコン川橋',
   'Hostile faction': '敵勢力',
   'Crimson Legion': '紅蓮軍団',
   'Game mode': 'ゲームモード',
@@ -55,8 +56,8 @@ const copy: Record<string, string> = {
   'Crimson Legion / Assault ace': '紅蓮軍団・突撃隊長',
   'Mica commands the launch rover. Steer her toward a barrier to open a supply lane, then catch its panels to reinforce the formation.':
     'ミカは前衛部隊の砲手。砲台を左右に操り、防壁を壊して補給路を開く。流れてくるパネルを拾うたびに、新しい砲台が隊列に加わる。',
-  'Rook leads the legion across Kurohama Bridge. His heavy armor absorbs volleys. Move into his lane with a reinforced squad, then pull away before he reaches the rover.':
-    '重装甲をまとい、黒浜大橋へ攻め込むルーク。砲台を増やして正面から集中攻撃し、接近されたら横へかわそう。',
+  'Rook leads the legion across Rubicon River Bridge. His heavy armor absorbs volleys. Move into his lane with a reinforced squad, then pull away before he reaches the rover.':
+    '重装甲をまとい、ルビコン川橋へ攻め込むルーク。砲台を増やして正面から集中攻撃し、接近されたら横へかわそう。',
   'Break the left barrier': '左の防壁を壊そう',
   'Catch the +1 panels on the left': '左の「+1」で砲台を増やそう',
   'Shift right to open the gold lane': '右の防壁を壊して金色の補給路を開こう',
