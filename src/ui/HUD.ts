@@ -131,7 +131,7 @@ export class HUD {
     const aces = s.elites.filter((e) => e.kind === 'ace' && e.alive).length;
     this.fieldTally.textContent = boss ? localText('Final boss') + ' · ' + boss.hp + ' / ' + boss.maxHp : battleTally(aces, s.redAlive);
     let text: string;
-    if (boss && s.lanes[1].collected < 2) text = 'Repairing armor — collect two gold +99 panels';
+    if (boss && s.lanes[1].collected < 2) text = 'Dodge the shells and collect two gold +99 panels';
     else if (boss) text = 'Dodge the shells. Keep firing from any lane';
     else if (s.elapsed - this.lastBreach < 1.2) text = 'Infantry breaking through! Intercept them';
     else if (!s.lanes[0].released) text = 'Break the left barrier';

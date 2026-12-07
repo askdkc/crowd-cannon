@@ -8,7 +8,7 @@ const copy: Record<string, string> = {
   'Infantry breaking through! Intercept them': '敵兵が防衛線を突破中！ 進路に回って迎撃しよう',
   'Final boss': '最終ボス',
   'Dodge the shells. Keep firing from any lane': '砲弾を横にかわせ！ どのレーンからでも反撃できる',
-  'Repairing armor — collect two gold +99 panels': '戦車の装甲が再生中！ 右の「+99」を2回拾って火力を上げよう',
+  'Dodge the shells and collect two gold +99 panels': '砲弾をかわしながら、右の「+99」を2回拾って火力を上げよう',
   'Mission control': '作戦本部',
   'Field guide': '隊員名鑑',
   'Sound on': '音声オン',

@@ -503,7 +503,6 @@ export class Simulation {
 
   private updateBoss(boss: EliteState, dt: number): void {
     const attack = balance.boss;
-    boss.hp = Math.min(boss.maxHp, boss.hp + attack.repairPerSecond * dt);
     boss.attackCooldown -= dt;
     let volley = boss.volley;
     if (!volley && boss.attackCooldown <= attack.warning) {

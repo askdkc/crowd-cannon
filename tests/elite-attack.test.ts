@@ -94,3 +94,29 @@ it.each([
   expect(boss.z).toBe(spawnZ);
   view.resetStage();
 });
+
+it('keeps the damage dealt by the last cannon after the tank destroys the other 32', () => {
+  const sim = new Simulation();
+  sim.start();
+  sim.units.clear();
+  for (const ace of sim.elites) ace.alive = false;
+  sim.elapsed = 30;
+  sim.allWavesSpawned = true;
+  sim.cannonCount = 33;
+  sim.playerX = sim.playerTargetX = 0;
+  sim.checkOutcome();
+  const boss = sim.elites.find((enemy) => enemy.kind === 'boss')!;
+  const step = () => sim.step(1 / 60, { targetX: 0, moveAxis: 0 });
+  for (let i = 0; i < 180 && sim.cannonCount === 33; i++) step();
+  expect(sim.cannonCount).toBe(1);
+
+  // Let all shots fired by the original squad pass the hull before sampling.
+  for (let i = 0; i < 70; i++) step();
+  sim.drainEvents();
+  const before = boss.hp;
+  for (let i = 0; i < 24; i++) step();
+  const hits = sim.drainEvents().filter((e) => e.type === 'EliteHit' && e.id === boss.id);
+  expect(sim.cannonCount).toBe(1);
+  expect(hits.length).toBeGreaterThan(0);
+  expect(sim.snapshot().elites.find((enemy) => enemy.id === boss.id)?.hp).toBe(before - hits.length);
+});

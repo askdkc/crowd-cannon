@@ -59,6 +59,6 @@ export const bridge01 = {
     { id: 'elite-150', hp: 150, x: 0, z: -17 },
     { id: 'elite-500', hp: 500, x: 0.3, z: -35 },
   ],
-  finalBoss: { id: 'crimson-regent', hp: 12000, x: 0, z: -14 },
+  finalBoss: { id: 'crimson-regent', hp: 42000, x: 0, z: -14 },
   waves: [{ from: 0, to: 28, unitsPerSecond: 34, spawnZ: -50, xMin: -2.1, xMax: 2.1 }],
 } as const satisfies Stage;

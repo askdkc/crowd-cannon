@@ -30,7 +30,7 @@ it('draws a stable number of live character instances on consecutive frames', ()
 
 afterAll(() => vi.unstubAllGlobals());
 
-it.each([1, 2])('tests the full route against regenerating armor with %i gold upgrades', (goldGoal) => {
+it.each([1, 2])('balances the full siege route with %i gold upgrades', (goldGoal) => {
   const sim = new Simulation();
   sim.start();
   let gold = 0;
@@ -62,7 +62,8 @@ it.each([1, 2])('tests the full route against regenerating armor with %i gold up
     expect(boss.hp).toBe(0);
     expect(Math.min(...gaps)).toBeLessThan(1.42);
   } else {
-    expect(boss.hp).toBeGreaterThan(boss.maxHp * 0.95);
+    expect(boss.hp).toBeGreaterThan(0);
+    expect(boss.hp).toBeLessThan(boss.maxHp * 0.5);
     expect(sim.phase).toBe('playing');
   }
 });
