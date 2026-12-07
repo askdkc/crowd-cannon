@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#1d2322" />
+    <title>Crowd Cannon — Stage 2 · 灰砂の帰還</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/stage-2-fixed.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/WorldLabels-D45QKlU7.js">
+    <link rel="stylesheet" crossorigin href="./assets/stage-2-C3wodUtF.css">
+    <link rel="stylesheet" href="./assets/stage2-fixes.css">
+  </head>
+  <body data-screen="menu">
+    <canvas
+      id="field"
+      role="slider"
+      tabindex="0"
+      aria-valuemin="-4.9"
+      aria-valuemax="4.9"
+      aria-valuenow="0"
+      aria-label="砂漠の戦場。左右にドラッグ、または矢印キーで砲台を移動"
+    ></canvas>
+    <header class="mast">
+      <a class="wordmark" href="./" aria-label="クラウド・キャノンのタイトルへ"><i aria-hidden="true"></i> CROWD CANNON</a>
+      <div class="toolbar">
+        <button id="settings" aria-label="設定">⚙</button
+        ><button id="pause" aria-label="一時停止" hidden>Ⅱ</button>
+      </div>
+    </header>
+    <main id="home">
+      <div class="brief">
+        <div class="mission"><span></span> STAGE 02 <b>/</b> DESERT CAMPAIGN</div>
+        <h1 aria-label="Mob Rush">MOB<br /><em>RUSH</em></h1>
+        <h2>灰砂の帰還</h2>
+        <p>砲台を左右に動かして仲間を増やし、<br />砂漠の果てで巨骸骨に挑め。</p>
+        <button id="deploy" class="primary" disabled>出撃する（装填中…）</button>
+        <div class="input-note">横ドラッグ <b>/</b> <kbd>←</kbd> <kbd>→</kbd> または <kbd>A</kbd> <kbd>D</kbd></div>
+      </div>
+      <div class="title-route">
+        <span>作戦経路</span><ol><li>強化地点</li><li>術者</li><li>竜</li><li>巨人</li><li>巨骸骨</li></ol>
+      </div>
+    </main>
+    <section id="hud" hidden aria-label="戦闘情報">
+      <div class="status">
+        <small id="chapter"></small><strong id="objective"></strong>
+        <div id="health"><div></div></div>
+        <span id="value"></span>
+      </div>
+      <div id="hint"></div>
+      <div class="loadout">
+        <span>発射数 <strong id="shots"></strong></span><span>威力 <strong id="power"></strong></span
+        ><span>弾種 <strong id="weapon"></strong></span><span>耐久 <strong id="lives"></strong></span>
+      </div>
+    </section>
+    <dialog id="panel">
+      <div class="dialog-inner">
+        <small id="panel-label"></small>
+        <h2 id="panel-title"></h2>
+        <p id="message"></p>
+        <div id="prefs" hidden>
+          <label
+            >効果音<select id="sound">
+              <option value="on">オン</option>
+              <option value="off">オフ</option>
+            </select></label
+          ><label
+            >画質<select id="quality">
+              <option value="high">高画質</option>
+              <option value="low">軽量</option>
+            </select></label
+          ><label
+            >揺れ・点滅<select id="motion">
+              <option value="on">通常</option>
+              <option value="off">抑える</option>
+            </select></label
+          >
+        </div>
+        <div class="actions">
+          <button id="resume" class="primary">続ける</button><button id="retry">もう一度</button
+          ><button id="back">タイトルへ</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

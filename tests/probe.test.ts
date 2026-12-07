@@ -2,17 +2,17 @@ import { expect, it } from 'vitest';
 import { balance } from '../src/game/balance';
 import { Simulation } from '../src/game/Simulation';
 
-it('rewards holding the left lane with reinforcements during the opening ten seconds', () => {
+it('rewards holding the left lane with reinforcements before the opening rush reaches the bridge', () => {
   const sim = new Simulation();
   sim.start();
-  for (let i = 0; i < 10 * balance.simulationHz; i++) {
+  for (let i = 0; i < 7 * balance.simulationHz; i++) {
     sim.step(1 / balance.simulationHz, { targetX: -3.4, moveAxis: 0 });
   }
   const snapshot = sim.snapshot();
   expect(snapshot.phase).toBe('playing');
   expect(snapshot.walls[0].status).toBe('destroyed');
   expect(snapshot.lanes[0].released).toBe(true);
-  expect(snapshot.stats.pickups).toBeGreaterThanOrEqual(20);
+  expect(snapshot.stats.pickups).toBeGreaterThanOrEqual(12);
   expect(snapshot.cannonCount).toBeGreaterThan(1);
 });
 
@@ -39,15 +39,20 @@ it('loses to an infantry breakthrough after returning to the supply lane for too
   expect(sim.phase).toBe('defeat');
 });
 
-it('loses the bridge while cannons are still collecting +1s if infantry pass unopposed', () => {
+it.each([-3.4, 3.4])('loses by ten seconds if the cannon camps at x=%s, with a warning before the first breach', x => {
   const sim = new Simulation();
   sim.start();
-  for (let i = 0; i < 60 * 25 && sim.phase === 'playing'; i++) {
-    sim.step(1 / 60, { targetX: -3.4, moveAxis: 0 });
+  let warningAt = Infinity;
+  let firstBreach = Infinity;
+  for (let i = 0; i < 60 * 10 && sim.phase === 'playing'; i++) {
+    sim.step(1 / 60, { targetX: x, moveAxis: 0 });
+    if (sim.snapshot().infantryAtBridge) warningAt = Math.min(warningAt, sim.elapsed);
+    if (sim.bridgeHealth < balance.defense.capacity) firstBreach = Math.min(firstBreach, sim.elapsed);
     sim.drainEvents();
   }
-  expect(sim.cannonCount).toBeGreaterThan(1);
   expect(sim.bridgeHealth).toBe(0);
+  expect(warningAt + 2).toBeLessThan(firstBreach);
+  expect(sim.cannonCount).toBeGreaterThan(0);
   expect(sim.phase).toBe('defeat');
 });
 

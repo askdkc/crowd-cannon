@@ -1,0 +1,2938 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual supplied game engine code: legacy bundle spans and the edited runtime module. No old SPEC reference simulator. No browser/WebGL/rendered gameplay claim.",
+  "actualGameLogicExecuted": true,
+  "actualBrowserTested": false,
+  "source": {
+    "file": "/Users/dkc/temp/game-plan/mob-rush-fixed/assets/stage-2-Bu_ezQ6n.js",
+    "firstCharacter": 750,
+    "lastCharacterExclusive": 7939,
+    "firstByte": 750,
+    "lastByteExclusive": 8087,
+    "sourceSha256": "553d0c9532e21a5d224807f251db7811e3c440b0570c55361e78583fb57f1cf0",
+    "extractedSha256": "5795ef60754b3a5d4d4abb10c0a25e743f451edbc7595b51b977391f9c977157"
+  },
+  "expectation": "Diagnostic baseline: revised requirements are expected to fail on the old game.",
+  "checks": [
+    {
+      "id": "actual-red-and-friendly-positions-advance",
+      "passed": true,
+      "detail": {
+        "enemyDistanceMetres": 1.4999999999999147,
+        "friendlyDistanceMetres": 16
+      }
+    },
+    {
+      "id": "farming-side-upgrades-before-intercepting-loses-the-defense",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n'march' !== 'lost'\n"
+    },
+    {
+      "id": "all-six-desert-threats-exist-at-entry",
+      "passed": false,
+      "error": "a cleared wave can otherwise skip future delayed enemies\n\n3 !== 6\n"
+    },
+    {
+      "id": "last-enemy-clear-requests-march-on-same-tick",
+      "passed": true,
+      "detail": {
+        "delaySec": 0.016666666666666666,
+        "remainingNonCombatObjects": 0
+      }
+    },
+    {
+      "id": "normal-intro-flight-landing-order-and-timing",
+      "passed": true,
+      "detail": {
+        "transitions": [
+          {
+            "at": 10.800000000000116,
+            "from": "intro",
+            "to": "flight",
+            "index": 3
+          },
+          {
+            "at": 15.50000000000035,
+            "from": "flight",
+            "to": "landing",
+            "index": 3
+          },
+          {
+            "at": 15.70000000000036,
+            "from": "landing",
+            "to": "desert",
+            "index": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "strong-intro-cannot-bypass-scripted-slam-and-campaign",
+      "passed": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'death',\n+   'won'\n-   'flight',\n-   'landing',\n-   'desert'\n  ]\n"
+    },
+    {
+      "id": "flight-start-retains-horizontal-input-position",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "flight-visits-all-recorded-landmark-coordinates",
+      "passed": true,
+      "detail": [
+        {
+          "at": 0.7,
+          "x": 1,
+          "y": 9,
+          "z": -244
+        },
+        {
+          "at": 1.7,
+          "x": -0.7,
+          "y": 12,
+          "z": -174
+        },
+        {
+          "at": 2.55,
+          "x": 1.2,
+          "y": 10,
+          "z": -109
+        },
+        {
+          "at": 3.7,
+          "x": -0.9999999999999993,
+          "y": 7.000000000000001,
+          "z": -41.00000000000003
+        },
+        {
+          "at": 4.7,
+          "x": 0,
+          "y": 0,
+          "z": 8
+        }
+      ]
+    },
+    {
+      "id": "x-position-survives-march-and-next-arena-entry",
+      "passed": false,
+      "error": "0 != 3.4"
+    },
+    {
+      "id": "steering-remains-enabled-during-march-and-death",
+      "passed": false,
+      "error": "death visual blocks steering"
+    },
+    {
+      "id": "entry-and-retry-preserve-lives-x-and-party-snapshot",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n3 !== 2\n"
+    },
+    {
+      "id": "surviving-lives-carry-without-free-clear-heal",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n3 !== 1\n"
+    },
+    {
+      "id": "moving-enemy-and-later-gate-resolve-in-travel-order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "relative-x-crossing-interpolates-moving-boss-position",
+      "passed": false,
+      "error": "boss crosses X=0 at packet impact but collision misses\n\n3 !== 2\n"
+    },
+    {
+      "id": "same-tick-lethal-shot-cancels-boss-and-escort-damage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "single-attack-hits-once-even-if-invulnerability-is-cleared",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "boss-0-first-active-within-one-second",
+      "passed": false,
+      "error": "first active attack is missing"
+    },
+    {
+      "id": "boss-0-two-alternating-attack-shapes",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(kinds.has('targeted') && kinds.has('split'))\n"
+    },
+    {
+      "id": "boss-0-fixed-hp-preserves-upgrade-reward",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n1230 !== 22911\n"
+    },
+    {
+      "id": "boss-0-death-to-next-state-within-035-seconds",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(state.phase === (index === 3 ? 'won' : 'march'))\n"
+    },
+    {
+      "id": "boss-0-standard-dodge-wins",
+      "passed": true,
+      "detail": {
+        "durationSec": 25.066666666666524,
+        "hits": 0,
+        "active": 9
+      }
+    },
+    {
+      "id": "boss-0-standard-no-dodge-loses",
+      "passed": true,
+      "detail": {
+        "durationSec": 7.333333333333313,
+        "hits": 3,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-0-maximum-dodge-wins",
+      "passed": true,
+      "detail": {
+        "durationSec": 8.099999999999982,
+        "hits": 0,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-0-maximum-no-dodge-loses",
+      "passed": true,
+      "detail": {
+        "durationSec": 7.333333333333313,
+        "hits": 3,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-1-first-active-within-one-second",
+      "passed": false,
+      "error": "first active attack is missing"
+    },
+    {
+      "id": "boss-1-two-alternating-attack-shapes",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(kinds.has('targeted') && kinds.has('split'))\n"
+    },
+    {
+      "id": "boss-1-fixed-hp-preserves-upgrade-reward",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n1530 !== 26181\n"
+    },
+    {
+      "id": "boss-1-death-to-next-state-within-035-seconds",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(state.phase === (index === 3 ? 'won' : 'march'))\n"
+    },
+    {
+      "id": "boss-1-standard-dodge-wins",
+      "passed": true,
+      "detail": {
+        "durationSec": 61.3499999999978,
+        "hits": 0,
+        "active": 19
+      }
+    },
+    {
+      "id": "boss-1-standard-no-dodge-loses",
+      "passed": true,
+      "detail": {
+        "durationSec": 8.45,
+        "hits": 3,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-1-maximum-dodge-wins",
+      "passed": true,
+      "detail": {
+        "durationSec": 16.95000000000032,
+        "hits": 0,
+        "active": 5
+      }
+    },
+    {
+      "id": "boss-1-maximum-no-dodge-loses",
+      "passed": true,
+      "detail": {
+        "durationSec": 8.45,
+        "hits": 3,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-2-first-active-within-one-second",
+      "passed": false,
+      "error": "first active attack is missing"
+    },
+    {
+      "id": "boss-2-two-alternating-attack-shapes",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(kinds.has('targeted') && kinds.has('split'))\n"
+    },
+    {
+      "id": "boss-2-fixed-hp-preserves-upgrade-reward",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n1720 !== 23104\n"
+    },
+    {
+      "id": "boss-2-death-to-next-state-within-035-seconds",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(state.phase === (index === 3 ? 'won' : 'march'))\n"
+    },
+    {
+      "id": "boss-2-standard-dodge-wins",
+      "passed": true,
+      "detail": {
+        "durationSec": 34.616666666665985,
+        "hits": 0,
+        "active": 13
+      }
+    },
+    {
+      "id": "boss-2-standard-no-dodge-loses",
+      "passed": true,
+      "detail": {
+        "durationSec": 6.883333333333314,
+        "hits": 3,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-2-maximum-dodge-wins",
+      "passed": true,
+      "detail": {
+        "durationSec": 7.816666666666644,
+        "hits": 0,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-2-maximum-no-dodge-loses",
+      "passed": true,
+      "detail": {
+        "durationSec": 6.883333333333314,
+        "hits": 3,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-3-first-active-within-one-second",
+      "passed": false,
+      "error": "first active attack is missing"
+    },
+    {
+      "id": "boss-3-two-alternating-attack-shapes",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(kinds.has('targeted') && kinds.has('split'))\n"
+    },
+    {
+      "id": "boss-3-fixed-hp-preserves-upgrade-reward",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n8000 !== 97100\n"
+    },
+    {
+      "id": "boss-3-death-to-next-state-within-035-seconds",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(state.phase === (index === 3 ? 'won' : 'march'))\n"
+    },
+    {
+      "id": "boss-3-standard-dodge-wins",
+      "passed": true,
+      "detail": {
+        "durationSec": 66.14999999999753,
+        "hits": 0,
+        "active": 16
+      }
+    },
+    {
+      "id": "boss-3-standard-no-dodge-loses",
+      "passed": true,
+      "detail": {
+        "durationSec": 10.800000000000116,
+        "hits": 3,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-3-maximum-dodge-wins",
+      "passed": true,
+      "detail": {
+        "durationSec": 14.350000000000293,
+        "hits": 0,
+        "active": 3
+      }
+    },
+    {
+      "id": "boss-3-maximum-no-dodge-loses",
+      "passed": true,
+      "detail": {
+        "durationSec": 10.800000000000116,
+        "hits": 3,
+        "active": 3
+      }
+    },
+    {
+      "id": "actual-desert-route:standard",
+      "passed": true,
+      "detail": {
+        "phase": "march",
+        "durationSec": 10.616666666666774,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": false
+        }
+      }
+    },
+    {
+      "id": "actual-desert-route:maximum",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n10 !== 307\n"
+    },
+    {
+      "id": "actual-desert-route:stationary",
+      "passed": true,
+      "detail": {
+        "phase": "lost",
+        "durationSec": 16.533333333333676,
+        "party": {
+          "shots": 1,
+          "power": 1,
+          "gold": false
+        }
+      }
+    },
+    {
+      "id": "complete-actual-campaign:standard",
+      "passed": true,
+      "detail": {
+        "durationSec": 231.88333333341,
+        "lives": 3,
+        "battleOrder": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "complete-actual-campaign:maximum",
+      "passed": true,
+      "detail": {
+        "durationSec": 231.88333333341,
+        "lives": 3,
+        "battleOrder": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "maximum-upgrades-without-dodging-lose-the-connected-campaign",
+      "passed": true,
+      "detail": {
+        "durationSec": 36.6499999999992,
+        "hits": [
+          {
+            "at": 31.049999999999518,
+            "phase": "battle",
+            "index": 0,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 33.84999999999936,
+            "phase": "battle",
+            "index": 0,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 36.6499999999992,
+            "phase": "battle",
+            "index": 0,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "transitions": [
+          {
+            "at": 10.800000000000116,
+            "from": "intro",
+            "to": "flight",
+            "index": 3
+          },
+          {
+            "at": 15.50000000000035,
+            "from": "flight",
+            "to": "landing",
+            "index": 3
+          },
+          {
+            "at": 15.70000000000036,
+            "from": "landing",
+            "to": "desert",
+            "index": 3
+          },
+          {
+            "at": 26.316666666666453,
+            "from": "desert",
+            "to": "march",
+            "index": 3
+          },
+          {
+            "at": 29.316666666666283,
+            "from": "march",
+            "to": "battle",
+            "index": 0
+          },
+          {
+            "at": 36.6499999999992,
+            "from": "battle",
+            "to": "lost",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "metrics": {
+    "siege": [
+      {
+        "id": "standard",
+        "phase": "march",
+        "durationSec": 10.616666666666774,
+        "lives": 3,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": false
+        },
+        "transitions": [
+          {
+            "at": 10.616666666666774,
+            "from": "desert",
+            "to": "march",
+            "index": 3
+          }
+        ],
+        "hits": [],
+        "attacks": [],
+        "samples": []
+      },
+      {
+        "id": "maximum",
+        "phase": "march",
+        "durationSec": 10.616666666666774,
+        "lives": 3,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": false
+        },
+        "transitions": [
+          {
+            "at": 10.616666666666774,
+            "from": "desert",
+            "to": "march",
+            "index": 3
+          }
+        ],
+        "hits": [],
+        "attacks": [],
+        "samples": []
+      },
+      {
+        "id": "stationary",
+        "phase": "lost",
+        "durationSec": 16.533333333333676,
+        "lives": 3,
+        "party": {
+          "shots": 1,
+          "power": 1,
+          "gold": false
+        },
+        "transitions": [
+          {
+            "at": 16.533333333333676,
+            "from": "desert",
+            "to": "lost",
+            "index": 3
+          }
+        ],
+        "hits": [],
+        "attacks": [],
+        "samples": []
+      }
+    ],
+    "bosses": [
+      {
+        "profile": "standard",
+        "phase": "death",
+        "durationSec": 25.066666666666524,
+        "lives": 3,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 25.066666666666524,
+            "from": "battle",
+            "to": "death",
+            "index": 0
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 1.733333333333332,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 4.533333333333323,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 7.333333333333313,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 10.133333333333416,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 12.933333333333556,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 15.750000000000362,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 18.533333333333562,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 21.35000000000007,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 24.14999999999991,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 0,
+        "boss": "紅の術者",
+        "dodge": true,
+        "initialHp": 1230,
+        "activeCount": 9,
+        "hitCount": 0,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "standard",
+        "phase": "lost",
+        "durationSec": 7.333333333333313,
+        "lives": 0,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 7.333333333333313,
+            "from": "battle",
+            "to": "lost",
+            "index": 0
+          }
+        ],
+        "hits": [
+          {
+            "at": 1.733333333333332,
+            "phase": "battle",
+            "index": 0,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 4.533333333333323,
+            "phase": "battle",
+            "index": 0,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 7.333333333333313,
+            "phase": "battle",
+            "index": 0,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "attacks": [
+          {
+            "at": 1.733333333333332,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 4.533333333333323,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 7.333333333333313,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 0,
+        "boss": "紅の術者",
+        "dodge": false,
+        "initialHp": 1230,
+        "activeCount": 3,
+        "hitCount": 3,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "maximum",
+        "phase": "death",
+        "durationSec": 8.099999999999982,
+        "lives": 3,
+        "party": {
+          "shots": 307,
+          "power": 2,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 8.099999999999982,
+            "from": "battle",
+            "to": "death",
+            "index": 0
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 1.733333333333332,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 4.533333333333323,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 7.333333333333313,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 0,
+        "boss": "紅の術者",
+        "dodge": true,
+        "initialHp": 22911,
+        "activeCount": 3,
+        "hitCount": 0,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "maximum",
+        "phase": "lost",
+        "durationSec": 7.333333333333313,
+        "lives": 0,
+        "party": {
+          "shots": 307,
+          "power": 2,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 7.333333333333313,
+            "from": "battle",
+            "to": "lost",
+            "index": 0
+          }
+        ],
+        "hits": [
+          {
+            "at": 1.733333333333332,
+            "phase": "battle",
+            "index": 0,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 4.533333333333323,
+            "phase": "battle",
+            "index": 0,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 7.333333333333313,
+            "phase": "battle",
+            "index": 0,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "attacks": [
+          {
+            "at": 1.733333333333332,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 4.533333333333323,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 7.333333333333313,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 0,
+        "boss": "紅の術者",
+        "dodge": false,
+        "initialHp": 22911,
+        "activeCount": 3,
+        "hitCount": 3,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "standard",
+        "phase": "death",
+        "durationSec": 61.3499999999978,
+        "lives": 3,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 61.3499999999978,
+            "from": "battle",
+            "to": "death",
+            "index": 1
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 2.033333333333331,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 5.249999999999987,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 8.45,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 11.633333333333491,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 14.83333333333365,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 18.03333333333359,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 21.23333333333341,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 24.433333333333227,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 27.633333333333045,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 30.833333333332863,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 34.033333333332685,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 37.2333333333325,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 40.43333333333232,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 43.649999999998805,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 46.84999999999862,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 50.04999999999844,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 53.24999999999826,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 56.44999999999808,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 59.649999999997895,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 1,
+        "boss": "緑のドラゴン",
+        "dodge": true,
+        "initialHp": 1530,
+        "activeCount": 19,
+        "hitCount": 0,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "standard",
+        "phase": "lost",
+        "durationSec": 8.45,
+        "lives": 0,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 8.45,
+            "from": "battle",
+            "to": "lost",
+            "index": 1
+          }
+        ],
+        "hits": [
+          {
+            "at": 2.033333333333331,
+            "phase": "battle",
+            "index": 1,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 5.249999999999987,
+            "phase": "battle",
+            "index": 1,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 8.45,
+            "phase": "battle",
+            "index": 1,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "attacks": [
+          {
+            "at": 2.033333333333331,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 5.249999999999987,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 8.45,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 1,
+        "boss": "緑のドラゴン",
+        "dodge": false,
+        "initialHp": 1530,
+        "activeCount": 3,
+        "hitCount": 3,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "maximum",
+        "phase": "death",
+        "durationSec": 16.95000000000032,
+        "lives": 3,
+        "party": {
+          "shots": 307,
+          "power": 2,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 16.95000000000032,
+            "from": "battle",
+            "to": "death",
+            "index": 1
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 2.033333333333331,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 5.249999999999987,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 8.45,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 11.633333333333491,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 14.83333333333365,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 1,
+        "boss": "緑のドラゴン",
+        "dodge": true,
+        "initialHp": 26181,
+        "activeCount": 5,
+        "hitCount": 0,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "maximum",
+        "phase": "lost",
+        "durationSec": 8.45,
+        "lives": 0,
+        "party": {
+          "shots": 307,
+          "power": 2,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 8.45,
+            "from": "battle",
+            "to": "lost",
+            "index": 1
+          }
+        ],
+        "hits": [
+          {
+            "at": 2.033333333333331,
+            "phase": "battle",
+            "index": 1,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 5.249999999999987,
+            "phase": "battle",
+            "index": 1,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 8.45,
+            "phase": "battle",
+            "index": 1,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "attacks": [
+          {
+            "at": 2.033333333333331,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 5.249999999999987,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 8.45,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 1,
+        "boss": "緑のドラゴン",
+        "dodge": false,
+        "initialHp": 26181,
+        "activeCount": 3,
+        "hitCount": 3,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "standard",
+        "phase": "death",
+        "durationSec": 34.616666666665985,
+        "lives": 3,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 34.616666666665985,
+            "from": "battle",
+            "to": "death",
+            "index": 2
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 1.5833333333333326,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 4.233333333333324,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 6.883333333333314,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 9.533333333333387,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 12.183333333333518,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 14.850000000000318,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 17.483333333333622,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 20.13333333333347,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 22.78333333333332,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 25.43333333333317,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 28.08333333333302,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 30.73333333333287,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 33.38333333333272,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 2,
+        "boss": "赤巨人",
+        "dodge": true,
+        "initialHp": 1720,
+        "activeCount": 13,
+        "hitCount": 0,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "standard",
+        "phase": "lost",
+        "durationSec": 6.883333333333314,
+        "lives": 0,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 6.883333333333314,
+            "from": "battle",
+            "to": "lost",
+            "index": 2
+          }
+        ],
+        "hits": [
+          {
+            "at": 1.5833333333333326,
+            "phase": "battle",
+            "index": 2,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 4.233333333333324,
+            "phase": "battle",
+            "index": 2,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 6.883333333333314,
+            "phase": "battle",
+            "index": 2,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "attacks": [
+          {
+            "at": 1.5833333333333326,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 4.233333333333324,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 6.883333333333314,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 2,
+        "boss": "赤巨人",
+        "dodge": false,
+        "initialHp": 1720,
+        "activeCount": 3,
+        "hitCount": 3,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "maximum",
+        "phase": "death",
+        "durationSec": 7.816666666666644,
+        "lives": 3,
+        "party": {
+          "shots": 307,
+          "power": 2,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 7.816666666666644,
+            "from": "battle",
+            "to": "death",
+            "index": 2
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 1.5833333333333326,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 4.233333333333324,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 6.883333333333314,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 2,
+        "boss": "赤巨人",
+        "dodge": true,
+        "initialHp": 23104,
+        "activeCount": 3,
+        "hitCount": 0,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "maximum",
+        "phase": "lost",
+        "durationSec": 6.883333333333314,
+        "lives": 0,
+        "party": {
+          "shots": 307,
+          "power": 2,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 6.883333333333314,
+            "from": "battle",
+            "to": "lost",
+            "index": 2
+          }
+        ],
+        "hits": [
+          {
+            "at": 1.5833333333333326,
+            "phase": "battle",
+            "index": 2,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 4.233333333333324,
+            "phase": "battle",
+            "index": 2,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 6.883333333333314,
+            "phase": "battle",
+            "index": 2,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "attacks": [
+          {
+            "at": 1.5833333333333326,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 4.233333333333324,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 6.883333333333314,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          }
+        ],
+        "samples": [],
+        "index": 2,
+        "boss": "赤巨人",
+        "dodge": false,
+        "initialHp": 23104,
+        "activeCount": 3,
+        "hitCount": 3,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "standard",
+        "phase": "death",
+        "durationSec": 66.14999999999753,
+        "lives": 3,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 66.14999999999753,
+            "from": "battle",
+            "to": "death",
+            "index": 3
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 2.3833333333333298,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 6.583333333333315,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 10.800000000000116,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 15.000000000000325,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 19.183333333333525,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 23.383333333333287,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 27.583333333333048,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 31.78333333333281,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 35.983333333332574,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 40.183333333332335,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 44.3833333333321,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 48.59999999999852,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 52.799999999998285,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 56.999999999998046,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 61.19999999999781,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 65.39999999999758,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          }
+        ],
+        "samples": [],
+        "index": 3,
+        "boss": "巨骸骨",
+        "dodge": true,
+        "initialHp": 8000,
+        "activeCount": 16,
+        "hitCount": 0,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "standard",
+        "phase": "lost",
+        "durationSec": 10.800000000000116,
+        "lives": 0,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 10.800000000000116,
+            "from": "battle",
+            "to": "lost",
+            "index": 3
+          }
+        ],
+        "hits": [
+          {
+            "at": 2.3833333333333298,
+            "phase": "battle",
+            "index": 3,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 6.583333333333315,
+            "phase": "battle",
+            "index": 3,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 10.800000000000116,
+            "phase": "battle",
+            "index": 3,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "attacks": [
+          {
+            "at": 2.3833333333333298,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 6.583333333333315,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 10.800000000000116,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          }
+        ],
+        "samples": [],
+        "index": 3,
+        "boss": "巨骸骨",
+        "dodge": false,
+        "initialHp": 8000,
+        "activeCount": 3,
+        "hitCount": 3,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "maximum",
+        "phase": "death",
+        "durationSec": 14.350000000000293,
+        "lives": 3,
+        "party": {
+          "shots": 307,
+          "power": 2,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 14.350000000000293,
+            "from": "battle",
+            "to": "death",
+            "index": 3
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 2.3833333333333298,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 6.583333333333315,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 10.800000000000116,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          }
+        ],
+        "samples": [],
+        "index": 3,
+        "boss": "巨骸骨",
+        "dodge": true,
+        "initialHp": 97100,
+        "activeCount": 3,
+        "hitCount": 0,
+        "escortBreaches": 0
+      },
+      {
+        "profile": "maximum",
+        "phase": "lost",
+        "durationSec": 10.800000000000116,
+        "lives": 0,
+        "party": {
+          "shots": 307,
+          "power": 2,
+          "gold": true
+        },
+        "transitions": [
+          {
+            "at": 10.800000000000116,
+            "from": "battle",
+            "to": "lost",
+            "index": 3
+          }
+        ],
+        "hits": [
+          {
+            "at": 2.3833333333333298,
+            "phase": "battle",
+            "index": 3,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 6.583333333333315,
+            "phase": "battle",
+            "index": 3,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 10.800000000000116,
+            "phase": "battle",
+            "index": 3,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "attacks": [
+          {
+            "at": 2.3833333333333298,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 6.583333333333315,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 10.800000000000116,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          }
+        ],
+        "samples": [],
+        "index": 3,
+        "boss": "巨骸骨",
+        "dodge": false,
+        "initialHp": 97100,
+        "activeCount": 3,
+        "hitCount": 3,
+        "escortBreaches": 0
+      }
+    ],
+    "campaigns": [
+      {
+        "route": "standard",
+        "phase": "won",
+        "durationSec": 231.88333333341,
+        "lives": 3,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": false
+        },
+        "transitions": [
+          {
+            "at": 10.800000000000116,
+            "from": "intro",
+            "to": "flight",
+            "index": 3
+          },
+          {
+            "at": 15.50000000000035,
+            "from": "flight",
+            "to": "landing",
+            "index": 3
+          },
+          {
+            "at": 15.70000000000036,
+            "from": "landing",
+            "to": "desert",
+            "index": 3
+          },
+          {
+            "at": 26.316666666666453,
+            "from": "desert",
+            "to": "march",
+            "index": 3
+          },
+          {
+            "at": 29.316666666666283,
+            "from": "march",
+            "to": "battle",
+            "index": 0
+          },
+          {
+            "at": 54.71666666666484,
+            "from": "battle",
+            "to": "death",
+            "index": 0
+          },
+          {
+            "at": 55.916666666664774,
+            "from": "death",
+            "to": "march",
+            "index": 0
+          },
+          {
+            "at": 58.916666666664604,
+            "from": "march",
+            "to": "battle",
+            "index": 1
+          },
+          {
+            "at": 120.53333333332777,
+            "from": "battle",
+            "to": "death",
+            "index": 1
+          },
+          {
+            "at": 121.7333333333277,
+            "from": "death",
+            "to": "march",
+            "index": 1
+          },
+          {
+            "at": 124.73333333332754,
+            "from": "march",
+            "to": "battle",
+            "index": 2
+          },
+          {
+            "at": 159.5666666666858,
+            "from": "battle",
+            "to": "death",
+            "index": 2
+          },
+          {
+            "at": 160.76666666668675,
+            "from": "death",
+            "to": "march",
+            "index": 2
+          },
+          {
+            "at": 163.76666666668913,
+            "from": "march",
+            "to": "battle",
+            "index": 3
+          },
+          {
+            "at": 230.68333333340905,
+            "from": "battle",
+            "to": "death",
+            "index": 3
+          },
+          {
+            "at": 231.88333333341,
+            "from": "death",
+            "to": "won",
+            "index": 3
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 10.800000000000116,
+            "phase": "intro",
+            "index": 3,
+            "x": 0
+          },
+          {
+            "at": 11.500000000000151,
+            "phase": "flight",
+            "index": 3,
+            "x": 1
+          },
+          {
+            "at": 12.5000000000002,
+            "phase": "flight",
+            "index": 3,
+            "x": -0.7
+          },
+          {
+            "at": 13.350000000000243,
+            "phase": "flight",
+            "index": 3,
+            "x": 1.2
+          },
+          {
+            "at": 14.5000000000003,
+            "phase": "flight",
+            "index": 3,
+            "x": -0.9999999999999993
+          },
+          {
+            "at": 15.50000000000035,
+            "phase": "flight",
+            "index": 3,
+            "x": 0
+          },
+          {
+            "at": 31.049999999999518,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 33.84999999999936,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 36.6499999999992,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 39.449999999999044,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 42.249999999998884,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 45.06666666666539,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 47.849999999998566,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 50.66666666666507,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 53.46666666666491,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 60.94999999999782,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 64.16666666666431,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 67.36666666666413,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 70.54999999999728,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 73.7499999999971,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 76.94999999999692,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 80.14999999999674,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 83.34999999999656,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 86.54999999999637,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 89.74999999999619,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 92.94999999999601,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 96.14999999999583,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 99.34999999999565,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 102.56666666666213,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 105.76666666666195,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 108.96666666666177,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 112.16666666666158,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 115.3666666666614,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 118.56666666666122,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 126.31666666666078,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 128.96666666666144,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 131.61666666666355,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 134.26666666666566,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 136.91666666666777,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 139.58333333333655,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 142.21666666667198,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 144.8666666666741,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 147.5166666666762,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 150.1666666666783,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 152.81666666668042,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 155.46666666668253,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 158.11666666668464,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 166.15000000002436,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 170.3500000000277,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 174.56666666669773,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 178.76666666670107,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 182.95000000003773,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 187.15000000004108,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 191.35000000004442,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 195.55000000004776,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 199.7500000000511,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 203.95000000005444,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 208.1500000000578,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 212.3666666667278,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 216.56666666673115,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 220.7666666667345,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 224.96666666673784,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 229.16666666674118,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          }
+        ],
+        "samples": []
+      },
+      {
+        "route": "maximum",
+        "phase": "won",
+        "durationSec": 231.88333333341,
+        "lives": 3,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": false
+        },
+        "transitions": [
+          {
+            "at": 10.800000000000116,
+            "from": "intro",
+            "to": "flight",
+            "index": 3
+          },
+          {
+            "at": 15.50000000000035,
+            "from": "flight",
+            "to": "landing",
+            "index": 3
+          },
+          {
+            "at": 15.70000000000036,
+            "from": "landing",
+            "to": "desert",
+            "index": 3
+          },
+          {
+            "at": 26.316666666666453,
+            "from": "desert",
+            "to": "march",
+            "index": 3
+          },
+          {
+            "at": 29.316666666666283,
+            "from": "march",
+            "to": "battle",
+            "index": 0
+          },
+          {
+            "at": 54.71666666666484,
+            "from": "battle",
+            "to": "death",
+            "index": 0
+          },
+          {
+            "at": 55.916666666664774,
+            "from": "death",
+            "to": "march",
+            "index": 0
+          },
+          {
+            "at": 58.916666666664604,
+            "from": "march",
+            "to": "battle",
+            "index": 1
+          },
+          {
+            "at": 120.53333333332777,
+            "from": "battle",
+            "to": "death",
+            "index": 1
+          },
+          {
+            "at": 121.7333333333277,
+            "from": "death",
+            "to": "march",
+            "index": 1
+          },
+          {
+            "at": 124.73333333332754,
+            "from": "march",
+            "to": "battle",
+            "index": 2
+          },
+          {
+            "at": 159.5666666666858,
+            "from": "battle",
+            "to": "death",
+            "index": 2
+          },
+          {
+            "at": 160.76666666668675,
+            "from": "death",
+            "to": "march",
+            "index": 2
+          },
+          {
+            "at": 163.76666666668913,
+            "from": "march",
+            "to": "battle",
+            "index": 3
+          },
+          {
+            "at": 230.68333333340905,
+            "from": "battle",
+            "to": "death",
+            "index": 3
+          },
+          {
+            "at": 231.88333333341,
+            "from": "death",
+            "to": "won",
+            "index": 3
+          }
+        ],
+        "hits": [],
+        "attacks": [
+          {
+            "at": 10.800000000000116,
+            "phase": "intro",
+            "index": 3,
+            "x": 0
+          },
+          {
+            "at": 11.500000000000151,
+            "phase": "flight",
+            "index": 3,
+            "x": 1
+          },
+          {
+            "at": 12.5000000000002,
+            "phase": "flight",
+            "index": 3,
+            "x": -0.7
+          },
+          {
+            "at": 13.350000000000243,
+            "phase": "flight",
+            "index": 3,
+            "x": 1.2
+          },
+          {
+            "at": 14.5000000000003,
+            "phase": "flight",
+            "index": 3,
+            "x": -0.9999999999999993
+          },
+          {
+            "at": 15.50000000000035,
+            "phase": "flight",
+            "index": 3,
+            "x": 0
+          },
+          {
+            "at": 31.049999999999518,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 33.84999999999936,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 36.6499999999992,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 39.449999999999044,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 42.249999999998884,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 45.06666666666539,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 47.849999999998566,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 50.66666666666507,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 53.46666666666491,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 60.94999999999782,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 64.16666666666431,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 67.36666666666413,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 70.54999999999728,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 73.7499999999971,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 76.94999999999692,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 80.14999999999674,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 83.34999999999656,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 86.54999999999637,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 89.74999999999619,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 92.94999999999601,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 96.14999999999583,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 99.34999999999565,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 102.56666666666213,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 105.76666666666195,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 108.96666666666177,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 112.16666666666158,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 115.3666666666614,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 118.56666666666122,
+            "phase": "battle",
+            "index": 1,
+            "x": 0
+          },
+          {
+            "at": 126.31666666666078,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 128.96666666666144,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 131.61666666666355,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 134.26666666666566,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 136.91666666666777,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 139.58333333333655,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 142.21666666667198,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 144.8666666666741,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 147.5166666666762,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 150.1666666666783,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 152.81666666668042,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 155.46666666668253,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 158.11666666668464,
+            "phase": "battle",
+            "index": 2,
+            "x": 0
+          },
+          {
+            "at": 166.15000000002436,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 170.3500000000277,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 174.56666666669773,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 178.76666666670107,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 182.95000000003773,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 187.15000000004108,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 191.35000000004442,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 195.55000000004776,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 199.7500000000511,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 203.95000000005444,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 208.1500000000578,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 212.3666666667278,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 216.56666666673115,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 220.7666666667345,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 224.96666666673784,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          },
+          {
+            "at": 229.16666666674118,
+            "phase": "battle",
+            "index": 3,
+            "x": 3.5
+          }
+        ],
+        "samples": []
+      },
+      {
+        "route": "maximum-no-dodge",
+        "phase": "lost",
+        "durationSec": 36.6499999999992,
+        "lives": 0,
+        "party": {
+          "shots": 10,
+          "power": 1,
+          "gold": false
+        },
+        "transitions": [
+          {
+            "at": 10.800000000000116,
+            "from": "intro",
+            "to": "flight",
+            "index": 3
+          },
+          {
+            "at": 15.50000000000035,
+            "from": "flight",
+            "to": "landing",
+            "index": 3
+          },
+          {
+            "at": 15.70000000000036,
+            "from": "landing",
+            "to": "desert",
+            "index": 3
+          },
+          {
+            "at": 26.316666666666453,
+            "from": "desert",
+            "to": "march",
+            "index": 3
+          },
+          {
+            "at": 29.316666666666283,
+            "from": "march",
+            "to": "battle",
+            "index": 0
+          },
+          {
+            "at": 36.6499999999992,
+            "from": "battle",
+            "to": "lost",
+            "index": 0
+          }
+        ],
+        "hits": [
+          {
+            "at": 31.049999999999518,
+            "phase": "battle",
+            "index": 0,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "at": 33.84999999999936,
+            "phase": "battle",
+            "index": 0,
+            "from": 2,
+            "to": 1
+          },
+          {
+            "at": 36.6499999999992,
+            "phase": "battle",
+            "index": 0,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "attacks": [
+          {
+            "at": 10.800000000000116,
+            "phase": "intro",
+            "index": 3,
+            "x": 0
+          },
+          {
+            "at": 11.500000000000151,
+            "phase": "flight",
+            "index": 3,
+            "x": 1
+          },
+          {
+            "at": 12.5000000000002,
+            "phase": "flight",
+            "index": 3,
+            "x": -0.7
+          },
+          {
+            "at": 13.350000000000243,
+            "phase": "flight",
+            "index": 3,
+            "x": 1.2
+          },
+          {
+            "at": 14.5000000000003,
+            "phase": "flight",
+            "index": 3,
+            "x": -0.9999999999999993
+          },
+          {
+            "at": 15.50000000000035,
+            "phase": "flight",
+            "index": 3,
+            "x": 0
+          },
+          {
+            "at": 31.049999999999518,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 33.84999999999936,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          },
+          {
+            "at": 36.6499999999992,
+            "phase": "battle",
+            "index": 0,
+            "x": 0
+          }
+        ],
+        "samples": []
+      }
+    ],
+    "firstActiveSeconds": [
+      {
+        "index": 0,
+        "seconds": 1.733333333333332
+      },
+      {
+        "index": 1,
+        "seconds": 2.033333333333331
+      },
+      {
+        "index": 2,
+        "seconds": 1.5833333333333326
+      },
+      {
+        "index": 3,
+        "seconds": 2.3833333333333298
+      }
+    ]
+  },
+  "passed": 29,
+  "total": 54
+}

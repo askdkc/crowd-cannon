@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-07",
+  "scope": "actual supplied distribution repaired in place; rebuilt readable modules",
+  "browser": "Desktop Brave playthrough and screenshots: qa/PLAYCHECK.md; physical phone and listening tests pending",
+  "automated": {
+    "stage1": 5,
+    "stage2": 54,
+    "ui": 13,
+    "renderer": 17,
+    "assetChecks": 295,
+    "models": 25,
+    "sourceMutationsDetected": 8,
+    "rendererBaselineCounterexamples": 3
+  },
+  "sourceSha256": {
+    "assets/stage2-simulation.js": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67",
+    "assets/stage2-renderer.js": "0affae90dcb0f12c5bf4034e7353a9ca133a4e4b74d6130eeaf147a82b9312e5",
+    "assets/stage-2-fixed.js": "974dc7eeeef4498fc8ff52efb719a4498c16c6e29282be397902f537a842223d",
+    "stage-2.html": "111c4693d2a9e9dce26b15fd40b1d8b32370c491a75b4d7c7ca238b565c47af6",
+    "index.html": "4b74c62e701320f9beab9e859b077fe157e81876e895fb1729aa041f7f337032",
+    "assets/canyon.js": "276536350135946f9204f456b8316f142e826ef357dde63af3175c36790739e6",
+    "assets/stage2-fixes.css": "19f379f1d3f3f48672e5cc5cb70a984b56b42e9542dc4f072c65b59933ed86a7",
+    "art/ash-return.webp": "22ca69fdd1aa5f5bc4fcb857afc7cba1803b96ecf2488cd3d68352a1fa3cd0f5"
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "python": "3.15.2"
+  },
+  "scenarios": {
+    "standardDodge": {
+      "result": "won",
+      "elapsedSec": 174.1666666666974,
+      "lives": 3,
+      "finalBossIndex": 3,
+      "hits": [],
+      "party": {
+        "shots": 10,
+        "power": 1,
+        "gold": true
+      }
+    },
+    "maximumDodge": {
+      "result": "won",
+      "elapsedSec": 86.83333333332969,
+      "lives": 3,
+      "finalBossIndex": 3,
+      "hits": [],
+      "party": {
+        "shots": 307,
+        "power": 2,
+        "gold": true
+      }
+    },
+    "maximumNoDodge": {
+      "result": "lost",
+      "elapsedSec": 41.816666666665576,
+      "lives": 0,
+      "finalBossIndex": 0,
+      "hits": [
+        {
+          "at": 36.61666666666587,
+          "phase": "battle",
+          "index": 0,
+          "from": 3,
+          "to": 2
+        },
+        {
+          "at": 39.76666666666569,
+          "phase": "battle",
+          "index": 0,
+          "from": 2,
+          "to": 1
+        },
+        {
+          "at": 41.816666666665576,
+          "phase": "battle",
+          "index": 0,
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "party": {
+        "shots": 307,
+        "power": 2,
+        "gold": true
+      }
+    }
+  },
+  "reports": [
+    "qa/actual-engine-report.json",
+    "qa/actual-original-baseline.json",
+    "qa/ui-verification.json",
+    "qa/renderer-report.json",
+    "qa/assets-verification.json",
+    "qa/no-heal-regression.json"
+  ],
+  "allAutomatedChecksPassed": true
+}

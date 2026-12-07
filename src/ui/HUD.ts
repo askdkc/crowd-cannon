@@ -92,7 +92,7 @@ export class HUD {
     );
     if ((phase === 'victory' || phase === 'defeat') && stats) {
       byId(phase + '-stats').textContent = missionStats(stats.redDefeated, stats.pickups);
-      byId('btn-retry-' + phase).focus();
+      byId(phase === 'victory' ? 'next-stage' : 'btn-retry-defeat').focus();
     } else if (phase === 'paused') byId('btn-resume').focus();
   }
   showNoGl() {
@@ -134,6 +134,7 @@ export class HUD {
     if (boss && s.lanes[1].collected < 2) text = 'Dodge the shells and collect two gold +99 panels';
     else if (boss) text = 'Dodge the shells. Keep firing from any lane';
     else if (s.elapsed - this.lastBreach < 1.2) text = 'Infantry breaking through! Intercept them';
+    else if (s.infantryAtBridge) text = 'Infantry closing in! Defend the center';
     else if (!s.lanes[0].released) text = 'Break the left barrier';
     else if (!s.lanes[1].released && s.cannonCount < 18) text = 'Catch the +1 panels on the left';
     else if (!s.lanes[1].released) text = 'Shift right to open the gold lane';

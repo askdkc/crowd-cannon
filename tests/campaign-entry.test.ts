@@ -1,0 +1,21 @@
+import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+
+const page = (name: string) => readFileSync(name, 'utf8');
+
+it('deploys the original bridge defense from the game title', () => {
+  const home = page('index.html');
+  expect(home).toContain('id="btn-start"');
+  expect(home).toContain('src="/src/main.ts"');
+  expect(home).toContain('id="guide-dialog"');
+});
+
+it('continues from the bridge victory report to the desert stage', () => {
+  const victory = page('index.html').split('id="screen-victory"')[1]?.split('id="screen-defeat"')[0];
+  expect(victory).toContain('href="./stage-2.html?continue=1"');
+  expect(victory).toContain('id="btn-retry-victory"');
+  const stage = page('stage-2.html');
+  expect(stage).toContain('id="deploy"');
+  expect(stage).toContain('src="./mob-rush-fixed/assets/stage-2-fixed.js"');
+  expect(stage).toContain('href="./"');
+});

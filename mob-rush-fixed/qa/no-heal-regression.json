@@ -1,0 +1,69 @@
+{
+  "kind": "boss_clear_life_carry",
+  "actualBrowserTested": false,
+  "sourceSha256": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67",
+  "healedFixture": {
+    "id": "free-clear-heal-refunds-damage",
+    "detected": true,
+    "observed": "defeating a boss refunded damage\n\n2 !== 1\n"
+  },
+  "afterMaximumNoDodge": {
+    "result": "lost",
+    "elapsedSec": 41.816666666665576,
+    "lives": 0,
+    "finalBossIndex": 0,
+    "hits": [
+      {
+        "at": 36.61666666666587,
+        "phase": "battle",
+        "index": 0,
+        "from": 3,
+        "to": 2
+      },
+      {
+        "at": 39.76666666666569,
+        "phase": "battle",
+        "index": 0,
+        "from": 2,
+        "to": 1
+      },
+      {
+        "at": 41.816666666665576,
+        "phase": "battle",
+        "index": 0,
+        "from": 1,
+        "to": 0
+      }
+    ],
+    "party": {
+      "shots": 307,
+      "power": 2,
+      "gold": true
+    }
+  },
+  "afterStandardDodge": {
+    "result": "won",
+    "elapsedSec": 174.1666666666974,
+    "lives": 3,
+    "finalBossIndex": 3,
+    "hits": [],
+    "party": {
+      "shots": 10,
+      "power": 1,
+      "gold": true
+    }
+  },
+  "afterMaximumDodge": {
+    "result": "won",
+    "elapsedSec": 86.83333333332969,
+    "lives": 3,
+    "finalBossIndex": 3,
+    "hits": [],
+    "party": {
+      "shots": 307,
+      "power": 2,
+      "gold": true
+    }
+  },
+  "pass": true
+}

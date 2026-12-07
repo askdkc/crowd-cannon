@@ -1,0 +1,12 @@
+{
+  "name": "mob-rush-repaired",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Repaired browser distribution with the supplied Three.js and GLB assets",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "test": "node tools/check_actual_bundles.mjs && node tools/test_ui.mjs && node tools/test_renderer.mjs && python3 tools/check_assets.py",
+    "data": "node tools/export_runtime_data.mjs"
+  }
+}

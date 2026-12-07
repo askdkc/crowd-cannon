@@ -1,0 +1,100 @@
+/* Combat readability additions; original visual design is preserved. */
+body[data-screen="play"][data-danger="high"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 min(12vw, 90px) 12px #9e17156e;
+  z-index: 1;
+}
+#hud { z-index: 2; }
+.status span, #hint { font-size: 14px; }
+.status { max-width: calc(100vw - 32px); }
+.loadout span { font-size: 12px; }
+.brief .primary::after { content: none; }
+@media (max-width: 650px) {
+  #hint { font-size: 13px; line-height: 1.5; }
+  .status span { font-size: 12px; }
+}
+
+/* The plate is confined to briefing. The live battlefield owns the entire play viewport. */
+body[data-screen="menu"] {
+  background: #101e32;
+}
+body[data-screen="menu"]::after {
+  background:
+    linear-gradient(90deg, #0c1b2bed 0%, #101f3096 24%, transparent 57%),
+    linear-gradient(0deg, #0b162bea, transparent 21%),
+    url("../art/ash-return.webp") 55% 44% / cover no-repeat;
+}
+body[data-screen="menu"] #field { visibility: hidden; }
+.mast { top: max(20px, env(safe-area-inset-top)); }
+.toolbar button {
+  border-radius: 50%;
+  background: #102637e8;
+  color: #fff0ce;
+  border: 1px solid #efdbac80;
+}
+.mission { color: #ffdc92; gap: 12px; letter-spacing: .19em; }
+.mission span { width: 31px; height: 2px; }
+.mission b { color: #89c9ce; }
+.brief h1 {
+  color: #fff2d6;
+  font-size: clamp(84px, min(12.4vw, 16.6vh), 158px);
+  letter-spacing: -.035em;
+  text-shadow: 2px 4px 0 #092337, 3px 6px 0 #8e5135;
+}
+.brief h1 em { color: #ffc25b; }
+.brief h2 { color: #fff1db; font-size: clamp(21px, 2.1vw, 34px); }
+.brief p { color: #f4eaca; text-shadow: 0 1px 5px #132135; }
+.brief .primary {
+  background: linear-gradient(112deg, #ffe28e, #ffb959);
+  color: #192b38;
+  min-width: 222px;
+  border-radius: 3px;
+  box-shadow: 0 3px 0 #ab652e, 0 8px 25px #061a2b77;
+}
+.brief .primary::after { content: '❯'; float: right; font-size: 17px; }
+.input-note { color: #e3d9be; }
+.input-note kbd { font: inherit; border-bottom: 1px solid #aab7bd9e; padding: 0 2px 2px; }
+.title-route { gap: 19px; bottom: max(26px, env(safe-area-inset-bottom)); }
+.title-route ol { display: flex; align-items: center; list-style: none; padding: 0; margin: 0; }
+.title-route li { display: flex; align-items: center; gap: 8px; }
+.title-route li:not(:last-child)::after { content: ''; width: 24px; height: 1px; background: #e3c08788; margin-right: 8px; }
+.status, .loadout, #hint, dialog {
+  background: linear-gradient(110deg, #172d3aef, #14202deb);
+  color: #fff2da;
+  box-shadow: 0 4px 20px #11223647;
+}
+.status { border-left: 3px solid #ffd98b; border-radius: 0 5px 5px 0; }
+.status small { color: #ffd58b; }
+.status #health div { background: linear-gradient(90deg, #dc7849, #ffd077); }
+.loadout { border: 1px solid #a0cacf78; border-radius: 5px; gap: 0; padding: 8px 4px; }
+.loadout span { padding: 0 12px; }
+.loadout span + span { border-left: 1px solid #c2e0dc45; }
+.loadout strong { color: #ffdf98; }
+#lives { color: #ffb19b; }
+#hint { border: 1px solid #d6dcc13f; border-radius: 5px; }
+#hint[data-tone="safe"] { color: #c0ffe4; background: #102e2df5; border-color: #72dfbc; }
+#hint[data-tone="danger"] { color: #ffead5; background: #3c2129f5; border-color: #ffac7d; }
+.actions .primary { color: #172a37; }
+@media (max-width:650px) {
+  body[data-screen="menu"]::after {
+    background:
+      linear-gradient(0deg, #102037 25%, #102237e8 32%, #10223709 60%),
+      url("../art/ash-return.webp") 72% 0 / auto 75% no-repeat, #102037;
+  }
+  #home { padding: 0 7vw max(4.5vh, env(safe-area-inset-bottom)); }
+  .brief h1 { font-size: clamp(64px, min(20vw, 12vh), 105px); line-height: .92; margin: 10px 0 6px; }
+  .brief h2 { font-size: 21px; }
+  .brief p { margin-bottom: 14px; }
+  .brief .primary { min-width: 196px; }
+  .loadout span { padding: 0 8px; }
+  .status { max-width: 72vw; }
+}
+@media (max-height:540px) and (min-width:651px) {
+  .brief h1 { font-size: 56px; margin: 7px 0; }
+  .brief .input-note { margin-top: 5px; }
+}
+
+#hint[data-tone="counter"] { color: #fff0ab; border-color: #efc751; }

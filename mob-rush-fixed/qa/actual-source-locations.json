@@ -1,0 +1,143 @@
+{
+  "kind": "actual_source_locations",
+  "locations": [
+    {
+      "file": "assets/index-B9hF-kwP.js",
+      "sha256": "804d40a4db1ee13a1d13485fd3cc254b3f07dd7aca480242029855b60a411d83",
+      "symbols": [
+        {
+          "symbol": "Be=class",
+          "characterOffset": 7994,
+          "byteOffset": 7994,
+          "line": 1
+        },
+        {
+          "symbol": "checkOutcome(){",
+          "characterOffset": 16971,
+          "byteOffset": 16971,
+          "line": 1
+        },
+        {
+          "symbol": "finishVictory(){",
+          "characterOffset": 17494,
+          "byteOffset": 17494,
+          "line": 1
+        },
+        {
+          "symbol": "bridge(){",
+          "characterOffset": 75872,
+          "byteOffset": 77467,
+          "line": 45
+        },
+        {
+          "symbol": "loadFixture(e){",
+          "characterOffset": 76237,
+          "byteOffset": 77832,
+          "line": 45
+        },
+        {
+          "symbol": "function Gt(){",
+          "characterOffset": 77939,
+          "byteOffset": 79534,
+          "line": 46
+        },
+        {
+          "symbol": "qt(Jt)",
+          "characterOffset": 78227,
+          "byteOffset": 79822,
+          "line": 46
+        }
+      ]
+    },
+    {
+      "file": "assets/stage-2-Bu_ezQ6n.js",
+      "sha256": "553d0c9532e21a5d224807f251db7811e3c440b0570c55361e78583fb57f1cf0",
+      "symbols": [
+        {
+          "symbol": "gt=class",
+          "characterOffset": 3673,
+          "byteOffset": 3731,
+          "line": 1
+        },
+        {
+          "symbol": "enterCombat(e){",
+          "characterOffset": 4193,
+          "byteOffset": 4251,
+          "line": 1
+        },
+        {
+          "symbol": "retry(){",
+          "characterOffset": 4687,
+          "byteOffset": 4745,
+          "line": 1
+        },
+        {
+          "symbol": "step(e=this.x){",
+          "characterOffset": 5429,
+          "byteOffset": 5487,
+          "line": 1
+        },
+        {
+          "symbol": "bossAttack(){",
+          "characterOffset": 7353,
+          "byteOffset": 7457,
+          "line": 1
+        },
+        {
+          "symbol": "function Fn(e){",
+          "characterOffset": 74940,
+          "byteOffset": 75611,
+          "line": 3
+        },
+        {
+          "symbol": "function On(e=!1){",
+          "characterOffset": 71998,
+          "byteOffset": 72269,
+          "line": 3
+        }
+      ]
+    },
+    {
+      "file": "assets/stage2-simulation.js",
+      "sha256": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67",
+      "symbols": [
+        {
+          "symbol": "class gt",
+          "characterOffset": 6165,
+          "byteOffset": 6261,
+          "line": 99
+        },
+        {
+          "symbol": "enterCombat(phase){",
+          "characterOffset": 7219,
+          "byteOffset": 7315,
+          "line": 113
+        },
+        {
+          "symbol": "retry(){",
+          "characterOffset": 8384,
+          "byteOffset": 8480,
+          "line": 131
+        },
+        {
+          "symbol": "defeatedBoss(){",
+          "characterOffset": 11661,
+          "byteOffset": 11757,
+          "line": 182
+        },
+        {
+          "symbol": "bossAttack(){",
+          "characterOffset": 10754,
+          "byteOffset": 10850,
+          "line": 167
+        },
+        {
+          "symbol": "step(targetX=this.targetX){",
+          "characterOffset": 12250,
+          "byteOffset": 12346,
+          "line": 191
+        }
+      ]
+    }
+  ]
+}

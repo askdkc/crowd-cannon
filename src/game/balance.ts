@@ -4,7 +4,7 @@ export const balance = {
   simulationHz: 60,
   road: { width: 10.8, length: 110, playerZ: 0, laneX: [-3.4, 0, 3.4] },
   input: { maxSpeed: 12, followTime: 0.075, swipeThresholdPx: 24 },
-  defense: { capacity: 360, lineZ: 0.8 },
+  defense: { capacity: 100, lineZ: 0.8, warningDistance: 2.8 },
   cannon: {
     initialCount: 1,
     visualLimit: 48,
@@ -15,7 +15,7 @@ export const balance = {
     damageGrace: 1.1,
   },
   blue: { speed: 11, radius: 0.14, lifetime: 12 },
-  red: { speed: 1.25, radius: 0.14 },
+  red: { speed: 1.25, radius: 0.14, formationHalfWidth: 1.38 },
   combat: { blueVsRed: 1, blueVsElite: 1 },
   elite: { speed: 1.25, radius: 0.95, contactZ: -1.2, reachX: 1.6, attackInterval: 0.65, cannonLossPerHit: 1 },
   boss: {

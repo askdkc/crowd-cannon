@@ -1,0 +1,479 @@
+{
+  "scope": "実アプリの Three.js scene・供給 GLB・animation mixer・instance 行列と描画コードの headless 検査",
+  "limitation": "WebGL rasterization・ブラウザの見え方・Canvas2D の文字描画・音声再生は未確認。画像を見た検証ではない。",
+  "boundariesReplaced": [
+    "WebGLRenderer GPU adapter",
+    "Canvas2D text/ring canvas calls",
+    "modulepreload link feature detection"
+  ],
+  "rendererSha256": "0affae90dcb0f12c5bf4034e7353a9ca133a4e4b74d6130eeaf147a82b9312e5",
+  "loaderSpanSha256": "b263c2042fc46be6ccc1f82065565bd3d2263da2f3ae7bd9dd9668b8fc8cb7b0",
+  "threeBundleSha256": "01b3f44361ec131d78bdf089f518cbaf47aef1ebbb33a2f67d27e73c79cbb618",
+  "passed": 17,
+  "failed": 0,
+  "results": [
+    {
+      "name": "the desert defense stripe marks the breach and disappears in boss arenas",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "supplied assets parse and rigid models are not treated as bones",
+      "status": "passed",
+      "detail": {
+        "models": 25,
+        "skeletonClipNames": [
+          "idle",
+          "windup",
+          "slam",
+          "recover",
+          "death"
+        ]
+      }
+    },
+    {
+      "name": "friendly leader matches collision packet and advances 16 metres per simulation second",
+      "status": "passed",
+      "detail": {
+        "leaderZ": -81,
+        "deltaZ": -0.8,
+        "simulatedSeconds": 0.05
+      }
+    },
+    {
+      "name": "multiplied packet is visually compact at the impact point",
+      "status": "passed",
+      "detail": {
+        "maximumTrailMetres": 0.9193344116210938,
+        "visibleUnits": 24
+      }
+    },
+    {
+      "name": "both escorts occupy their simulated lanes and their instances advance",
+      "status": "passed",
+      "detail": {
+        "leftX": -2.6,
+        "rightX": 2.6,
+        "deltaZ": 0.018333333333333333
+      }
+    },
+    {
+      "name": "dense rear wave has a bounded depth and dead waves remove every instance",
+      "status": "passed",
+      "detail": {
+        "maximumDepthMetres": 31.928436279296875,
+        "budget": 924,
+        "hpStillRepresents": 2850
+      }
+    },
+    {
+      "name": "moving instance pools disable stale-bound frustum culling and upload new matrices",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "all bosses use attack-specific warn and reach the player row at active",
+      "status": "passed",
+      "detail": [
+        {
+          "model": "mage_crimson",
+          "activeSec": 0.8,
+          "nearZ": -76.35
+        },
+        {
+          "model": "dragon_green",
+          "activeSec": 0.85,
+          "nearZ": -141.35000000000002
+        },
+        {
+          "model": "hero_red_titan",
+          "activeSec": 0.9,
+          "nearZ": -211.35000000000002
+        },
+        {
+          "model": "boss_skeleton",
+          "activeSec": 0.85,
+          "nearZ": -291.35
+        }
+      ]
+    },
+    {
+      "name": "split bands match the entire road outside the safe lane",
+      "status": "passed",
+      "detail": [
+        {
+          "safeX": -4,
+          "safeWidth": 3.1999999999999993
+        },
+        {
+          "safeX": 0,
+          "safeWidth": 3.2
+        },
+        {
+          "safeX": 4,
+          "safeWidth": 3.1999999999999993
+        }
+      ]
+    },
+    {
+      "name": "active hit range and visuals share the final active boundary and cancellation",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "rigid bosses retain a release pose during damage and recover without changing collision roots",
+      "status": "passed",
+      "detail": [
+        {
+          "model": "mage_crimson",
+          "activePitchRadians": -0.25
+        },
+        {
+          "model": "dragon_green",
+          "activePitchRadians": -0.25
+        },
+        {
+          "model": "hero_red_titan",
+          "activePitchRadians": -0.25
+        }
+      ]
+    },
+    {
+      "name": "actual skeleton mixer contacts at 0.22 sec for both attack kinds",
+      "status": "passed",
+      "detail": [
+        {
+          "kind": "targeted",
+          "windupSec": 0.85,
+          "contactClipSec": 0.21999999999999997
+        },
+        {
+          "kind": "split",
+          "windupSec": 1.35,
+          "contactClipSec": 0.21999999999999997
+        }
+      ]
+    },
+    {
+      "name": "opening slam and flying cannon retain their shared contact frame",
+      "status": "passed",
+      "detail": {
+        "contactWorldZ": -292,
+        "flyingWorldZAtPoint7Sec": -244
+      }
+    },
+    {
+      "name": "landing uses actual three brutes instead of duplicate preview actors",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "death cosmetics survive the fast march while gameplay stays unblocked",
+      "status": "passed",
+      "detail": {
+        "phase": "march",
+        "cosmeticAgeSec": 0.2333333333333333
+      }
+    },
+    {
+      "name": "won finishes the actual death clip with a capped visual-only tail",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "paused frame is deterministic and reduced motion preserves hazard geometry",
+      "status": "passed",
+      "detail": null
+    }
+  ],
+  "baseline": {
+    "file": "assets/stage-2-Bu_ezQ6n.js",
+    "originalFileSha256": "553d0c9532e21a5d224807f251db7811e3c440b0570c55361e78583fb57f1cf0",
+    "rendererSpanSha256": "9076ce11f2cce2ea631f90e6da229bb1cdaa1e85f6690115ee1ce0a73a38fcef",
+    "expectedFailures": [
+      "friendly leader does not match logical packet",
+      "escort x offset ignored",
+      "rear wave extends beyond the visible depth budget"
+    ],
+    "originalRearDepthMetres": 83.68064880371094
+  },
+  "assets": [
+    {
+      "file": "assets/models/boss_cleaver_flame.glb",
+      "sha256": "d9e05bc2fee549fcc351cacb1da66d560adfc162626122d1003b5526d17a5678",
+      "nodes": [
+        "boss_cleaver_flame",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/boss_skeleton.glb",
+      "sha256": "df605e8902a5994a59c4f861270b3480ffa4776fdc25773bc50b1785820b6d46",
+      "nodes": [
+        "boss_skeleton",
+        "SkeletonRoot",
+        "SpinePivot",
+        "ArmSwing",
+        "WeaponAnchor",
+        "(unnamed mesh)",
+        "(unnamed mesh)",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 1.399999976158142
+        },
+        {
+          "name": "windup",
+          "duration": 0.800000011920929
+        },
+        {
+          "name": "slam",
+          "duration": 0.5699999928474426
+        },
+        {
+          "name": "recover",
+          "duration": 0.699999988079071
+        },
+        {
+          "name": "death",
+          "duration": 1.2000000476837158
+        }
+      ]
+    },
+    {
+      "file": "assets/models/cannon_nine.glb",
+      "sha256": "adb1b8327ac99de89c2cfdbd8435fe3d6cfc0deac2ee534b60d023ffa06a482a",
+      "nodes": [
+        "cannon_nine",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/cannon_pirate.glb",
+      "sha256": "5ca7a2b37c2fd71e23abcbc66962b27bc18fd3c725467663d4b1f28234fb8d7c",
+      "nodes": [
+        "cannon_pirate",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/cannon_single.glb",
+      "sha256": "c199573f29a29a59ce2cf1b23f4bb23ac2cab50020490f27767fe3629eefb0eb",
+      "nodes": [
+        "cannon_single",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/cannon_triple.glb",
+      "sha256": "76538989c93bd61494c24c44b9fa6b38e6421d98d2f3358764617c43ac7b8799",
+      "nodes": [
+        "cannon_triple",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/desert_rock.glb",
+      "sha256": "be4187e4ae91193b31643e4fa0e9dc0f24846eeaf510a9d77a09eb816639ddd8",
+      "nodes": [
+        "desert_rock",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/dragon_green.glb",
+      "sha256": "539d8a530a798963a3100caab080e6b0e6562666d23fb32930296aa03b294418",
+      "nodes": [
+        "dragon_green",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/enemy_brute.glb",
+      "sha256": "ac9a91216f78fa2ee131ce155c6f0c78f0d704f9fed3070e30c41630c3caa146",
+      "nodes": [
+        "enemy_brute",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/fence_tile.glb",
+      "sha256": "4611f8efa754326a8203572ac1910eefbdf1ef5101cfefc348dfea5caec191fd",
+      "nodes": [
+        "fence_tile",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/gate_frame.glb",
+      "sha256": "d8fb0d83d67e7a81c19bfbea554b41758335bae20913b4c81554afe9e45ec7ff",
+      "nodes": [
+        "gate_frame",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/hero_blue.glb",
+      "sha256": "243398e50811f3057f55eefd46fe6a8044cfefaa0ec22a898eb4e556e1d59b45",
+      "nodes": [
+        "hero_blue",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/hero_gold.glb",
+      "sha256": "8c363c58ec375aff7e36cf1b84e33ecea8f96e69cbb6097c615cbb8b4f0197d7",
+      "nodes": [
+        "hero_gold",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/hero_red_titan.glb",
+      "sha256": "daba19ed3bb3f2faa8013900b455669be98b1a0743e761390db0fa198c3f7d0c",
+      "nodes": [
+        "hero_red_titan",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/mage_crimson.glb",
+      "sha256": "9381bfda0a00a4ab9c0f2a0bdca89116c3be1846e7da5fbf7e643043b5d47d95",
+      "nodes": [
+        "mage_crimson",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_blue.glb",
+      "sha256": "a4b5c00a8c97052ace82cb838aaa7b603ffcc4eb07745e305686789ff30fe544",
+      "nodes": [
+        "mob_blue",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_blue_lod.glb",
+      "sha256": "9832416ea59c69bfe6eb1d739ec2c94386c7c21fd7b224c018813d23301d2f7e",
+      "nodes": [
+        "mob_blue_lod",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_ice.glb",
+      "sha256": "69502c5b7906aee6f50072025795b106fcb8a1f48382d27e24b9aef063477079",
+      "nodes": [
+        "mob_ice",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_red.glb",
+      "sha256": "f63c11cc59add81c99163ce9cff94ba0fad81e4cb7acc78dbcd54c543952161f",
+      "nodes": [
+        "mob_red",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_red_lod.glb",
+      "sha256": "8b1f6ec6dca1478fa472fbf5c3b5fe294008ad1b0df95510dc7c1c17c0834caf",
+      "nodes": [
+        "mob_red_lod",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/pickup_panel.glb",
+      "sha256": "079d29722841f3bfde86b9dce4f2a7f64a79e55407b33c12a3a82fc95f5402a7",
+      "nodes": [
+        "pickup_panel",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/projectile_gold.glb",
+      "sha256": "b5396292d36d48e2278e812f97c016638a1afd002686ee24440b5e9103276ac9",
+      "nodes": [
+        "projectile_gold",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/road_tile.glb",
+      "sha256": "9e5a1005f05c6306ae7a76ea43db73baba7f880ac1e2dc9956474dd9ae76e756",
+      "nodes": [
+        "road_tile",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/upgrade_pedestal.glb",
+      "sha256": "eff04d6f82cc621b5c509901de739ef00cd4e1d29e7483017255c6dd24d996fe",
+      "nodes": [
+        "upgrade_pedestal",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    },
+    {
+      "file": "assets/models/vfx_ring.glb",
+      "sha256": "b69b2a29adb9c46baf380c6ba4d3fbecf37ec0a8ccabf27774b283334c149f45",
+      "nodes": [
+        "vfx_ring",
+        "(unnamed mesh)"
+      ],
+      "skins": 0,
+      "animations": []
+    }
+  ]
+}

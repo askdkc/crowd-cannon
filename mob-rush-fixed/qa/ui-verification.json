@@ -1,0 +1,101 @@
+{
+  "scope": "Shipped stage2 entry functions in Node VM with DOM, audio and draw boundaries stubbed; real simulation imported. No browser/WebGL run.",
+  "entrySha256": "974dc7eeeef4498fc8ff52efb719a4498c16c6e29282be397902f537a842223d",
+  "simulationSha256": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67",
+  "results": [
+    {
+      "name": "fixed clock at 10Hz",
+      "status": "passed",
+      "detail": {
+        "renderHz": 10,
+        "fixedTicks": 60,
+        "simulationSec": 1
+      }
+    },
+    {
+      "name": "fixed clock at 30Hz",
+      "status": "passed",
+      "detail": {
+        "renderHz": 30,
+        "fixedTicks": 60,
+        "simulationSec": 1
+      }
+    },
+    {
+      "name": "fixed clock at 60Hz",
+      "status": "passed",
+      "detail": {
+        "renderHz": 60,
+        "fixedTicks": 60,
+        "simulationSec": 1
+      }
+    },
+    {
+      "name": "fixed clock at 120Hz",
+      "status": "passed",
+      "detail": {
+        "renderHz": 120,
+        "fixedTicks": 60,
+        "simulationSec": 1
+      }
+    },
+    {
+      "name": "pause freezes actual simulation and resumes without queued damage",
+      "status": "passed",
+      "detail": {
+        "pausedWallSeconds": 59.9,
+        "ticksAfterResume": 7
+      }
+    },
+    {
+      "name": "hidden tab cannot advance combat",
+      "status": "passed"
+    },
+    {
+      "name": "held movement survives wave clear",
+      "status": "passed",
+      "detail": {
+        "xAtClear": 0.13333333333333333,
+        "xDuringMarch": 2.6666666666666665
+      }
+    },
+    {
+      "name": "active drag capture survives normal wave clear",
+      "status": "passed"
+    },
+    {
+      "name": "HUD names the actual split safe lane and remaining pressure",
+      "status": "passed"
+    },
+    {
+      "name": "split warnings identify the safe lane and clear their emphasis after impact",
+      "status": "passed"
+    },
+    {
+      "name": "victory presentation advances without further combat ticks",
+      "status": "passed"
+    },
+    {
+      "name": "tracks the siege record separately from earlier difficulty settings",
+      "status": "passed"
+    },
+    {
+      "name": "stage1 Continue targets auto-start stage2 entry",
+      "status": "passed",
+      "detail": "Static navigation contract only; browser navigation was blocked by environment policy."
+    }
+  ],
+  "mutations": [
+    {
+      "name": "clear held keys on phase transition",
+      "detected": true,
+      "evidence": "Held key was cleared on wave clear"
+    },
+    {
+      "name": "restore five-step frame budget",
+      "detected": true,
+      "evidence": "10Hz ran 0.8333333333333334s instead of 1s"
+    }
+  ],
+  "passed": true
+}

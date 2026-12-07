@@ -24,6 +24,7 @@ const MAX_UNITS = 20000;
 class UnitPool {
   readonly px = new Float32Array(MAX_UNITS);
   readonly pz = new Float32Array(MAX_UNITS);
+  readonly shotTargetX = new Float32Array(MAX_UNITS);
   readonly prevX = new Float32Array(MAX_UNITS);
   readonly prevZ = new Float32Array(MAX_UNITS);
   readonly count = new Uint32Array(MAX_UNITS);
@@ -58,6 +59,7 @@ class UnitPool {
     }
     this.px[i] = x;
     this.pz[i] = z;
+    this.shotTargetX[i] = x;
     this.prevX[i] = x;
     this.prevZ[i] = z;
     this.count[i] = count;
@@ -166,6 +168,8 @@ export class Simulation {
   cannonCount = 0;
   bridgeHealth: number = balance.defense.capacity;
   private shotAccumulator = 0;
+  private sweepColumn = 3;
+  private infantryAtBridge = false;
   private ramAccumulator = 0;
   private hullCooldown = 0;
 
@@ -202,6 +206,8 @@ export class Simulation {
     this.cannonCount = stage.player.cannonCount;
     this.bridgeHealth = balance.defense.capacity;
     this.shotAccumulator = 0;
+    this.sweepColumn = 3;
+    this.infantryAtBridge = false;
     this.ramAccumulator = 0;
     this.hullCooldown = 0;
     this.waveSpawnAccumulator = 0;
@@ -348,7 +354,12 @@ export class Simulation {
       this.shotAccumulator -= 1;
       const spread = Math.min(1.05, .35 + (this.cannonCount-1)*.055);
       const sx = Math.max(-5.15,Math.min(5.15,this.playerX + rngRange(this.rng, -spread, spread)));
-      this.units.spawn(sx, balance.road.playerZ - 0.4, 0, 1);
+      const slot = this.units.spawn(sx, balance.road.playerZ - 0.4, 0, 1);
+      if (slot >= 0 && Math.abs(this.playerX) < balance.blue.radius) {
+        // Seven overlapping firing lines cover the infantry formation in one cycle.
+        this.units.shotTargetX[slot] = (this.sweepColumn - 3) * balance.red.formationHalfWidth / 3;
+        this.sweepColumn = (this.sweepColumn + 3) % 7;
+      }
       this.events.push({ type: 'Shot', x: sx, z: balance.road.playerZ - 0.4, count: 1 });
     }
   }
@@ -362,13 +373,11 @@ export class Simulation {
       pool.prevX[i] = pool.px[i];
       pool.prevZ[i] = pool.pz[i];
       if (pool.team[i] === 0) {
+        const dx = pool.shotTargetX[i] - pool.px[i];
+        pool.px[i] += Math.sign(dx) * Math.min(Math.abs(dx), balance.blue.speed * dt * .75);
         pool.pz[i] -= balance.blue.speed * dt;
       } else {
         pool.pz[i] += balance.red.speed * dt;
-        // Gentle crowd drift toward the player lane keeps the front responsive
-        // to lateral positioning, bounded so the crowd stays central-ish.
-        const drift = Math.max(-0.09, Math.min(0.09, (this.playerX - pool.px[i]) * 0.038));
-        pool.px[i] += drift * dt;
       }
       pool.age[i] += dt;
     }
@@ -385,7 +394,7 @@ export class Simulation {
       let targetT = Number.POSITIVE_INFINITY;
 
       // red soldiers: swept-cell query, nearest hit along the sweep wins.
-      this.grid.sweep(pool.px[i], pool.prevZ[i], pool.px[i], pool.pz[i], radius + balance.red.radius, (r) => {
+      this.grid.sweep(pool.prevX[i], pool.prevZ[i], pool.px[i], pool.pz[i], radius + balance.red.radius, (r) => {
         if (pool.alive[r] === 0 || pool.team[r] !== 1) return;
         if (circleTouch(pool.prevX[i], pool.prevZ[i], pool.px[i], pool.pz[i], radius, pool.px[r], pool.pz[r], balance.red.radius)) {
           const t = segT(pool.prevX[i], pool.prevZ[i], pool.px[i], pool.pz[i], pool.px[r], pool.pz[r]);
@@ -547,6 +556,7 @@ export class Simulation {
     const pool = this.units;
     const reachZ = balance.road.playerZ - 0.9;
     let rammed = 0;
+    this.infantryAtBridge = false;
     for (let i = 0; i < pool.size; i++) {
       if (pool.alive[i] === 0 || pool.team[i] !== 1) continue;
       if (pool.pz[i] >= reachZ && pool.pz[i] <= .45 && Math.abs(pool.px[i] - this.playerX) < 1.4) {
@@ -555,6 +565,8 @@ export class Simulation {
       } else if (pool.pz[i] >= balance.defense.lineZ) {
         this.bridgeHealth = Math.max(0, this.bridgeHealth - pool.count[i]);
         pool.kill(i);
+      } else if (pool.pz[i] >= balance.defense.lineZ - balance.defense.warningDistance) {
+        this.infantryAtBridge = true;
       }
     }
     if (rammed > 0) {
@@ -695,6 +707,7 @@ export class Simulation {
       redAlive: this.units.aliveRed,
       blueAlive: this.units.aliveBlue,
       bridgeHealth: this.bridgeHealth,
+      infantryAtBridge: this.infantryAtBridge,
       walls: this.walls.map((w) => ({ id: w.id, hp: w.hp, maxHp: w.maxHp, status: w.status })),
       elites: this.elites.map((e) => ({ kind: e.kind, id: e.id, hp: e.hp, maxHp: e.maxHp, alive: e.alive })),
       lanes: this.lanes.map((l) => ({ id: l.id, released: l.released, collected: l.collected })),

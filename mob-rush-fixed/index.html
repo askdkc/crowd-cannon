@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1114" />
+    <title>Crowd Cannon — Vector Arcade</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./art/bridge-vanguard.webp" as="image" />
+    <script type="module" crossorigin src="./assets/index-B9hF-kwP.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/WorldLabels-D45QKlU7.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DzVURsdk.css">
+  </head>
+  <body data-phase="ready">
+    <header class="topbar">
+      <div class="nav-inner">
+        <a class="brand" href="./" aria-label="Vector Arcade title screen"
+          ><i class="brand-mark"></i><span>VECTOR<span class="brand-light">ARCADE</span></span></a
+        >
+        <nav aria-label="Game navigation">
+          <button id="nav-mission" class="nav-active">Mission control</button
+          ><button data-guide>Field guide</button>
+        </nav>
+        <div class="utilities">
+          <button id="btn-mute" class="sound" aria-label="Mute sound" aria-pressed="false">
+            <i data-icon="volume"></i><span id="sound-label">Sound on</span></button
+          ><button id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen">
+            <i data-icon="expand"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="menu-surface">
+    <main id="app">
+      <section id="screen-ready">
+        <div class="key-art">
+          <div class="art-shade" aria-hidden="true"></div>
+          <i class="registration tl"></i><i class="registration tr"></i><i class="registration bl"></i
+          ><i class="registration br"></i>
+          <div class="briefing">
+            <div class="mission-tag">
+              <span class="slashes"></span> Operation 01 <b>/</b> Bridge defense
+            </div>
+            <h1><span>CROWD</span><em>CANNON</em></h1>
+            <div class="kana" lang="ja">クラウド・キャノン</div>
+            <p>Break the barriers. Build your squad.<br />Hold the bridge against the Crimson Legion.</p>
+            <div class="hero-actions">
+              <button id="btn-start" class="primary"><i data-icon="play"></i>Deploy squad</button
+              ><button data-controls class="quiet"><i data-icon="gamepad"></i>Controls</button>
+            </div>
+          </div>
+          <span class="art-caption"><i></i> Rubicon River <b>//</b> Sector 07</span>
+        </div>
+        <div class="intel">
+          <div>
+            <i data-icon="bridge"></i>
+            <div><small>Battle Field</small><strong>Rubicon River Bridge</strong></div>
+          </div>
+          <div>
+            <i data-icon="hostile"></i>
+            <div><small>Hostile faction</small><strong>Crimson Legion</strong></div>
+          </div>
+          <div>
+            <i data-icon="squad"></i>
+            <div><small>Game mode</small><strong>Single-player defense</strong></div>
+          </div>
+        </div>
+      </section>
+      <section id="stage" aria-label="Bridge battlefield">
+        <div id="canvas-host"></div>
+        <div class="battle-bar">
+          <span class="mission-tag"><span class="slashes"></span> Operation 01</span
+          ><b id="battle-name">Rubicon River Bridge</b><small id="field-tally"></small>
+          <small id="bridge-strength"><span>Bridge defense</span> <b id="bridge-points"></b></small>
+          <progress hidden id="boss-health" aria-label="Boss health"></progress>
+        </div>
+        <div class="live-count"><small>Squad</small><strong id="cannon-count">01</strong><span id="squad-loss" hidden></span></div>
+        <button id="btn-pause" class="icon-btn" aria-label="Pause mission">
+          <i data-icon="pause"></i>
+        </button>
+        <div class="field-message" id="field-message" aria-live="polite"></div>
+        <div id="red-vignette"></div>
+        <div id="screen-paused" class="overlay hidden">
+          <div class="modal-panel">
+            <span class="mission-tag">Operation 01</span>
+            <h2>Mission paused</h2>
+            <button id="btn-resume" class="primary">Resume mission</button
+            ><button id="btn-restart-paused" class="outline">Restart mission</button
+            ><button class="text-btn" data-home>Title screen</button>
+          </div>
+        </div>
+        <div id="screen-victory" class="overlay hidden">
+          <div class="modal-panel">
+            <span class="mission-tag">Mission report</span>
+            <h2>Bridge secured</h2>
+            <p id="victory-stats"></p>
+            <a id="next-stage" class="primary" href="./stage-2.html?continue=1">Continue to Stage 2</a>
+            <button id="btn-retry-victory" class="outline">Deploy again</button
+            ><button class="text-btn" data-home>Title screen</button>
+          </div>
+        </div>
+        <div id="screen-defeat" class="overlay hidden">
+          <div class="modal-panel">
+            <span class="mission-tag">Mission report</span>
+            <h2>Bridge overrun</h2>
+            <p id="defeat-reason"></p>
+            <p id="defeat-stats"></p>
+            <button id="btn-retry-defeat" class="primary">Retry mission</button
+            ><button class="text-btn" data-home>Title screen</button>
+          </div>
+        </div>
+        <div id="screen-nogl" class="overlay hidden">
+          <div class="modal-panel">
+            <h2>3D rendering unavailable</h2>
+            <p>Enable hardware acceleration in your browser to deploy.</p>
+            <button id="btn-reload-nogl" class="primary">Reload game</button>
+          </div>
+        </div>
+        <div id="screen-contextlost" class="overlay hidden">
+          <div class="modal-panel">
+            <h2>Graphics interrupted</h2>
+            <p>Reload the mission to reconnect to the GPU.</p>
+            <button id="btn-reload-lost" class="primary">Reload game</button>
+          </div>
+        </div>
+        <div id="debug-panel" class="hidden"></div>
+      </section>
+      <footer>
+        <span><i class="status-dot"></i><b id="status-text">System ready</b></span
+        ><span class="input-note"><i data-icon="keyboard"></i> Keyboard <b>/</b> Touch supported</span>
+      </footer>
+    </main>
+    </div>
+    <dialog id="controls-dialog">
+      <div class="dialog-head">
+        <span class="mission-tag">Field manual</span
+        ><button class="icon-btn" data-close aria-label="Close controls">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <h2>Controls</h2>
+      <dl class="bindings">
+        <div>
+          <dt>Move squad</dt>
+          <dd><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd></dd>
+        </div>
+        <div>
+          <dt>Touch</dt>
+          <dd>Swipe one lane left or right</dd>
+        </div>
+        <div>
+          <dt>Mouse</dt>
+          <dd>Drag left or right</dd>
+        </div>
+        <div>
+          <dt>Pause mission</dt>
+          <dd><kbd>Esc</kbd></dd>
+        </div>
+      </dl>
+      <p>
+        Your cannon fires automatically. Break the left barrier and catch the blue panels to grow your
+        squad. Intercept infantry before they cross the gold line behind you. If bridge defense reaches zero, the mission ends.
+      </p>
+      <button data-close class="primary">Understood</button>
+    </dialog>
+    <dialog id="guide-dialog">
+      <div class="dialog-head">
+        <span class="mission-tag">Field guide</span
+        ><button class="icon-btn" data-close aria-label="Close field guide">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div class="guide-layout">
+        <div class="model-bay">
+          <div
+            id="model-host"
+            tabindex="0"
+            aria-label="3D operator. Drag or use arrow keys to rotate."
+          ></div>
+          <span><i data-icon="rotate"></i> Drag to rotate</span>
+        </div>
+        <div class="dossier">
+          <div class="switcher">
+            <button data-operator="mica" aria-pressed="true">Mica</button
+            ><button data-operator="rook" aria-pressed="false">Rook</button>
+          </div>
+          <small id="pilot-role">Vanguard / Squad leader</small>
+          <h2 id="pilot-name">Mica</h2>
+          <p id="pilot-bio">
+            Mica commands the launch rover. Steer her toward a barrier to open a supply lane, then catch
+            its panels to reinforce the formation.
+          </p>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

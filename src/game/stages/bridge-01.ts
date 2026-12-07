@@ -1,3 +1,5 @@
+import { balance } from '../balance';
+
 export interface StageWalls {
   id: string;
   x: number;
@@ -54,11 +56,11 @@ export const bridge01 = {
     { id: 'left-upgrades', x: -3.4, value: 1, releaseDelay: 0.2, interval: 0.28, count: 144 },
     { id: 'right-upgrades', x: 3.4, value: 99, releaseDelay: 0.8, interval: 2.8, count: 3 },
   ],
-  initialCrowd: { count: 2400, xMin: -2.1, xMax: 2.1, zMin: -49, zMax: -9.8 },
+  initialCrowd: { count: 2400, xMin: -balance.red.formationHalfWidth, xMax: balance.red.formationHalfWidth, zMin: -49, zMax: -9.8 },
   elites: [
     { id: 'elite-150', hp: 150, x: 0, z: -17 },
     { id: 'elite-500', hp: 500, x: 0.3, z: -35 },
   ],
   finalBoss: { id: 'crimson-regent', hp: 42000, x: 0, z: -14 },
-  waves: [{ from: 0, to: 28, unitsPerSecond: 34, spawnZ: -50, xMin: -2.1, xMax: 2.1 }],
+  waves: [{ from: 0, to: 28, unitsPerSecond: 34, spawnZ: -50, xMin: -balance.red.formationHalfWidth, xMax: balance.red.formationHalfWidth }],
 } as const satisfies Stage;

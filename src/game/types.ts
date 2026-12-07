@@ -102,6 +102,7 @@ export interface GameSnapshot {
   redAlive: number;
   blueAlive: number;
   bridgeHealth: number;
+  infantryAtBridge: boolean;
   walls: ReadonlyArray<Pick<WallState, 'id' | 'hp' | 'maxHp' | 'status'>>;
   elites: ReadonlyArray<Pick<EliteState, 'kind' | 'id' | 'hp' | 'maxHp' | 'alive'>>;
   lanes: ReadonlyArray<{ id: string; released: boolean; collected: number }>;

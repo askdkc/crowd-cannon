@@ -333,6 +333,9 @@ h1 em {
   color: #11191c;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
 }
+#next-stage {
+  text-decoration: none;
+}
 .primary:hover {
   background: #ff795f;
   color: #131918;

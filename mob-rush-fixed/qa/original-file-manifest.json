@@ -1,0 +1,212 @@
+{
+  "uploaded_file": "mob-rush-dist.zip",
+  "archive_bytes": 2611385,
+  "archive_sha256": "0c5f60a00949bbd61de175de4d9edcbea738a7e5e831604219b3964d4c258eb5",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1060,
+      "sha256": "99a2e2714edc2a03c07f7e18dcfbdc45e930a86c3c3260a490adaf8a4123dc9f"
+    },
+    {
+      "path": "art/bridge-vanguard.webp",
+      "bytes": 523834,
+      "sha256": "eee9e52feb1cb99a2d24d573b55b1eef072d8f8be61f02a04e08a26f6edf7195"
+    },
+    {
+      "path": "assets/WorldLabels-D45QKlU7.js",
+      "bytes": 636079,
+      "sha256": "01b3f44361ec131d78bdf089f518cbaf47aef1ebbb33a2f67d27e73c79cbb618"
+    },
+    {
+      "path": "assets/bridge-drive-CDPhFnCI.mp3",
+      "bytes": 493758,
+      "sha256": "c6b2468db0dab7e4f16579ed4fa5c1208f30d75c049e642f9c648606bd302a14"
+    },
+    {
+      "path": "assets/crimson-regent-Bq9lEIjA.mp3",
+      "bytes": 442558,
+      "sha256": "db6f2858bae80326ce51aab7b7e04f199e41e35e66819ba38c3c580e8be7097d"
+    },
+    {
+      "path": "assets/index-CgKn4EL5.js",
+      "bytes": 79096,
+      "sha256": "52d4b6d11daaa08bc5bb7d213d624a39ebb02f131fc0a253b7bdfb51876d08dc"
+    },
+    {
+      "path": "assets/index-DzVURsdk.css",
+      "bytes": 13522,
+      "sha256": "b8d0dc9ac66cc8ac7b915f09ea73735b61eb0b13aadd3274ac4bfe6c92b84aa0"
+    },
+    {
+      "path": "assets/models/boss_cleaver_flame.glb",
+      "bytes": 12208,
+      "sha256": "d9e05bc2fee549fcc351cacb1da66d560adfc162626122d1003b5526d17a5678"
+    },
+    {
+      "path": "assets/models/boss_skeleton.glb",
+      "bytes": 531064,
+      "sha256": "df605e8902a5994a59c4f861270b3480ffa4776fdc25773bc50b1785820b6d46"
+    },
+    {
+      "path": "assets/models/cannon_nine.glb",
+      "bytes": 185208,
+      "sha256": "adb1b8327ac99de89c2cfdbd8435fe3d6cfc0deac2ee534b60d023ffa06a482a"
+    },
+    {
+      "path": "assets/models/cannon_pirate.glb",
+      "bytes": 158012,
+      "sha256": "5ca7a2b37c2fd71e23abcbc66962b27bc18fd3c725467663d4b1f28234fb8d7c"
+    },
+    {
+      "path": "assets/models/cannon_single.glb",
+      "bytes": 60792,
+      "sha256": "c199573f29a29a59ce2cf1b23f4bb23ac2cab50020490f27767fe3629eefb0eb"
+    },
+    {
+      "path": "assets/models/cannon_triple.glb",
+      "bytes": 91896,
+      "sha256": "76538989c93bd61494c24c44b9fa6b38e6421d98d2f3358764617c43ac7b8799"
+    },
+    {
+      "path": "assets/models/desert_rock.glb",
+      "bytes": 5604,
+      "sha256": "be4187e4ae91193b31643e4fa0e9dc0f24846eeaf510a9d77a09eb816639ddd8"
+    },
+    {
+      "path": "assets/models/dragon_green.glb",
+      "bytes": 203352,
+      "sha256": "539d8a530a798963a3100caab080e6b0e6562666d23fb32930296aa03b294418"
+    },
+    {
+      "path": "assets/models/enemy_brute.glb",
+      "bytes": 338140,
+      "sha256": "ac9a91216f78fa2ee131ce155c6f0c78f0d704f9fed3070e30c41630c3caa146"
+    },
+    {
+      "path": "assets/models/fence_tile.glb",
+      "bytes": 7644,
+      "sha256": "4611f8efa754326a8203572ac1910eefbdf1ef5101cfefc348dfea5caec191fd"
+    },
+    {
+      "path": "assets/models/gate_frame.glb",
+      "bytes": 14120,
+      "sha256": "d8fb0d83d67e7a81c19bfbea554b41758335bae20913b4c81554afe9e45ec7ff"
+    },
+    {
+      "path": "assets/models/hero_blue.glb",
+      "bytes": 332936,
+      "sha256": "243398e50811f3057f55eefd46fe6a8044cfefaa0ec22a898eb4e556e1d59b45"
+    },
+    {
+      "path": "assets/models/hero_gold.glb",
+      "bytes": 332956,
+      "sha256": "8c363c58ec375aff7e36cf1b84e33ecea8f96e69cbb6097c615cbb8b4f0197d7"
+    },
+    {
+      "path": "assets/models/hero_red_titan.glb",
+      "bytes": 333012,
+      "sha256": "daba19ed3bb3f2faa8013900b455669be98b1a0743e761390db0fa198c3f7d0c"
+    },
+    {
+      "path": "assets/models/mage_crimson.glb",
+      "bytes": 177420,
+      "sha256": "9381bfda0a00a4ab9c0f2a0bdca89116c3be1846e7da5fbf7e643043b5d47d95"
+    },
+    {
+      "path": "assets/models/mob_blue.glb",
+      "bytes": 185184,
+      "sha256": "a4b5c00a8c97052ace82cb838aaa7b603ffcc4eb07745e305686789ff30fe544"
+    },
+    {
+      "path": "assets/models/mob_blue_lod.glb",
+      "bytes": 16700,
+      "sha256": "9832416ea59c69bfe6eb1d739ec2c94386c7c21fd7b224c018813d23301d2f7e"
+    },
+    {
+      "path": "assets/models/mob_ice.glb",
+      "bytes": 185204,
+      "sha256": "69502c5b7906aee6f50072025795b106fcb8a1f48382d27e24b9aef063477079"
+    },
+    {
+      "path": "assets/models/mob_red.glb",
+      "bytes": 185204,
+      "sha256": "f63c11cc59add81c99163ce9cff94ba0fad81e4cb7acc78dbcd54c543952161f"
+    },
+    {
+      "path": "assets/models/mob_red_lod.glb",
+      "bytes": 16740,
+      "sha256": "8b1f6ec6dca1478fa472fbf5c3b5fe294008ad1b0df95510dc7c1c17c0834caf"
+    },
+    {
+      "path": "assets/models/pickup_panel.glb",
+      "bytes": 3752,
+      "sha256": "079d29722841f3bfde86b9dce4f2a7f64a79e55407b33c12a3a82fc95f5402a7"
+    },
+    {
+      "path": "assets/models/projectile_gold.glb",
+      "bytes": 19332,
+      "sha256": "b5396292d36d48e2278e812f97c016638a1afd002686ee24440b5e9103276ac9"
+    },
+    {
+      "path": "assets/models/road_tile.glb",
+      "bytes": 6296,
+      "sha256": "9e5a1005f05c6306ae7a76ea43db73baba7f880ac1e2dc9956474dd9ae76e756"
+    },
+    {
+      "path": "assets/models/upgrade_pedestal.glb",
+      "bytes": 5072,
+      "sha256": "eff04d6f82cc621b5c509901de739ef00cd4e1d29e7483017255c6dd24d996fe"
+    },
+    {
+      "path": "assets/models/vfx_ring.glb",
+      "bytes": 42692,
+      "sha256": "b69b2a29adb9c46baf380c6ba4d3fbecf37ec0a8ccabf27774b283334c149f45"
+    },
+    {
+      "path": "assets/sortie-signal-Cl6Z6hqe.mp3",
+      "bytes": 520403,
+      "sha256": "98aa5180894cded85c31738fbcd7efa40ae870637ffa4c8b869daf0fb5eafc24"
+    },
+    {
+      "path": "assets/stage-2-Bu_ezQ6n.js",
+      "bytes": 76786,
+      "sha256": "553d0c9532e21a5d224807f251db7811e3c440b0570c55361e78583fb57f1cf0"
+    },
+    {
+      "path": "assets/stage-2-C3wodUtF.css",
+      "bytes": 6301,
+      "sha256": "a6c7050565f5f14bb85a27a280f1706a7344c23149050c635fce7fefb3e89869"
+    },
+    {
+      "path": "bridge.html",
+      "bytes": 219,
+      "sha256": "14ba65ba211e278ea492d0a4f8d087b9bd5501d98c6dd31f93e4afefcdacaf3e"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "bytes": 6167,
+      "sha256": "046ee27d8bddc6b6ee08eee53c96dbf3ec1f6df561644e018507dd8ffcb11d31"
+    },
+    {
+      "path": "fonts/barlow-black-italic.woff2",
+      "bytes": 23212,
+      "sha256": "b58672f4b405724353d140e19cfead74fefc9004271e846d4884cd9b76f36dbf"
+    },
+    {
+      "path": "fonts/barlow-bold.woff2",
+      "bytes": 22444,
+      "sha256": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8"
+    },
+    {
+      "path": "index.html",
+      "bytes": 8561,
+      "sha256": "70e775b9a17bacd7c645861a2c4c46f58c8c7f981e472ab19faa3a6d52c5f83a"
+    },
+    {
+      "path": "stage-2.html",
+      "bytes": 3457,
+      "sha256": "ef4038fc3ef80967da7ce685362c2b72d45413a15110c5f1ce1517c9a2633849"
+    }
+  ]
+}

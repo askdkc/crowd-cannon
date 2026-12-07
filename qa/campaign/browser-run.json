@@ -1,0 +1,156 @@
+{
+  "buffer": [
+    624,
+    1350
+  ],
+  "dpr": 2,
+  "frames": 6549,
+  "maximum": 18.70000000000437,
+  "median": 16.69999999999709,
+  "p95": 18.100000000002183,
+  "pauses": 0,
+  "phases": [
+    {
+      "seconds": 0,
+      "objective": "巨骸骨との遭遇",
+      "phase": "intro",
+      "power": 1,
+      "shots": 3,
+      "weapon": "青小人"
+    },
+    {
+      "seconds": 10.718,
+      "objective": "吹き飛ばし",
+      "phase": "flight",
+      "power": 1,
+      "shots": 3,
+      "weapon": "青小人"
+    },
+    {
+      "seconds": 15.418,
+      "objective": "強化地点に着地",
+      "phase": "landing",
+      "power": 1,
+      "shots": 3,
+      "weapon": "青小人"
+    },
+    {
+      "seconds": 15.617,
+      "objective": "強化地点を防衛",
+      "phase": "desert",
+      "power": 1,
+      "shots": 1,
+      "weapon": "青小人"
+    },
+    {
+      "seconds": 65.099,
+      "objective": "紅の術者へ進軍",
+      "phase": "march",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 68.099,
+      "objective": "紅の術者",
+      "phase": "battle",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 71.999,
+      "objective": "撃破",
+      "phase": "death",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 73.199,
+      "objective": "緑のドラゴンへ進軍",
+      "phase": "march",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 76.197,
+      "objective": "緑のドラゴン",
+      "phase": "battle",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 80.699,
+      "objective": "撃破",
+      "phase": "death",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 81.898,
+      "objective": "赤巨人へ進軍",
+      "phase": "march",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 84.899,
+      "objective": "赤巨人",
+      "phase": "battle",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 90.398,
+      "objective": "撃破",
+      "phase": "death",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 91.598,
+      "objective": "巨骸骨へ進軍",
+      "phase": "march",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 94.598,
+      "objective": "巨骸骨との再戦",
+      "phase": "battle",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 107.948,
+      "objective": "撃破",
+      "phase": "death",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    },
+    {
+      "seconds": 109.148,
+      "objective": "作戦完了",
+      "phase": "won",
+      "power": 2,
+      "shots": 307,
+      "weapon": "黄色弾"
+    }
+  ],
+  "resources": [],
+  "result": "巨骸骨を撃破しました。\n作戦時間 109 秒　最速 109 秒",
+  "viewport": [
+    390,
+    844
+  ]
+}

@@ -1,0 +1,1450 @@
+{
+  "scope": "Filesystem references, GLB binary structure/animation names, and exact supplied asset preservation. Does not validate pixels, sound output, browser fetch, or GPU.",
+  "checks": [
+    {
+      "name": "reference:REVIEW.html:qa/PLAYCHECK.md",
+      "passed": true
+    },
+    {
+      "name": "reference:REVIEW.html:README.md",
+      "passed": true
+    },
+    {
+      "name": "reference:REVIEW.html:CODEX_HANDOFF.md",
+      "passed": true
+    },
+    {
+      "name": "reference:REVIEW.html:docs/MANUAL_QA.md",
+      "passed": true
+    },
+    {
+      "name": "reference:REVIEW.html:qa/PLAYCHECK.md",
+      "passed": true
+    },
+    {
+      "name": "reference:bridge.html:./",
+      "passed": true
+    },
+    {
+      "name": "reference:index.html:./art/bridge-vanguard.webp",
+      "passed": true
+    },
+    {
+      "name": "reference:index.html:./assets/index-B9hF-kwP.js",
+      "passed": true
+    },
+    {
+      "name": "reference:index.html:./assets/WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:index.html:./assets/index-DzVURsdk.css",
+      "passed": true
+    },
+    {
+      "name": "reference:index.html:./",
+      "passed": true
+    },
+    {
+      "name": "reference:index.html:./stage-2.html?continue=1",
+      "passed": true
+    },
+    {
+      "name": "reference:stage-2.html:./assets/stage-2-fixed.js",
+      "passed": true
+    },
+    {
+      "name": "reference:stage-2.html:./assets/WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:stage-2.html:./assets/stage-2-C3wodUtF.css",
+      "passed": true
+    },
+    {
+      "name": "reference:stage-2.html:./assets/stage2-fixes.css",
+      "passed": true
+    },
+    {
+      "name": "reference:stage-2.html:./",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-DzVURsdk.css:../fonts/barlow-black-italic.woff2",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-DzVURsdk.css:../fonts/barlow-bold.woff2",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-DzVURsdk.css:../art/bridge-vanguard.webp",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-DzVURsdk.css:../art/bridge-vanguard.webp",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage-2-C3wodUtF.css:../fonts/barlow-bold.woff2",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage-2-C3wodUtF.css:../fonts/barlow-black-italic.woff2",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage2-fixes.css:../art/ash-return.webp",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage2-fixes.css:../art/ash-return.webp",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/canyon.js:./WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-B9hF-kwP.js:./WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-B9hF-kwP.js:bridge-drive-CDPhFnCI.mp3",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-B9hF-kwP.js:crimson-regent-Bq9lEIjA.mp3",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-B9hF-kwP.js:sortie-signal-Cl6Z6hqe.mp3",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-CgKn4EL5.js:./WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-CgKn4EL5.js:bridge-drive-CDPhFnCI.mp3",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-CgKn4EL5.js:crimson-regent-Bq9lEIjA.mp3",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-CgKn4EL5.js:sortie-signal-Cl6Z6hqe.mp3",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-l2gC1Sew.js:./WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-l2gC1Sew.js:bridge-drive-CDPhFnCI.mp3",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-l2gC1Sew.js:crimson-regent-Bq9lEIjA.mp3",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/index-l2gC1Sew.js:sortie-signal-Cl6Z6hqe.mp3",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage-2-Bu_ezQ6n.js:./WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage-2-fixed.js:./WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage-2-fixed.js:./stage2-simulation.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage-2-fixed.js:./stage2-renderer.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage2-renderer.js:./WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage2-renderer.js:./canyon.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/stage2-renderer.js:./stage2-simulation.js",
+      "passed": true
+    },
+    {
+      "name": "GLB header:boss_cleaver_flame.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:boss_cleaver_flame.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:boss_cleaver_flame.glb:1184",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:boss_cleaver_flame.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_cleaver_flame.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_cleaver_flame.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_cleaver_flame.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:boss_skeleton.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:boss_skeleton.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:boss_skeleton.glb:10520",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:boss_skeleton.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:2",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:3",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:4",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:5",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:6",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:7",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:8",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:9",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:10",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:11",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:12",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:13",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:14",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:15",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:16",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:17",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:18",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:19",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:20",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:21",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:22",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:23",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:24",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:25",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:26",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:27",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:28",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:29",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:30",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:31",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:32",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:33",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:34",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:35",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:36",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:37",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:38",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:39",
+      "passed": true
+    },
+    {
+      "name": "bufferView:boss_skeleton.glb:40",
+      "passed": true
+    },
+    {
+      "name": "Skeleton actual animation contract",
+      "passed": true
+    },
+    {
+      "name": "Skeleton actual weapon pivot contract",
+      "passed": true
+    },
+    {
+      "name": "GLB header:cannon_nine.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:cannon_nine.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:cannon_nine.glb:1168",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:cannon_nine.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_nine.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_nine.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_nine.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:cannon_pirate.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:cannon_pirate.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:cannon_pirate.glb:1188",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:cannon_pirate.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_pirate.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_pirate.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_pirate.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:cannon_single.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:cannon_single.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:cannon_single.glb:1168",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:cannon_single.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_single.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_single.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_single.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:cannon_triple.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:cannon_triple.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:cannon_triple.glb:1168",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:cannon_triple.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_triple.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_triple.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:cannon_triple.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:desert_rock.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:desert_rock.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:desert_rock.glb:1276",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:desert_rock.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:desert_rock.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:desert_rock.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:desert_rock.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:dragon_green.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:dragon_green.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:dragon_green.glb:1168",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:dragon_green.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:dragon_green.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:dragon_green.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:dragon_green.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:enemy_brute.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:enemy_brute.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:enemy_brute.glb:1172",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:enemy_brute.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:enemy_brute.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:enemy_brute.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:enemy_brute.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:fence_tile.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:fence_tile.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:fence_tile.glb:1156",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:fence_tile.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:fence_tile.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:fence_tile.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:fence_tile.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:gate_frame.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:gate_frame.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:gate_frame.glb:1152",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:gate_frame.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:gate_frame.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:gate_frame.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:gate_frame.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:hero_blue.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:hero_blue.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:hero_blue.glb:1152",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:hero_blue.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:hero_blue.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:hero_blue.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:hero_blue.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:hero_gold.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:hero_gold.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:hero_gold.glb:1172",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:hero_gold.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:hero_gold.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:hero_gold.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:hero_gold.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:hero_red_titan.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:hero_red_titan.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:hero_red_titan.glb:1228",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:hero_red_titan.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:hero_red_titan.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:hero_red_titan.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:hero_red_titan.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:mage_crimson.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mage_crimson.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mage_crimson.glb:1156",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:mage_crimson.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mage_crimson.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mage_crimson.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mage_crimson.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:mob_blue.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_blue.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_blue.glb:1144",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:mob_blue.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_blue.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_blue.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_blue.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:mob_blue_lod.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_blue_lod.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_blue_lod.glb:1140",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:mob_blue_lod.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_blue_lod.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_blue_lod.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_blue_lod.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:mob_ice.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_ice.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_ice.glb:1164",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:mob_ice.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_ice.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_ice.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_ice.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:mob_red.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_red.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_red.glb:1164",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:mob_red.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_red.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_red.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_red.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:mob_red_lod.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_red_lod.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:mob_red_lod.glb:1180",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:mob_red_lod.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_red_lod.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_red_lod.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:mob_red_lod.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:pickup_panel.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:pickup_panel.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:pickup_panel.glb:1152",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:pickup_panel.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:pickup_panel.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:pickup_panel.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:pickup_panel.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:projectile_gold.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:projectile_gold.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:projectile_gold.glb:1180",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:projectile_gold.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:projectile_gold.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:projectile_gold.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:projectile_gold.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:road_tile.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:road_tile.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:road_tile.glb:1104",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:road_tile.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:road_tile.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:road_tile.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:road_tile.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:upgrade_pedestal.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:upgrade_pedestal.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:upgrade_pedestal.glb:1176",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:upgrade_pedestal.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:upgrade_pedestal.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:upgrade_pedestal.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:upgrade_pedestal.glb:2",
+      "passed": true
+    },
+    {
+      "name": "GLB header:vfx_ring.glb",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:vfx_ring.glb:12",
+      "passed": true
+    },
+    {
+      "name": "GLB chunk bounds:vfx_ring.glb:1212",
+      "passed": true
+    },
+    {
+      "name": "GLB embedded buffer:vfx_ring.glb",
+      "passed": true
+    },
+    {
+      "name": "bufferView:vfx_ring.glb:0",
+      "passed": true
+    },
+    {
+      "name": "bufferView:vfx_ring.glb:1",
+      "passed": true
+    },
+    {
+      "name": "bufferView:vfx_ring.glb:2",
+      "passed": true
+    },
+    {
+      "name": "25 supplied models retained",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:LICENSE",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:art/bridge-vanguard.webp",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/bridge-drive-CDPhFnCI.mp3",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/crimson-regent-Bq9lEIjA.mp3",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/boss_cleaver_flame.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/boss_skeleton.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/cannon_nine.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/cannon_pirate.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/cannon_single.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/cannon_triple.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/desert_rock.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/dragon_green.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/enemy_brute.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/fence_tile.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/gate_frame.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/hero_blue.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/hero_gold.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/hero_red_titan.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/mage_crimson.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/mob_blue.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/mob_blue_lod.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/mob_ice.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/mob_red.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/mob_red_lod.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/pickup_panel.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/projectile_gold.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/road_tile.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/upgrade_pedestal.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/models/vfx_ring.glb",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:assets/sortie-signal-Cl6Z6hqe.mp3",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:fonts/OFL.txt",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:fonts/barlow-black-italic.woff2",
+      "passed": true
+    },
+    {
+      "name": "original bytes preserved:fonts/barlow-bold.woff2",
+      "passed": true
+    }
+  ],
+  "models": [
+    {
+      "file": "assets/models/boss_cleaver_flame.glb",
+      "bytes": 12208,
+      "sha256": "d9e05bc2fee549fcc351cacb1da66d560adfc162626122d1003b5526d17a5678",
+      "nodes": [
+        "boss_cleaver_flame",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/boss_skeleton.glb",
+      "bytes": 531064,
+      "sha256": "df605e8902a5994a59c4f861270b3480ffa4776fdc25773bc50b1785820b6d46",
+      "nodes": [
+        "boss_skeleton",
+        "SkeletonRoot",
+        "SpinePivot",
+        "ArmSwing",
+        "WeaponAnchor",
+        "",
+        "",
+        ""
+      ],
+      "animations": [
+        "idle",
+        "windup",
+        "slam",
+        "recover",
+        "death"
+      ]
+    },
+    {
+      "file": "assets/models/cannon_nine.glb",
+      "bytes": 185208,
+      "sha256": "adb1b8327ac99de89c2cfdbd8435fe3d6cfc0deac2ee534b60d023ffa06a482a",
+      "nodes": [
+        "cannon_nine",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/cannon_pirate.glb",
+      "bytes": 158012,
+      "sha256": "5ca7a2b37c2fd71e23abcbc66962b27bc18fd3c725467663d4b1f28234fb8d7c",
+      "nodes": [
+        "cannon_pirate",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/cannon_single.glb",
+      "bytes": 60792,
+      "sha256": "c199573f29a29a59ce2cf1b23f4bb23ac2cab50020490f27767fe3629eefb0eb",
+      "nodes": [
+        "cannon_single",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/cannon_triple.glb",
+      "bytes": 91896,
+      "sha256": "76538989c93bd61494c24c44b9fa6b38e6421d98d2f3358764617c43ac7b8799",
+      "nodes": [
+        "cannon_triple",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/desert_rock.glb",
+      "bytes": 5604,
+      "sha256": "be4187e4ae91193b31643e4fa0e9dc0f24846eeaf510a9d77a09eb816639ddd8",
+      "nodes": [
+        "desert_rock",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/dragon_green.glb",
+      "bytes": 203352,
+      "sha256": "539d8a530a798963a3100caab080e6b0e6562666d23fb32930296aa03b294418",
+      "nodes": [
+        "dragon_green",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/enemy_brute.glb",
+      "bytes": 338140,
+      "sha256": "ac9a91216f78fa2ee131ce155c6f0c78f0d704f9fed3070e30c41630c3caa146",
+      "nodes": [
+        "enemy_brute",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/fence_tile.glb",
+      "bytes": 7644,
+      "sha256": "4611f8efa754326a8203572ac1910eefbdf1ef5101cfefc348dfea5caec191fd",
+      "nodes": [
+        "fence_tile",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/gate_frame.glb",
+      "bytes": 14120,
+      "sha256": "d8fb0d83d67e7a81c19bfbea554b41758335bae20913b4c81554afe9e45ec7ff",
+      "nodes": [
+        "gate_frame",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/hero_blue.glb",
+      "bytes": 332936,
+      "sha256": "243398e50811f3057f55eefd46fe6a8044cfefaa0ec22a898eb4e556e1d59b45",
+      "nodes": [
+        "hero_blue",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/hero_gold.glb",
+      "bytes": 332956,
+      "sha256": "8c363c58ec375aff7e36cf1b84e33ecea8f96e69cbb6097c615cbb8b4f0197d7",
+      "nodes": [
+        "hero_gold",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/hero_red_titan.glb",
+      "bytes": 333012,
+      "sha256": "daba19ed3bb3f2faa8013900b455669be98b1a0743e761390db0fa198c3f7d0c",
+      "nodes": [
+        "hero_red_titan",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/mage_crimson.glb",
+      "bytes": 177420,
+      "sha256": "9381bfda0a00a4ab9c0f2a0bdca89116c3be1846e7da5fbf7e643043b5d47d95",
+      "nodes": [
+        "mage_crimson",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_blue.glb",
+      "bytes": 185184,
+      "sha256": "a4b5c00a8c97052ace82cb838aaa7b603ffcc4eb07745e305686789ff30fe544",
+      "nodes": [
+        "mob_blue",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_blue_lod.glb",
+      "bytes": 16700,
+      "sha256": "9832416ea59c69bfe6eb1d739ec2c94386c7c21fd7b224c018813d23301d2f7e",
+      "nodes": [
+        "mob_blue_lod",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_ice.glb",
+      "bytes": 185204,
+      "sha256": "69502c5b7906aee6f50072025795b106fcb8a1f48382d27e24b9aef063477079",
+      "nodes": [
+        "mob_ice",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_red.glb",
+      "bytes": 185204,
+      "sha256": "f63c11cc59add81c99163ce9cff94ba0fad81e4cb7acc78dbcd54c543952161f",
+      "nodes": [
+        "mob_red",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/mob_red_lod.glb",
+      "bytes": 16740,
+      "sha256": "8b1f6ec6dca1478fa472fbf5c3b5fe294008ad1b0df95510dc7c1c17c0834caf",
+      "nodes": [
+        "mob_red_lod",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/pickup_panel.glb",
+      "bytes": 3752,
+      "sha256": "079d29722841f3bfde86b9dce4f2a7f64a79e55407b33c12a3a82fc95f5402a7",
+      "nodes": [
+        "pickup_panel",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/projectile_gold.glb",
+      "bytes": 19332,
+      "sha256": "b5396292d36d48e2278e812f97c016638a1afd002686ee24440b5e9103276ac9",
+      "nodes": [
+        "projectile_gold",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/road_tile.glb",
+      "bytes": 6296,
+      "sha256": "9e5a1005f05c6306ae7a76ea43db73baba7f880ac1e2dc9956474dd9ae76e756",
+      "nodes": [
+        "road_tile",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/upgrade_pedestal.glb",
+      "bytes": 5072,
+      "sha256": "eff04d6f82cc621b5c509901de739ef00cd4e1d29e7483017255c6dd24d996fe",
+      "nodes": [
+        "upgrade_pedestal",
+        ""
+      ],
+      "animations": []
+    },
+    {
+      "file": "assets/models/vfx_ring.glb",
+      "bytes": 42692,
+      "sha256": "b69b2a29adb9c46baf380c6ba4d3fbecf37ec0a8ccabf27774b283334c149f45",
+      "nodes": [
+        "vfx_ring",
+        ""
+      ],
+      "animations": []
+    }
+  ],
+  "passed": true
+}
