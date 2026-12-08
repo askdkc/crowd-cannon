@@ -52,14 +52,15 @@
         ><span>弾種 <strong id="weapon"></strong></span><span>耐久 <strong id="lives"></strong></span>
       </div>
     </section>
-    <dialog id="panel">
+    <dialog id="panel" aria-labelledby="panel-title" aria-describedby="message">
       <div class="dialog-inner">
+        <div class="victory-medal" aria-hidden="true"><span>★</span></div>
         <small id="panel-label"></small>
         <h2 id="panel-title"></h2>
         <p id="message"></p>
         <div id="prefs" hidden>
           <label
-            >効果音<select id="sound">
+            >BGM・効果音<select id="sound">
               <option value="on">オン</option>
               <option value="off">オフ</option>
             </select></label

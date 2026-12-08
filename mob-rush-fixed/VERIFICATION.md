@@ -8,9 +8,9 @@
 |---|---:|---|
 | Stage 1 | 5/5 PASS | 供給bundleから実エンジンを抽出。左右の補給路で中央を放置した場合の警告・敗北、移動、pause/reset、戦車撃破後の勝利経路 |
 | Stage 2 | 54/54 PASS | 実simulation。前進、相対衝突、clear、導入、4ボス、回避、retry、ライフ、連戦 |
-| UI・時計・入力 | 13/13 PASS | 実entryのUI関数。10/30/60/120Hz、pause、非表示、入力継承、HUD、勝利表示 |
-| Three.js描画データ | 17/17 PASS | 25個の実GLBを実GLTFLoaderでparse。実scene、instance行列、AnimationMixer、攻撃範囲 |
-| アセット・参照 | 295/295 PASS | ファイル参照、GLB構造、既存素材のSHA-256一致 |
+| UI・時計・入力 | 14/14 PASS | 実entryのUI関数。10/30/60/120Hz、pause、非表示、入力継承、HUD、勝利表示 |
+| Three.js描画データ | 18/18 PASS | 25個の実GLBを実GLTFLoaderでparse。実scene、instance行列、AnimationMixer、攻撃範囲 |
+| アセット・参照 | 301/301 PASS | ファイル参照、GLB構造、既存素材のSHA-256一致 |
 | 退行の検出 | 8/8検出 | 敵/味方の停止、48秒待ち、攻撃遅延、中央復帰、自動回復、入力消去、低FPS時の更新不足 |
 
 描画側でも旧rendererを実行し、先頭表示とpacket位置のずれ、X付き護衛を渡した際の中央描画、後列の過大な表示奥行きの3件を検出した。護衛は今回の追加要素なので、旧アプリに護衛が存在したという意味ではない。
@@ -45,13 +45,13 @@ Stage 1の放置試験は未強化の開幕から実行する。戦車撃破後�
 
 | ファイル | SHA-256 |
 |---|---|
-| assets/stage2-simulation.js | `20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67` |
-| assets/stage2-renderer.js | `0affae90dcb0f12c5bf4034e7353a9ca133a4e4b74d6130eeaf147a82b9312e5` |
-| assets/stage-2-fixed.js | `974dc7eeeef4498fc8ff52efb719a4498c16c6e29282be397902f537a842223d` |
-| stage-2.html | `111c4693d2a9e9dce26b15fd40b1d8b32370c491a75b4d7c7ca238b565c47af6` |
+| assets/stage2-simulation.js | `f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3` |
+| assets/stage2-renderer.js | `0cf775a41221903170c18a49b0455f8dd1f055bea9cf22d43084cbc2a9770766` |
+| assets/stage-2-fixed.js | `27e262a3683bf7dd7f725dfd77121b23d2afcc2f43a6bc6d757d661699f17d54` |
+| stage-2.html | `d34589a339b457f9144e53fa4c79c393c3a72a98ec8e69203480e5e6e73f5c5a` |
 | index.html | `4b74c62e701320f9beab9e859b077fe157e81876e895fb1729aa041f7f337032` |
 | assets/canyon.js | `276536350135946f9204f456b8316f142e826ef357dde63af3175c36790739e6` |
-| assets/stage2-fixes.css | `19f379f1d3f3f48672e5cc5cb70a984b56b42e9542dc4f072c65b59933ed86a7` |
+| assets/stage2-fixes.css | `f6ab412f0d82cb5cdb06b62010433f46f9f9dc1d94ee67c7a332edab439e38a6` |
 | art/ash-return.webp | `22ca69fdd1aa5f5bc4fcb857afc7cba1803b96ecf2488cd3d68352a1fa3cd0f5` |
 
 コード変更後は `npm test` と `npm run data` を実行してから `python3 tools/build_verification.py` でこの報告を再生成する。生成時に検証対象のhash一致を確認する。

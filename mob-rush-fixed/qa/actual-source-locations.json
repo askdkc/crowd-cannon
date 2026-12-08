@@ -99,7 +99,7 @@
     },
     {
       "file": "assets/stage2-simulation.js",
-      "sha256": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67",
+      "sha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
       "symbols": [
         {
           "symbol": "class gt",
@@ -133,9 +133,9 @@
         },
         {
           "symbol": "step(targetX=this.targetX){",
-          "characterOffset": 12250,
-          "byteOffset": 12346,
-          "line": 191
+          "characterOffset": 12334,
+          "byteOffset": 12430,
+          "line": 192
         }
       ]
     }

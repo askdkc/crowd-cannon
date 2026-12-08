@@ -311,6 +311,25 @@ test('death cosmetics survive the fast march while gameplay stays unblocked', ()
   return { phase: sim.phase, cosmeticAgeSec: sim.elapsed - defeatedAt };
 });
 
+test('each boss defeat launches a blast, ascending shells and aerial bursts', () => {
+  for (let index = 0; index < 4; index++) {
+    const sim = battle(index);
+    sim.boss.hp = 0;
+    sim.step(sim.x);
+    const events = sim.feedback.filter(event => event.cue === 'bossDefeat');
+    assert.equal(events.length, 1);
+    renderer.effect(events[0], sim);
+    draw(sim, .28);
+    const fx = renderer.celebration;
+    assert(fx.blast.root.visible && fx.shells[0].rocket.visible);
+    assert(fx.shells[0].group.position.y > 2);
+    draw(sim, .65);
+    assert(fx.shells[0].sparks.every(spark => spark.visible));
+    draw(sim, 2);
+    assert(!fx.fireworks.visible && !fx.blast.root.visible);
+  }
+});
+
 test('won finishes the actual death clip with a capped visual-only tail', () => {
   const sim = battle(3); sim.boss.hp = 0; sim.step(sim.x);
   for (let step = 0; step < 12; step++) sim.step(sim.x);

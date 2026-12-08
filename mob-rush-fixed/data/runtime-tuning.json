@@ -1,6 +1,6 @@
 {
   "purpose": "Generated inspection/handoff snapshot. Runtime source of truth is assets/stage2-simulation.js; do not edit this JSON to tune the game.",
-  "sourceSha256": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67",
+  "sourceSha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
   "fixedStepHz": 60,
   "shotsPerSecond": 5,
   "playerX": [

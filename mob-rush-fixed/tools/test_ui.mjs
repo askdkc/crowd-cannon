@@ -32,9 +32,10 @@ function mount(source = ui, preferences = {}) {
     return elements.get(id);
   };
   const document = { hidden: false, body: { dataset: {} }, getElementById: get, addEventListener: (name, fn) => listeners.set(name, fn) };
-  const audio = class { muted = false; play() {} clear() {} unlock() {} };
+  const music = [];
+  const audio = class { stopMusic() {} startMusic(restart = false) { music.push(restart ? "restart" : "resume"); } muted = false; play() {} clear() { music.push("stop"); } unlock() {} };
   const context = vm.createContext({
-    gt, E, O, RULES, gn: audio, document, console,
+    gt, E, O, RULES, DesertAudio: audio, document, console,
     performance: { now: () => clock.now },
     matchMedia: () => ({ matches: false }),
     requestAnimationFrame() {},
@@ -50,7 +51,7 @@ function mount(source = ui, preferences = {}) {
   const api = context.testUI;
   api.start();
   const frame = ms => { clock.now = ms; api.frame(ms); };
-  return { api, frame, get, document, listeners, clock, draws: context.drawRecords };
+  return { music, api, frame, get, document, listeners, clock, draws: context.drawRecords };
 }
 function test(name, run) {
   try { const detail = run(); results.push({ name, status: 'passed', ...(detail ? { detail } : {}) }); }
@@ -80,6 +81,15 @@ test('pause freezes actual simulation and resumes without queued damage', () => 
   h.api.resume(); h.frame(60000 + 1000 / 60);
   assert.equal(game.tick, 7);
   return { pausedWallSeconds: 59.9, ticksAfterResume: game.tick };
+});
+
+test('deployment starts the score and pause/resume preserves its position', () => {
+  const h = mount();
+  assert.equal(h.music.at(-1), 'restart');
+  h.api.pause();
+  assert.equal(h.music.at(-1), 'stop');
+  h.api.resume();
+  assert.equal(h.music.at(-1), 'resume');
 });
 
 test('hidden tab cannot advance combat', () => {
@@ -152,6 +162,8 @@ test('victory presentation advances without further combat ticks', () => {
   h.frame(100); h.frame(200);
   assert.equal(game.elapsed, before);
   assert.equal(h.api.mode, 'result');
+  assert.equal(h.get('panel').dataset.kind, 'won');
+  assert.equal(h.get('panel-title').textContent, '大勝利！');
   assert.equal(h.get('panel').open, true);
   assert(h.draws.at(-1).delta > 0);
 });

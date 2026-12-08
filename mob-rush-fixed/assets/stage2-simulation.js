@@ -181,6 +181,7 @@ class gt {
   }
   defeatedBoss(){
     this.defeatedBosses[this.index]={at:this.elapsed,x:this.boss.x,worldZ:this.anchor+this.boss.z};
+    this.feedback.push({cue:"bossDefeat",x:this.boss.x,z:this.anchor+this.boss.z});
     for(const target of this.targets)if(target.escort&&target.hp>0){target.hp=0;this.record('escort_retreat',{targetId:target.id});}
     // Damage carries through the whole return route. Clearing a boss does not
     // refund a hit; otherwise a maximum-power player can tank every opening.

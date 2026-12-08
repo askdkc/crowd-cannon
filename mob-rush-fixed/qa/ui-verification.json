@@ -1,7 +1,7 @@
 {
   "scope": "Shipped stage2 entry functions in Node VM with DOM, audio and draw boundaries stubbed; real simulation imported. No browser/WebGL run.",
-  "entrySha256": "974dc7eeeef4498fc8ff52efb719a4498c16c6e29282be397902f537a842223d",
-  "simulationSha256": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67",
+  "entrySha256": "27e262a3683bf7dd7f725dfd77121b23d2afcc2f43a6bc6d757d661699f17d54",
+  "simulationSha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
   "results": [
     {
       "name": "fixed clock at 10Hz",
@@ -46,6 +46,10 @@
         "pausedWallSeconds": 59.9,
         "ticksAfterResume": 7
       }
+    },
+    {
+      "name": "deployment starts the score and pause/resume preserves its position",
+      "status": "passed"
     },
     {
       "name": "hidden tab cannot advance combat",

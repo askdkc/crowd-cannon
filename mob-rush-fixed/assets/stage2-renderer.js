@@ -1,6 +1,7 @@
 // Existing Three.js renderer and supplied GLB assets.
 import { $ as e, A as t, At as n, B as r, Bt as i, C as a, Ct as o, Dt as s, E as c, Et as l, F as u, Ft as d, G as f, H as p, Ht as m, I as h, It as g, J as ee, K as te, L as ne, Lt as re, M as ie, Mt as ae, N as oe, Nt as se, Ot as ce, P as le, Pt as ue, Q as de, R as fe, Rt as pe, S as me, St as he, Tt as _, U as ge, Vt as v, W as _e, X as ve, Y as y, Z as b, _ as ye, _t as be, a as xe, at as x, bt as Se, c as Ce, ct as we, d as Te, dt as Ee, et as De, f as Oe, ft as ke, g as S, gt as Ae, h as je, ht as Me, i as Ne, j as Pe, jt as Fe, k as Ie, kt as Le, l as Re, lt as ze, m as Be, mt as Ve, n as He, nt as C, o as Ue, ot as w, p as We, pt as Ge, q as Ke, r as qe, rt as T, s as Je, st as Ye, t as Xe, tt as Ze, ut as Qe, v as $e, vt as et, wt as tt, x as nt, xt as rt, y as it, yt as at, z as ot } from "./WorldLabels-D45QKlU7.js";
 import { canyonFloor, canyonLandmarks, weatherRoad, defenseStripe, hatchDanger } from "./canyon.js";
+import { BossCelebration } from "./boss-celebration.js";
 import { E, ct, RULES } from "./stage2-simulation.js";
 
 // Rendering reads the same locked attack geometry as the simulation. No VFX clock.
@@ -161,6 +162,7 @@ var vn = class {
     models;
     gl;
     scene = new l();
+    celebration = new BossCelebration(this.scene);
     camera = new Me(41, 1, .12, 800);
     sky;
     carrier = new t();
@@ -367,12 +369,17 @@ var vn = class {
       this.quality = e, this.lastW = 0;
     }
     clearEffects() {
+      this.celebration.clear();
       for (let e of this.rings) e.age = 1, e.mesh.visible = !1;
       for (let e of this.sparks) e.age = 1;
       this.lastClip = ``;
       this.victoryTail = 0;
     }
     effect(e, t) {
+      if (e.cue === "bossDefeat") {
+        this.celebration.launch(e.x, e.z, t.z);
+        return;
+      }
       if (e.cue === `shot` || e.cue === `victory`) return;
       let n = this.rings[this.ringCursor++ % this.rings.length];
       n.age = 0, n.size = e.cue === `impact` ? 6 : e.cue === `upgrade` ? 2.7 : e.cue === `gate` ? .85 : .55;
@@ -582,6 +589,7 @@ var vn = class {
     }
     draw(e, t, n, r) {
       this.victoryTail = e.phase === "won" ? Math.min(1.2, this.victoryTail + r) : 0;
+      this.celebration.draw(r, n, e.z);
       this.resize(), this.animateSkeleton(e, t);
       for (let index = 0; index < 4; index++) {
         const root = this.landmarks[index], visual = this.bossVisuals[index], rest = this.bossRest[index], spec = E[index];

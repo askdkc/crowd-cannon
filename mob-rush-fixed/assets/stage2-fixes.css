@@ -98,3 +98,49 @@ body[data-screen="menu"] #field { visibility: hidden; }
 }
 
 #hint[data-tone="counter"] { color: #fff0ab; border-color: #efc751; }
+
+.victory-medal { display: none; }
+#panel[data-kind="won"] {
+  width: min(440px, 92vw);
+  text-align: center;
+  border: 2px solid #f4c668;
+  color: #fff4cb;
+  background: radial-gradient(ellipse at 50% 5%, #734d2a 0%, #35313b 44%, #172832 85%);
+  box-shadow: 0 0 0 4px #62452e, 0 14px 65px #081622aa;
+}
+#panel[data-kind="won"]::backdrop { background: #18213378; backdrop-filter: blur(2px); }
+#panel[data-kind="won"] .dialog-inner { position: relative; isolation: isolate; overflow: hidden; }
+#panel[data-kind="won"] .victory-medal {
+  display: grid; place-items: center; position: relative; margin: 3px auto 14px;
+  width: 64px; height: 64px; border: 3px double #fff1ad; border-radius: 50%;
+  color: #744019; font-size: 35px; line-height: 1;
+  background: linear-gradient(145deg, #fff5b1, #f4b343 66%, #bd6e25);
+  box-shadow: 0 0 0 3px #aa6c30, 0 0 34px #ffca6170;
+}
+#panel[data-kind="won"] .victory-medal::before,
+#panel[data-kind="won"] .victory-medal::after {
+  content: ''; position: absolute; z-index: -1; width: 29px; height: 34px;
+  bottom: -10px; left: 3px; transform: rotate(24deg); background: #c74f49;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+}
+#panel[data-kind="won"] .victory-medal::after { left: auto; right: 3px; transform: rotate(-24deg); }
+#panel[data-kind="won"] #panel-label { color: #ffd684; letter-spacing: .32em; }
+#panel[data-kind="won"] h2 { color: #ffe19b; font-size: clamp(38px, 9vw, 60px); line-height: 1.1; margin: 6px 0 12px; text-shadow: 0 3px #81482a; }
+#panel[data-kind="won"] p { color: #fff1d8; line-height: 1.9; }
+#panel[data-kind="won"] #retry { color: #32251c; background: linear-gradient(115deg,#ffe39c,#ffbc57); border-color: #ffe09c; }
+#panel[data-kind="won"] .dialog-inner::before,
+#panel[data-kind="won"] .dialog-inner::after {
+  content: ''; position: absolute; pointer-events: none; z-index: -1;
+  top: -120px; left: 5%; width: 5px; height: 11px; color: #ffd573;
+  box-shadow: 12px 12px, 67px 44px #eb7671, 120px 88px #75e0db, 174px 24px,
+    230px 70px #f58d80, 272px 8px #7fe3da, 318px 84px, 375px 33px #fff0bd;
+  animation: victory-confetti 2.2s ease-out 2 both;
+}
+#panel[data-kind="won"] .dialog-inner::after { left: 12%; animation-delay: .55s; color: #80dfce; }
+@keyframes victory-confetti {
+  from { transform: translate(-8px, 0) skewX(-17deg); opacity: 0; }
+  16% { opacity: .9; }
+  to { transform: translate(11px, 330px) skewX(15deg); opacity: 0; }
+}
+body[data-reduced-motion="true"] #panel[data-kind="won"] .dialog-inner::before,
+body[data-reduced-motion="true"] #panel[data-kind="won"] .dialog-inner::after { animation: none; }

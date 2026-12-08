@@ -102,7 +102,19 @@
       "passed": true
     },
     {
+      "name": "reference:assets/boss-celebration.js:./WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/boss-celebration.js:./tank-explosion.js",
+      "passed": true
+    },
+    {
       "name": "reference:assets/canyon.js:./WorldLabels-D45QKlU7.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/desert-audio.js:./desert-charge.mp3",
       "passed": true
     },
     {
@@ -166,6 +178,10 @@
       "passed": true
     },
     {
+      "name": "reference:assets/stage-2-fixed.js:./desert-audio.js",
+      "passed": true
+    },
+    {
       "name": "reference:assets/stage-2-fixed.js:./stage2-renderer.js",
       "passed": true
     },
@@ -178,7 +194,15 @@
       "passed": true
     },
     {
+      "name": "reference:assets/stage2-renderer.js:./boss-celebration.js",
+      "passed": true
+    },
+    {
       "name": "reference:assets/stage2-renderer.js:./stage2-simulation.js",
+      "passed": true
+    },
+    {
+      "name": "reference:assets/tank-explosion.js:./WorldLabels-D45QKlU7.js",
       "passed": true
     },
     {

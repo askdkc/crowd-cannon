@@ -6,7 +6,7 @@
   "sourceSha256": {
     "assets/index-B9hF-kwP.js": "804d40a4db1ee13a1d13485fd3cc254b3f07dd7aca480242029855b60a411d83",
     "assets/stage-2-Bu_ezQ6n.js": "553d0c9532e21a5d224807f251db7811e3c440b0570c55361e78583fb57f1cf0",
-    "assets/stage2-simulation.js": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67",
+    "assets/stage2-simulation.js": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
     "tools/check_actual_bundles.mjs": "902791cb9b1334cd4eadc204e8bad599ba11bdd6f9359d9298ecf81a2a9c480a",
     "tools/actual_bundle_loader.mjs": "51079482140fff15f5934c81f8667fe626098232b982c4a8602a620ca748306f"
   },
@@ -31,11 +31,11 @@
   "repairedSource": {
     "file": "/Users/dkc/temp/game-plan/mob-rush-fixed/assets/stage2-simulation.js",
     "firstCharacter": 0,
-    "lastCharacterExclusive": 15438,
+    "lastCharacterExclusive": 15522,
     "firstByte": 0,
-    "lastByteExclusive": 15624,
-    "sourceSha256": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67",
-    "extractedSha256": "20bcfd699a8d505dde076f367359afbe6eafffacd93a0f82cbb5f1a37e832d67"
+    "lastByteExclusive": 15708,
+    "sourceSha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
+    "extractedSha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3"
   },
   "stage1Checks": [
     {

@@ -1,6 +1,7 @@
 // Recovered browser entry: loader, audio, UI, and fixed step loop.
 import { $ as e, A as t, At as n, B as r, Bt as i, C as a, Ct as o, Dt as s, E as c, Et as l, F as u, Ft as d, G as f, H as p, Ht as m, I as h, It as g, J as ee, K as te, L as ne, Lt as re, M as ie, Mt as ae, N as oe, Nt as se, Ot as ce, P as le, Pt as ue, Q as de, R as fe, Rt as pe, S as me, St as he, Tt as _, U as ge, Vt as v, W as _e, X as ve, Y as y, Z as b, _ as ye, _t as be, a as xe, at as x, bt as Se, c as Ce, ct as we, d as Te, dt as Ee, et as De, f as Oe, ft as ke, g as S, gt as Ae, h as je, ht as Me, i as Ne, j as Pe, jt as Fe, k as Ie, kt as Le, l as Re, lt as ze, m as Be, mt as Ve, n as He, nt as C, o as Ue, ot as w, p as We, pt as Ge, q as Ke, r as qe, rt as T, s as Je, st as Ye, t as Xe, tt as Ze, ut as Qe, v as $e, vt as et, wt as tt, x as nt, xt as rt, y as it, yt as at, z as ot } from "./WorldLabels-D45QKlU7.js";
 import { E, gt, O, RULES } from "./stage2-simulation.js";
+import { DesertAudio } from "./desert-audio.js";
 import { vn } from "./stage2-renderer.js";
 function _t(e) {
   let t = new Map(),
@@ -1660,48 +1661,12 @@ var pn = [`mob_blue_lod`, `mob_red_lod`, `mob_blue`, `mob_red`, `mob_ice`, `cann
         e instanceof C && !t && (t = e);
       }), t;
     }
-  },
-  hn = {
-    shot: [195, 91, .055, `triangle`],
-    hit: [116, 47, .07, `triangle`],
-    gate: [440, 640, .085, `sine`],
-    upgrade: [510, 1150, .22, `sine`],
-    impact: [158, 31, .35, `sawtooth`],
-    victory: [430, 872, .55, `triangle`]
-  },
-  gn = class {
-    ctx;
-    active = new Set();
-    last = new Map();
-    muted = !1;
-    unlock() {
-      try {
-        this.ctx ??= new AudioContext(), this.ctx.resume().catch(() => {});
-      } catch {}
-    }
-    clear() {
-      for (let e of this.active) e.stop();
-      this.active.clear(), this.last.clear();
-    }
-    play(e) {
-      let t = this.ctx;
-      if (!t || t.state !== `running` || this.muted || this.active.size >= 12) return;
-      let n = t.currentTime;
-      if (n - (this.last.get(e) ?? -1) < .09) return;
-      this.last.set(e, n);
-      let [r, i, a, o] = hn[e] ?? hn.hit,
-        s = t.createOscillator(),
-        c = t.createGain();
-      s.type = o, s.frequency.setValueAtTime(r, n), s.frequency.exponentialRampToValueAtTime(i, n + a), c.gain.setValueAtTime(e === `shot` ? .035 : .075, n), c.gain.exponentialRampToValueAtTime(1e-4, n + a), s.connect(c).connect(t.destination), this.active.add(s), s.onended = () => {
-        this.active.delete(s), c.disconnect(), s.disconnect();
-      }, s.start(), s.stop(n + a);
-    }
   };
 var   L = e => document.getElementById(e),
   R = L(`field`),
   z = L(`panel`),
   yn = L(`deploy`),
-  B = new gn(),
+  B = new DesertAudio(),
   V = new gt(),
   H,
   U = `menu`,
@@ -1754,14 +1719,17 @@ function En(e) {
   U = e, document.body.dataset.screen = e, L(`home`).hidden = e !== `menu`, L(`hud`).hidden = e === `menu`, L(`pause`).hidden = e !== `play`, L(`settings`).hidden = e === `result`;
 }
 function Dn() {
+  const resumeBattle = z.open && U === "play";
   z.open && z.close(), W = ``, Z();
+  if (resumeBattle) B.startMusic();
 }
 function Q(e, t = ``) {
   Z(), B.clear(), W = e;
+  z.dataset.kind = e;
   let n = {
     pause: `一時停止`,
     settings: `設定`,
-    won: `作戦完了`,
+    won: `大勝利！`,
     lost: `作戦失敗`,
     error: `起動できませんでした`
   };
@@ -1774,7 +1742,7 @@ function Q(e, t = ``) {
   }[e], L(`message`).textContent = t, L(`message`).hidden = !t, L(`prefs`).hidden = e !== `settings`, L(`resume`).hidden = [`won`, `lost`, `error`].includes(e), L(`resume`).textContent = e === `settings` && U === `menu` ? `閉じる` : `続ける`, L(`retry`).hidden = e === `settings`, L(`retry`).textContent = e === `error` ? `再読み込み` : e === `won` ? `もう一度出撃する` : `もう一度`, L(`back`).hidden = e === `settings` || e === `error`, z.open || z.showModal();
 }
 function On(e = !1) {
-  bn && (Dn(), e ? V.retry() : V = new gt(), Z(), H.clearEffects(), B.clear(), B.unlock(), En(`play`), Pn());
+  bn && (Dn(), e ? V.retry() : V = new gt(), Z(), H.clearEffects(), B.clear(), B.startMusic(true), En(`play`), Pn());
 }
 yn.onclick = () => On(), L(`settings`).onclick = () => Q(`settings`), L(`pause`).onclick = () => Q(`pause`), L(`resume`).onclick = Dn, L(`retry`).onclick = () => {
   W === `error` ? location.reload() : On(W !== `won`);
@@ -1790,6 +1758,7 @@ R.onpointerdown = e => {
 function An(e) {
   e.pointerId === q && kn() && (J = Math.max(-4.9, Math.min(4.9, xn + (e.clientX - Sn) * 12 / R.clientWidth)));
 }
+R.addEventListener("click", () => { if (U === "play" && !z.open) B.unlock(); });
 R.onpointermove = An, R.onpointerup = e => {
   e.pointerId === q && (An(e), q = null);
 }, R.onpointercancel = R.onlostpointercapture = e => {
@@ -1811,7 +1780,7 @@ var Mn = {
     march: `進軍`,
     battle: ``,
     death: `撃破`,
-    won: `作戦完了`,
+    won: `大勝利！`,
     lost: `作戦失敗`
   },
   Nn = Object.fromEntries([`chapter`, `objective`, `health`, `value`, `hint`, `shots`, `power`, `weapon`, `lives`].map(e => [e, L(e)]));
@@ -1875,6 +1844,7 @@ function Pn() {
   $("lives", ["battle", "death", "march"].includes(phase) ? "♥".repeat(Math.max(0, V.lives)) : "—");
 }
 
+let victoryMessage = "";
 function Fn(now) {
   // Up to 150ms of real time can be caught up without changing combat speed.
   // Pausing clears the accumulator, so a hidden tab never fires queued attacks.
@@ -1904,15 +1874,20 @@ function Fn(now) {
           J = V.x;
         }
       }
-      for (const event of V.feedback) { H.effect(event, V); B.play(event.cue); }
+      for (const event of V.feedback) { H.effect(event, V); if (event.cue !== "victory") B.play(event.cue); }
       V.feedback.length = 0;
       if (V.phase === "won" || V.phase === "lost") {
         Pn();
         En("result");
         const won = V.phase === "won";
         if (won) { X.siegeBest = X.siegeBest ? Math.min(X.siegeBest, V.elapsed) : V.elapsed; wn(); }
-        Q(won ? "won" : "lost", won ? `巨骸骨を撃破しました。\n作戦時間 ${Math.round(V.elapsed)} 秒 最速 ${Math.round(X.siegeBest)} 秒` : V.reason);
-        if (won) B.play("victory");
+        if (won) {
+          B.stopMusic();
+          victoryMessage = `巨骸骨を倒した！　砂漠に歓声が響く！\nクリア ${Math.round(V.elapsed)} 秒　／　最速 ${Math.round(X.siegeBest)} 秒`;
+        } else {
+          Q("lost", V.reason);
+          B.play("defeat");
+        }
         break;
       }
     }
@@ -1921,6 +1896,11 @@ function Fn(now) {
   // The won screen may finish its death animation; combat time stays frozen.
   const visualDelta = U === "result" && V.phase === "won" ? delta : advanced;
   if (U !== "menu") H.draw(V, false, X.reduced, visualDelta);
+  if (victoryMessage && !H.celebration?.fireworks.visible) {
+    Q("won", victoryMessage);
+    B.play("victory");
+    victoryMessage = "";
+  }
   requestAnimationFrame(Fn);
 }
 async function In() {
