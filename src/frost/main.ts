@@ -127,7 +127,8 @@ function dialog() {
   get('resume').hidden = !!game.result || failed;
   get('retry').hidden = won || failed;
   get('retry').classList.toggle('primary', game.result === 'lost');
-  get('restart').classList.toggle('primary', won || failed);
+  get('next-eclipse').hidden = !won || failed;
+  get('restart').classList.toggle('primary', failed);
   if (failed) get('restart').textContent = tr('Reload', '再読み込み');
   if (!panel.open) panel.showModal();
   music();

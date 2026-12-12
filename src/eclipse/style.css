@@ -1,0 +1,234 @@
+@import '../frost/style.css';
+
+:root {
+  background: #170f23;
+}
+main {
+  padding: 6vh 0 0 8vw;
+  background:
+    linear-gradient(90deg, #0e0b20f7 0%, #190e26e6 24%, #150b2000 62%),
+    linear-gradient(0deg, #140c2199, transparent 26%);
+}
+.wordmark i {
+  background: #ffbc68;
+}
+.mission,
+#chapter {
+  color: #ffcd82;
+}
+h1,
+h2 {
+  text-shadow:
+    0 5px #8a2544,
+    0 9px 24px #120919;
+}
+h1 {
+  font-size: clamp(62px, min(11.2vw, 14.6vh), 180px);
+  margin: 2.2vh 0;
+}
+h1 em {
+  color: #ffb355;
+}
+main p {
+  margin: 0 0 2vh;
+  max-width: min(21em, 39vw);
+  font-size: clamp(15px, 1.31vw, 20px);
+}
+.moves {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 3vh;
+  font-size: clamp(14px, 1.21vw, 19px);
+  text-shadow: 0 1px 4px #14091c;
+}
+.moves div {
+  display: grid;
+  grid-template-columns: 2.2em 6em auto;
+  align-items: center;
+  gap: 0.6em;
+}
+kbd {
+  font: bold 1.32em/1.32 Arial;
+  text-align: center;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+  background: #1d142a;
+}
+.moves div:first-child,
+#hint[data-move='front'] {
+  color: #65fff2;
+}
+.moves div:nth-child(2),
+#hint[data-move='back'] {
+  color: #ffbc56;
+}
+.moves span {
+  color: #f5e7ef;
+}
+.controls {
+  margin-top: 2.2vh;
+  color: #edd9e2;
+}
+button,
+#stats,
+#hint,
+#status {
+  background: #190f29e8;
+  border-color: #ffd69c69;
+}
+#status {
+  min-width: min(260px, 60vw);
+  padding: 8px 15px;
+}
+#objective {
+  font-size: clamp(15px, 2vw, 21px);
+}
+#health {
+  margin-bottom: 2px;
+}
+#hint {
+  bottom: 3%;
+  line-height: 1.32;
+  font-size: clamp(16px, 2.3vh, 23px);
+  min-width: 9em;
+}
+#hint[data-move] {
+  border-color: currentColor;
+  box-shadow: 0 0 26px #1a092dd9;
+  font-weight: bold;
+}
+#hint[data-move='left'],
+#hint[data-move='right'] {
+  color: #ffea97;
+}
+#hint[data-move='hurt'] {
+  color: #ff96a8;
+}
+#lives {
+  letter-spacing: 0.1em;
+}
+dialog {
+  background: linear-gradient(145deg, #411d39, #140e23);
+  border-color: #ffce86ab;
+}
+dialog .mission {
+  font-size: 12px;
+}
+#cinema {
+  position: fixed;
+  inset: 0;
+  background: #07050a;
+}
+#intro {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#skip {
+  position: absolute;
+  right: 4%;
+  bottom: max(5%, env(safe-area-inset-bottom));
+  padding: 0 18px;
+}
+.showing .wordmark {
+  visibility: hidden;
+}
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  #hint {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    padding: 8px 12px;
+    min-width: 0;
+  }
+  #stats {
+    bottom: auto;
+    top: calc(2% + 72px);
+    left: 3%;
+    transform: none;
+    font-size: 13px;
+    gap: 7px;
+    padding: 5px 9px;
+  }
+  #chapter {
+    font-size: 11px;
+  }
+  #status {
+    min-width: 0;
+  }
+}
+@media (max-aspect-ratio: 92/100) {
+  main {
+    padding: 0 6% max(3.6vh, env(safe-area-inset-bottom));
+    background: linear-gradient(0deg, #100b21 9%, #150d23ee 32%, #160c2177 48%, transparent 64%);
+  }
+  h1 {
+    font-size: min(15vw, 7.7vh);
+    margin: 1.5vh 0;
+    white-space: nowrap;
+  }
+  h1 br {
+    display: none;
+  }
+  h1 em {
+    margin-left: 0.14em;
+  }
+  main p {
+    max-width: 25em;
+    margin-bottom: 1.4vh;
+    font-size: clamp(13px, 1.85vh, 16px);
+    line-height: 1.45;
+  }
+  .moves {
+    font-size: clamp(12px, 3.45vw, 16px);
+    gap: 0.8vh;
+    margin-bottom: 2.3vh;
+  }
+  .moves div {
+    grid-template-columns: 2.2em 5.5em auto;
+  }
+  .controls {
+    font-size: 13px;
+  }
+  .primary {
+    min-height: 45px;
+  }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 92/100) {
+  main {
+    padding: 9vh 0 0 4%;
+  }
+  main p {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  h1 {
+    font-size: min(9vw, 12vh);
+    margin: 1vh 0 2vh;
+  }
+  h1 br {
+    display: none;
+  }
+  h1 em {
+    margin-left: 0.15em;
+  }
+  .mission {
+    font-size: 11px;
+  }
+  .moves {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #stats {
+    top: auto;
+    left: 2%;
+    bottom: 3%;
+  }
+  #hint {
+    right: 2%;
+    left: auto;
+    transform: none;
+    font-size: 14px;
+  }
+  #status {
+    padding: 4px 12px;
+  }
+}

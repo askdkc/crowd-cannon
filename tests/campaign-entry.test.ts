@@ -27,3 +27,12 @@ it('offers Frost Crown in stage selection and after the desert victory', () => {
   expect(page('stage-3.html')).toContain('src="/src/frost/main.ts"');
   expect(page('vite.config.ts')).toContain('stage-3.html');
 });
+
+it('links Stage 4 from the picker and the Frost Crown victory screen', () => {
+  for (const name of ['index.html', 'stage-3.html'])
+    expect(page(name)).toContain('href="./stage-4.html"');
+  expect(page('src/frost/main.ts')).toContain("get('next-eclipse').hidden = !won || failed");
+  expect(page('stage-4.html')).toContain('src="/src/eclipse/main.ts"');
+  expect(page('stage-4.html')).toContain('src="./movies/eclipse.mp4"');
+  expect(page('vite.config.ts')).toContain('stage-4.html');
+});

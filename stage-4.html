@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#190e2b" />
+    <title>Crowd Cannon — Stage 4 · Eclipse Waltz</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/eclipse/style.css" />
+  </head>
+  <body>
+    <canvas id="field" aria-label="Eclipse Waltz" tabindex="0"></canvas>
+    <header>
+      <a href="./" class="wordmark"><i></i>CROWD CANNON</a>
+      <button id="sound"><i data-icon="volume"></i><span></span></button>
+      <button id="pause" data-ja="一時停止" aria-label="Pause" hidden><i data-icon="pause"></i></button>
+    </header>
+    <main id="home">
+      <div class="mission">STAGE 04 <b></b> THE OBSERVATORY</div>
+      <h1>ECLIPSE<br /><em>WALTZ</em></h1>
+      <p data-ja="女王が手を動かしても、まだ待とう。光と音を合図に、二人で攻撃をかわせ！">
+        Watch the queen’s hands. Wait for the flash and chime, then dodge together.
+      </p>
+      <div class="moves">
+        <div>
+          <kbd>↑</kbd><strong data-ja="前ロリ">Front roll</strong
+          ><span data-ja="下から上へスワイプ・高い音">Swipe up · High chime</span>
+        </div>
+        <div>
+          <kbd>↓</kbd><strong data-ja="後ろロリ">Back roll</strong
+          ><span data-ja="上から下へスワイプ・低い音">Swipe down · Low chime</span>
+        </div>
+        <div>
+          <kbd>↔</kbd><strong data-ja="横移動">Sidestep</strong
+          ><span data-ja="左右にスワイプ・金のレーンへ">Swipe left or right · Gold lane</span>
+        </div>
+      </div>
+      <button class="primary" id="deploy" disabled>
+        <i data-icon="play"></i><span data-ja="準備中…">Loading…</span>
+      </button>
+      <div class="controls" data-ja="矢印キー・WASDにも対応　／　射撃は自動">
+        Arrow keys or WASD &nbsp; / &nbsp; Auto-fire
+      </div>
+    </main>
+    <section id="cinema" hidden>
+      <video
+        id="intro"
+        src="./movies/eclipse.mp4"
+        playsinline
+        preload="metadata"
+        data-ja="女王セレーネが姿を現し、ミカとルークが戦いを挑む。"
+        aria-label="Queen Selene appears. Mica and Rook open fire."
+      ></video>
+      <button id="skip" data-ja="スキップ  ▸▸">Skip ▸▸</button>
+    </section>
+    <section id="hud" hidden>
+      <div id="status">
+        <small id="chapter"></small>
+        <strong id="objective" data-ja="日蝕の女王 セレーネ">Queen Selene</strong>
+        <progress id="health" aria-labelledby="objective"></progress>
+      </div>
+      <div id="hint" role="status"></div>
+      <div id="stats"><span id="lives"></span><span id="power"></span></div>
+    </section>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="mission">STAGE 04 <b></b> ECLIPSE WALTZ</div>
+      <h2 id="panel-title"></h2>
+      <p id="detail"></p>
+      <button class="primary" id="resume" data-ja="続ける">Resume</button>
+      <button id="retry" data-ja="再挑戦">Retry</button>
+      <button id="guide" data-ja="操作説明へ戻る">Review controls</button>
+      <a href="./" data-ja="タイトルへ">Title screen</a>
+    </dialog>
+    <script type="module" src="/src/eclipse/main.ts"></script>
+  </body>
+</html>

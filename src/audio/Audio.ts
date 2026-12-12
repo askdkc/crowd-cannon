@@ -83,6 +83,23 @@ export class Audio {
     }
   }
 
+  eclipseCue(move: 'front' | 'back' | 'left' | 'right'): void {
+    if (move === 'left' || move === 'right') {
+      this.blip(587, .31, 'triangle', .39, move === 'left' ? -.9 : .9);
+      return;
+    }
+    const notes = move === 'front' ? [784, 1175] : [440, 294];
+    notes.forEach((note, i) => {
+      this.blip(note, .29, 'triangle', .36, 0, i * .074);
+      this.blip(note * 2, .12, 'sine', .09, 0, i * .074);
+    });
+  }
+
+  eclipseRoll(): void {
+    this.blip(245, .16, 'sine', .16);
+    this.blip(165, .21, 'sine', .16, 0, .066);
+  }
+
   frostStrike(): void {
     this.blip(98, 0.13, 'triangle', 0.32);
     this.effect('hit');
