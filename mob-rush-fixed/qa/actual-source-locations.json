@@ -99,43 +99,43 @@
     },
     {
       "file": "assets/stage2-simulation.js",
-      "sha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
+      "sha256": "ab51bf5a3f9b7beb94c294119078b6300bf17f8490e66b13844cbaf433faaef9",
       "symbols": [
         {
           "symbol": "class gt",
-          "characterOffset": 6165,
-          "byteOffset": 6261,
-          "line": 99
+          "characterOffset": 6224,
+          "byteOffset": 6320,
+          "line": 100
         },
         {
           "symbol": "enterCombat(phase){",
-          "characterOffset": 7219,
-          "byteOffset": 7315,
-          "line": 113
+          "characterOffset": 7278,
+          "byteOffset": 7374,
+          "line": 114
         },
         {
           "symbol": "retry(){",
-          "characterOffset": 8384,
-          "byteOffset": 8480,
-          "line": 131
+          "characterOffset": 8443,
+          "byteOffset": 8539,
+          "line": 132
         },
         {
           "symbol": "defeatedBoss(){",
-          "characterOffset": 11661,
-          "byteOffset": 11757,
-          "line": 182
+          "characterOffset": 11803,
+          "byteOffset": 11899,
+          "line": 187
         },
         {
           "symbol": "bossAttack(){",
-          "characterOffset": 10754,
-          "byteOffset": 10850,
-          "line": 167
+          "characterOffset": 10896,
+          "byteOffset": 10992,
+          "line": 172
         },
         {
           "symbol": "step(targetX=this.targetX){",
-          "characterOffset": 12334,
-          "byteOffset": 12430,
-          "line": 192
+          "characterOffset": 12476,
+          "byteOffset": 12572,
+          "line": 197
         }
       ]
     }

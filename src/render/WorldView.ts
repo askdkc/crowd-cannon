@@ -3,7 +3,8 @@ import { balance } from '../game/balance';
 import type { EliteState } from '../game/types';
 import type { Simulation } from '../game/Simulation';
 import { buildRoad, materials } from './Models';
-import { armorMaterial, makeOperator, makeRover, makeTrooper } from './Characters';
+import { armorMaterial, makeRover, makeTrooper } from './Characters';
+import { pilot, selectedPilot, type Operator } from './Pilot';
 import { SiegeTank } from './SiegeTank';
 import { EliteAttack } from './EliteAttack';
 import { buildHarbor, buildGate } from './Harbor';
@@ -23,7 +24,7 @@ const tmpS = new THREE.Vector3();
 export class WorldView {
   private units: THREE.InstancedMesh;
   private allies: THREE.InstancedMesh;
-  private pilot = new THREE.Mesh(makeOperator('mica'), armorMaterial);
+  private pilot = pilot(selectedPilot(), true);
   private blobs: THREE.InstancedMesh;
   private cannons: THREE.InstancedMesh;
   private panels: THREE.InstancedMesh;
@@ -50,6 +51,11 @@ export class WorldView {
   readonly effects: Effects;
   private road: THREE.Group;
   private lastVisual = 0;
+  private reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private locator = new THREE.Mesh(
+    new THREE.RingGeometry(.73, .79, 48),
+    new THREE.MeshBasicMaterial({color: 0x5ffff5, transparent: true, opacity: .88, depthWrite: false})
+  );
 
   constructor(
     private renderer: Renderer,
@@ -60,6 +66,8 @@ export class WorldView {
     scene.add(this.road);
     buildRoad(this.road);
     buildHarbor(this.road);
+    this.locator.rotation.x = -Math.PI / 2;
+    scene.add(this.locator);
 
     this.units = new THREE.InstancedMesh(makeTrooper(true), armorMaterial, MAX_VISUAL);
     this.units.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -70,7 +78,7 @@ export class WorldView {
     this.allies.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.allies.count = 0;
     this.allies.frustumCulled = false;
-    this.pilot.scale.setScalar(0.64);
+    this.pilot.scale.setScalar(0.92);
     this.pilot.rotation.y = Math.PI;
     this.pilot.castShadow = true;
     scene.add(this.allies, this.pilot);
@@ -186,6 +194,7 @@ export class WorldView {
     for (const { mesh, label, tex } of this.wallMeshes.values()) {
       this.renderer.scene.remove(mesh, label);
       mesh.traverse((o) => {
+        if (o instanceof THREE.InstancedMesh) o.dispose();
         if (o instanceof THREE.Mesh || o instanceof THREE.Line) o.geometry.dispose();
       });
       (label.material as THREE.SpriteMaterial).dispose();
@@ -196,6 +205,7 @@ export class WorldView {
       if (attack instanceof EliteAttack) attack.disposeMaterials();
       this.renderer.scene.remove(group);
       group.traverse((o) => {
+        if (o instanceof THREE.InstancedMesh) o.dispose();
         if (o instanceof THREE.Mesh || o instanceof THREE.Line) o.geometry.dispose();
       });
       group.traverse((o) => {
@@ -210,9 +220,9 @@ export class WorldView {
 
   // ---- per-frame -------------------------------------------------------
 
-  update(sim: Simulation, alpha: number, dt: number): void {
+  update(sim: Simulation, alpha: number, dt: number, x = sim.playerX, lean = 0): void {
     this.updateUnits(sim, alpha);
-    this.updateCannons(sim, alpha);
+    this.updateCannons(sim, alpha, x, this.reduced ? 0 : lean);
     this.updateWalls(sim);
     this.updateElites(sim, alpha, dt);
     this.updatePanels(sim);
@@ -251,9 +261,20 @@ export class WorldView {
     this.blobs.instanceMatrix.needsUpdate = true;
   }
 
-  private updateCannons(sim: Simulation, alpha: number): void {
+  setPilot(kind: Operator) {
+    if (this.pilot.name === kind) return;
+    const replacement = pilot(kind, true);
+    this.pilot.geometry.dispose();
+    this.pilot.geometry = replacement.geometry;
+    this.pilot.name = kind;
+    replacement.material.dispose();
+  }
+
+  private updateCannons(sim: Simulation, alpha: number, playerX: number, lean: number): void {
     const recoil = sim.phase === 'playing' ? Math.sin((sim.tick + alpha) * 0.8) * 0.018 : 0;
-    this.pilot.position.set(sim.playerX, 0.45 + recoil, 0.48);
+    this.pilot.rotation.set(0, Math.PI - lean * .22, lean * .15);
+    this.locator.position.set(playerX, .04, .42);
+    this.locator.visible = sim.cannonCount > 0;
     this.pilot.visible = sim.cannonCount > 0;
     const n = Math.min(sim.cannonCount, 48);
     this.cannons.count = n;
@@ -267,8 +288,11 @@ export class WorldView {
       const ox = (col - (width - 1) / 2) * columnSpacing * compact;
       const oz = row * rowSpacing * compact;
       // Clamp the formation inside the road.
-      const x = Math.max(-5.0, Math.min(5.0, sim.playerX + ox));
-      tmpE.set(0, 0, 0);
+      const x = Math.max(-5.0, Math.min(5.0, playerX + ox));
+      if (i === Math.floor(width / 2)) {
+        this.pilot.position.set(x, .46 * compact + recoil, balance.road.playerZ + .5);
+      }
+      tmpE.set(0, -lean * .12, -lean * .055);
       tmpQ.setFromEuler(tmpE);
       tmpV.set(x, 0, balance.road.playerZ + 0.4 + oz);
       tmpS.setScalar(compact);
@@ -330,10 +354,10 @@ export class WorldView {
         entry.deathT = 0;
         entry.attack.defeat();
         entry.bar.visible = false;
-        this.effects.debris(elite.x, z, 14);
+        if (elite.kind !== 'boss') this.effects.debris(elite.x, z, 14);
       }
       if (entry.dead && entry.attack instanceof SiegeTank) {
-        entry.attack.showDestruction(sim.destructionTime);
+        entry.attack.showDestruction(sim.destructionTime, this.reduced);
       } else if (entry.dead) {
         // Short fall-over animation; the corpse is removed afterwards.
         entry.deathT += dt;

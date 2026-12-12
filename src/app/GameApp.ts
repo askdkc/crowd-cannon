@@ -7,7 +7,7 @@ import { GameLoop } from './GameLoop';
 import { Input } from './Input';
 import { Renderer } from '../render/Renderer';
 import { WorldView } from '../render/WorldView';
-import { HUD } from '../ui/HUD';
+import { HUD, type UiCallbacks } from '../ui/HUD';
 
 const STORAGE_KEY = 'crowd-cannon-prefs';
 
@@ -58,17 +58,14 @@ export class GameApp {
     this.input.setTarget(this.simulation.playerX);
     this.hud = new HUD(this.callbacks());
     this.loop = new GameLoop(this.simulation, this.input, {
-      onRender: (alpha) => this.onRender(alpha),
+      onRender: (alpha, x, lean) => this.onRender(alpha, x, lean),
       onPhaseChanged: () => {
+        this.input.reset();
         this.syncMusic();
         this.hud.showPhase(this.simulation.phase, this.simulation.snapshot().stats);
       },
     });
     this.input.onPauseToggle = () => this.togglePause();
-    this.input.worldPerPixel = this.renderer.worldPerPixel();
-    window.addEventListener('resize', () => {
-      this.input.worldPerPixel = this.renderer.worldPerPixel();
-    });
     this.audio.unlock();
     this.hud.setMuted(this.audio.muted);
     this.hud.showPhase('ready');
@@ -95,8 +92,9 @@ export class GameApp {
     if (import.meta.env.DEV) installTestBridge(this);
   }
 
-  private callbacks() {
+  private callbacks(): UiCallbacks {
     return {
+      onPilot: (kind) => this.view?.setPilot(kind),
       onStart: () => {
         this.audio.unlock();
         this.simulation.start();
@@ -136,12 +134,12 @@ export class GameApp {
     this.syncMusic();
     this.hud.showPhase('playing');
     this.renderer.resize();
-    this.input.worldPerPixel = this.renderer.worldPerPixel();
   }
 
   private togglePause(): void {
     if (this.simulation.phase === 'playing') {
       this.simulation.pause();
+      this.input.reset();
       this.syncMusic();
       this.hud.showPhase('paused');
     } else if (this.simulation.phase === 'paused') {
@@ -174,7 +172,7 @@ export class GameApp {
     else this.audio.setMusic(null);
   }
 
-  private onRender(alpha: number): void {
+  private onRender(alpha: number, x: number, lean: number): void {
     this.syncMusic();
     const sim = this.simulation;
     if (sim.phase === 'ready' || document.hidden) {
@@ -189,10 +187,12 @@ export class GameApp {
       this.stageSynced = true;
     }
     const t0 = performance.now();
+    const dt = Math.min(0.08, interval / 1000);
     this.view.update(
       sim,
       sim.phase === 'playing' ? alpha : 1,
-      sim.phase === 'playing' || sim.phase === 'destroying' ? Math.min(0.08, interval / 1000) : 0,
+      sim.phase === 'playing' || sim.phase === 'destroying' ? dt : 0,
+      x, lean,
     );
     const t1 = performance.now();
 
@@ -264,7 +264,7 @@ export class GameApp {
     if (sim.phase === 'playing' || sim.phase === 'paused') {
       this.hud.setSnapshot(sim.snapshot());
     }
-    this.renderer.render(alpha, sim.playerX, sim.destructionTime);
+    this.renderer.render(sim.phase === 'paused' ? 0 : dt, x, sim.destructionTime);
 
     // FPS / adaptive quality with hysteresis.
     const frameMs = t1 - t0;

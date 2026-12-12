@@ -1,11 +1,13 @@
 import { balance } from '../game/balance';
 import type { GameSnapshot, GamePhase } from '../game/types';
 import { applyLocale, localText, battleTally, missionStats } from './Locale';
+import type { Operator } from '../render/Pilot';
 import { setupGuide } from './FieldGuide';
 import { installIcons } from './Icons';
 
 export interface UiCallbacks {
   onStart: () => void;
+  onPilot: (kind: Operator) => void;
   onResume: () => void;
   onRestart: () => void;
   onTogglePause: () => void;
@@ -33,7 +35,13 @@ export class HUD {
     installIcons();
     const guide = byId('guide-dialog') as HTMLDialogElement;
     const controls = byId('controls-dialog') as HTMLDialogElement;
-    const openGuide = setupGuide(guide);
+    const openGuide = setupGuide(guide, cb.onPilot);
+    const picker = byId('stage-picker') as HTMLDialogElement;
+    byId('stages').onclick = () => picker.showModal();
+    byId('stage-one').onclick = () => {
+      picker.close();
+      cb.onStart();
+    };
     byId('btn-start').onclick = cb.onStart;
     byId('btn-resume').onclick = cb.onResume;
     for (const id of ['btn-restart-paused', 'btn-retry-victory', 'btn-retry-defeat'])

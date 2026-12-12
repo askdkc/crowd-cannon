@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1835" />
+    <title>Crowd Cannon — Stage 3 · Frost Crown</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/frost/style.css" />
+  </head>
+  <body>
+    <canvas id="field" aria-label="Frost Crown" tabindex="0"></canvas>
+    <header>
+      <a href="./" class="wordmark"><i></i>CROWD CANNON</a>
+      <button id="sound"><i data-icon="volume"></i><span></span></button>
+      <button id="pause" data-ja="一時停止" aria-label="Pause" hidden><i data-icon="pause"></i></button>
+    </header>
+    <main id="home">
+      <div class="mission">STAGE 03 <b></b> THE NORTHERN KEEP</div>
+      <h1>FROST<br /><em>CROWN</em></h1>
+      <p data-ja="金の結晶を撃って砲台を強化し、氷の王を倒そう。">
+        Shoot the gold crystals to power up.<br />Break through the ranks and defeat the Frost King.
+      </p>
+      <button class="primary" id="deploy" disabled>
+        <i data-icon="play"></i><span data-ja="準備中…">Loading…</span>
+      </button>
+      <div class="controls" data-ja="左右にスワイプ　 /　 ← →　または　A D">
+        Swipe or drag &nbsp; / &nbsp; ← → &nbsp; or &nbsp; A D
+      </div>
+    </main>
+    <section id="hud" hidden>
+      <div id="status">
+        <small id="chapter"></small>
+        <strong id="objective"></strong>
+        <progress id="health" aria-label="Frost King" hidden></progress>
+      </div>
+      <div id="hint" role="status"></div>
+      <div id="stats"><span id="lives"></span><span id="power"></span></div>
+    </section>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="mission">STAGE 03 <b></b> FROST CROWN</div>
+      <h2 id="panel-title"></h2>
+      <p id="detail"></p>
+      <button class="primary" id="resume" data-ja="続ける">Resume</button>
+      <button id="retry" data-ja="この区間をやり直す">Retry checkpoint</button>
+      <button id="restart" data-ja="第3ステージの最初から">Restart Stage 3</button>
+      <a href="./" data-ja="タイトルへ">Title screen</a>
+    </dialog>
+    <script type="module" src="/src/frost/main.ts"></script>
+  </body>
+</html>

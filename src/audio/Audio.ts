@@ -1,8 +1,11 @@
+import { playEffect, prepareEffect, type Effect } from '../../mob-rush-fixed/assets/sound-effects.js';
 import { BattleMusic, type MusicCue } from './BattleMusic';
 
 // Synthesized effects and bundled music share one master gain. The context is
 // created on the first user gesture; mute applies immediately.
 export class Audio {
+  constructor(private frost = false) {}
+  private effects = new Set<AudioScheduledSourceNode>();
   muted = false;
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
@@ -15,13 +18,16 @@ export class Audio {
       return;
     }
     try {
-      const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      const Ctor =
+        window.AudioContext ??
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!Ctor) return;
       this.ctx = new Ctor();
       this.master = this.ctx.createGain();
       this.master.gain.value = this.muted ? 0 : 0.5;
       this.master.connect(this.ctx.destination);
-      this.music = new BattleMusic(this.ctx, this.master);
+      prepareEffect(this.ctx, this.frost ? 'shatter' : 'blast');
+      this.music = new BattleMusic(this.ctx, this.master, this.frost);
       if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => {});
     } catch {
       this.ctx = null;
@@ -34,6 +40,9 @@ export class Audio {
 
   resetMusic(): void {
     this.music?.reset();
+    for (const voice of this.effects) voice.stop();
+    this.effects.clear();
+    this.lastShot = 0;
   }
 
   setMuted(muted: boolean): void {
@@ -47,41 +56,57 @@ export class Audio {
     // Aggregate: at most one shot sound per 90 ms.
     if (now - this.lastShot < 0.09) return;
     this.lastShot = now;
-    this.blip(180 + Math.random() * 40, 0.05, 'square', 0.06);
+    this.effect('shot');
   }
 
   clash(now: number): void {
     if (now - this.lastShot < 0.07) return;
     this.lastShot = now;
-    this.blip(90 + Math.random() * 30, 0.06, 'sawtooth', 0.05);
+    this.effect('hit');
   }
 
   pickup(): void {
-    this.blip(660, 0.09, 'sine', 0.14);
-    window.setTimeout(() => this.blip(990, 0.12, 'sine', 0.12), 70);
+    this.effect('reward');
   }
 
   wallBreak(): void {
-    this.noise(0.25, 0.2);
+    this.effect('break');
+  }
+
+  // Each attacked lane has a distinct pitch even on a mono phone speaker.
+  frostWarning(lanes: readonly number[]): void {
+    for (const lane of lanes) {
+      const note = [392, 587.33, 880][lane];
+      const pan = (lane - 1) * 0.86;
+      this.blip(note, 0.21, 'triangle', 0.24, pan);
+      this.blip(note * 2, 0.085, 'sine', 0.1, pan);
+    }
+  }
+
+  frostStrike(): void {
+    this.blip(98, 0.13, 'triangle', 0.32);
+    this.effect('hit');
   }
 
   tankFired(): void {
-    this.noise(0.19, 0.16);
-    this.blip(66, 0.24, 'triangle', 0.29);
+    this.effect('heavy');
   }
 
   tankExplosion(): void {
-    this.noise(0.95, 0.40);
-    this.blip(58, 1.1, 'triangle', 0.40);
+    this.effect(this.frost ? 'shatter' : 'blast');
   }
 
   cannonLost(): void {
-    this.blip(140, 0.15, 'triangle', 0.15);
+    this.effect('loss');
   }
 
   fanfare(victory: boolean): void {
-    const notes = victory ? [523, 659, 784] : [330, 262, 196];
-    notes.forEach((f, i) => window.setTimeout(() => this.blip(f, 0.22, 'sine', 0.16), i * 160));
+    const delay = this.frost && victory ? 0.83 : 0;
+    const notes = victory ? [392, 494, 587, 784, 988] : [330, 262, 196];
+    notes.forEach((f, i) => {
+      this.blip(f, 0.58, 'sine', 0.19, 0, delay + i * 0.115);
+      this.blip(f / 2, 0.71, 'triangle', 0.12, 0, delay + i * 0.115);
+    });
   }
 
   dispose(): void {
@@ -91,32 +116,28 @@ export class Audio {
     this.ctx = null;
   }
 
-  private blip(freq: number, dur: number, type: OscillatorType, gain: number): void {
+  private blip(freq: number, dur: number, type: OscillatorType, gain: number, pan = 0, delay = 0): void {
     if (!this.ctx || !this.master || this.ctx.state !== 'running') return;
-    const t = this.ctx.currentTime;
+    const t = this.ctx.currentTime + delay;
     const osc = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     osc.type = type;
     osc.frequency.value = freq;
     g.gain.setValueAtTime(gain, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(g).connect(this.master);
+    osc.connect(g);
+    if (pan && this.ctx.createStereoPanner) {
+      const stereo = this.ctx.createStereoPanner();
+      stereo.pan.value = pan;
+      g.connect(stereo).connect(this.master);
+    } else g.connect(this.master);
+    this.effects.add(osc);
+    osc.onended = () => this.effects.delete(osc);
     osc.start(t);
     osc.stop(t + dur + 0.02);
   }
 
-  private noise(dur: number, gain: number): void {
-    if (!this.ctx || !this.master || this.ctx.state !== 'running') return;
-    const t = this.ctx.currentTime;
-    const len = Math.floor(this.ctx.sampleRate * dur);
-    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    const src = this.ctx.createBufferSource();
-    src.buffer = buf;
-    const g = this.ctx.createGain();
-    g.gain.value = gain;
-    src.connect(g).connect(this.master);
-    src.start(t);
+  private effect(name: Effect) {
+    if (!this.muted) playEffect(this.ctx, this.master, name, this.effects);
   }
 }

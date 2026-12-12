@@ -1,6 +1,7 @@
 // Recovered browser entry: loader, audio, UI, and fixed step loop.
 import { $ as e, A as t, At as n, B as r, Bt as i, C as a, Ct as o, Dt as s, E as c, Et as l, F as u, Ft as d, G as f, H as p, Ht as m, I as h, It as g, J as ee, K as te, L as ne, Lt as re, M as ie, Mt as ae, N as oe, Nt as se, Ot as ce, P as le, Pt as ue, Q as de, R as fe, Rt as pe, S as me, St as he, Tt as _, U as ge, Vt as v, W as _e, X as ve, Y as y, Z as b, _ as ye, _t as be, a as xe, at as x, bt as Se, c as Ce, ct as we, d as Te, dt as Ee, et as De, f as Oe, ft as ke, g as S, gt as Ae, h as je, ht as Me, i as Ne, j as Pe, jt as Fe, k as Ie, kt as Le, l as Re, lt as ze, m as Be, mt as Ve, n as He, nt as C, o as Ue, ot as w, p as We, pt as Ge, q as Ke, r as qe, rt as T, s as Je, st as Ye, t as Xe, tt as Ze, ut as Qe, v as $e, vt as et, wt as tt, x as nt, xt as rt, y as it, yt as at, z as ot } from "./WorldLabels-D45QKlU7.js";
 import { E, gt, O, RULES } from "./stage2-simulation.js";
+import { dragLanes } from "./lane-controls.js";
 import { DesertAudio } from "./desert-audio.js";
 import { vn } from "./stage2-renderer.js";
 function _t(e) {
@@ -1674,6 +1675,7 @@ var   L = e => document.getElementById(e),
   bn = !1,
   G = 0,
   K = 0,
+  steering = 0,
   q = null,
   xn = 0,
   Sn = 0,
@@ -1712,8 +1714,10 @@ function Tn() {
 for (let e of [`sound`, `quality`, `motion`]) L(e).onchange = () => {
   X.mute = L(`sound`).value === `off`, X.low = L(`quality`).value === `low`, X.reduced = L(`motion`).value === `off`, Tn(), wn();
 };
-function Z() {
-  q !== null && R.hasPointerCapture(q) && R.releasePointerCapture(q), q = null, Y.clear(), J = V.x, K = 0, G = performance.now();
+function Z(resetTarget = false) {
+  steering = 0;
+  if (resetTarget || !V.controllable) J = V.targetX;
+  q !== null && R.hasPointerCapture(q) && R.releasePointerCapture(q), q = null, Y.clear(), K = 0, G = performance.now();
 }
 function En(e) {
   U = e, document.body.dataset.screen = e, L(`home`).hidden = e !== `menu`, L(`hud`).hidden = e === `menu`, L(`pause`).hidden = e !== `play`, L(`settings`).hidden = e === `result`;
@@ -1742,7 +1746,7 @@ function Q(e, t = ``) {
   }[e], L(`message`).textContent = t, L(`message`).hidden = !t, L(`prefs`).hidden = e !== `settings`, L(`resume`).hidden = [`won`, `lost`, `error`].includes(e), L(`resume`).textContent = e === `settings` && U === `menu` ? `閉じる` : `続ける`, L(`retry`).hidden = e === `settings`, L(`retry`).textContent = e === `error` ? `再読み込み` : e === `won` ? `もう一度出撃する` : `もう一度`, L(`back`).hidden = e === `settings` || e === `error`, z.open || z.showModal();
 }
 function On(e = !1) {
-  bn && (Dn(), e ? V.retry() : V = new gt(), Z(), H.clearEffects(), B.clear(), B.startMusic(true), En(`play`), Pn());
+  bn && (Dn(), e ? V.retry() : V = new gt(), Z(true), H.clearEffects(), B.clear(), B.startMusic(true), En(`play`), Pn());
 }
 yn.onclick = () => On(), L(`settings`).onclick = () => Q(`settings`), L(`pause`).onclick = () => Q(`pause`), L(`resume`).onclick = Dn, L(`retry`).onclick = () => {
   W === `error` ? location.reload() : On(W !== `won`);
@@ -1752,11 +1756,21 @@ yn.onclick = () => On(), L(`settings`).onclick = () => Q(`settings`), L(`pause`)
   e.preventDefault(), (W === `pause` || W === `settings`) && Dn();
 });
 var kn = () => U === `play` && !z.open && (V.controllable ?? V.combat);
+function shiftLane(from, direction) {
+  const lane = from < -2 ? -1 : from > 2 ? 1 : 0;
+  return 4 * Math.max(-1, Math.min(1, lane + direction));
+}
 R.onpointerdown = e => {
-  kn() && q === null && e.isPrimary && e.button === 0 && (B.unlock(), q = e.pointerId, R.setPointerCapture(q), Sn = e.clientX, xn = V.x);
+  if (!kn() || q !== null || !e.isPrimary || e.button !== 0) return;
+  B.unlock();
+  q = e.pointerId;
+  R.setPointerCapture(q);
+  Sn = e.clientX;
+  xn = J;
 };
 function An(e) {
-  e.pointerId === q && kn() && (J = Math.max(-4.9, Math.min(4.9, xn + (e.clientX - Sn) * 12 / R.clientWidth)));
+  if (e.pointerId !== q || !kn()) return;
+  J = shiftLane(xn, dragLanes(e.clientX - Sn, R));
 }
 R.addEventListener("click", () => { if (U === "play" && !z.open) B.unlock(); });
 R.onpointermove = An, R.onpointerup = e => {
@@ -1764,7 +1778,17 @@ R.onpointermove = An, R.onpointerup = e => {
 }, R.onpointercancel = R.onlostpointercapture = e => {
   e.pointerId === q && (q = null);
 }, window.addEventListener(`keydown`, e => {
-  e.code === `Escape` && !e.repeat && U === `play` && !z.open ? (e.preventDefault(), Q(`pause`)) : kn() && [`KeyA`, `KeyD`, `ArrowLeft`, `ArrowRight`].includes(e.code) && (e.preventDefault(), B.unlock(), Y.add(e.code));
+  if (e.code === "Escape" && !e.repeat && U === "play" && !z.open) {
+    e.preventDefault();
+    Q("pause");
+    return;
+  }
+  if (!kn() || !["KeyA", "KeyD", "ArrowLeft", "ArrowRight"].includes(e.code)) return;
+  e.preventDefault();
+  if (e.repeat || Y.has(e.code)) return;
+  B.unlock();
+  Y.add(e.code);
+  J = shiftLane(J, e.code === "ArrowLeft" || e.code === "KeyA" ? -1 : 1);
 }), window.addEventListener(`keyup`, e => Y.delete(e.code));
 function jn() {
   U === `play` && !z.open ? Q(`pause`) : Z();
@@ -1854,12 +1878,14 @@ function Fn(now) {
   if (U === "play" && !z.open && !document.hidden) {
     K += delta;
     for (let count = 0; count < 10 && K + 1e-10 >= O; count++) {
-      if (V.controllable ?? V.combat) {
-        const axis = Number(Y.has("KeyD") || Y.has("ArrowRight")) - Number(Y.has("KeyA") || Y.has("ArrowLeft"));
-        if (axis) J = Math.max(-4.9, Math.min(4.9, V.x + axis * 8 * O));
-      }
       const previous = V.phase;
+      const previousPlayerX = V.x;
       V.step(J);
+      const lateralSpeed = (V.x - previousPlayerX) / (8 * O);
+      steering += (Math.max(-1, Math.min(1, lateralSpeed)) - steering) * .26;
+      if (!V.controllable || previous === "landing") {
+        steering = 0;
+      }
       K = Math.max(0, K - O);
       advanced += O;
       if (previous !== V.phase) {
@@ -1895,7 +1921,7 @@ function Fn(now) {
   }
   // The won screen may finish its death animation; combat time stays frozen.
   const visualDelta = U === "result" && V.phase === "won" ? delta : advanced;
-  if (U !== "menu") H.draw(V, false, X.reduced, visualDelta);
+  if (U !== "menu") H.draw(V, false, X.reduced, visualDelta, V.x, steering);
   if (victoryMessage && !H.celebration?.fireworks.visible) {
     Q("won", victoryMessage);
     B.play("victory");

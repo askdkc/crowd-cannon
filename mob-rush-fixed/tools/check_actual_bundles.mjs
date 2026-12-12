@@ -326,6 +326,8 @@ record(stage1Checks, 'stage1-last-wave-spawns-tank-and-tank-death-reaches-victor
 
 const baseline = suite(original), repaired = suite(fixed);
 const fixedSource = await readFile(path.join(root, 'assets/stage2-simulation.js'), 'utf8');
+// A data URL has no directory for relative module imports.
+const mutationSource = fixedSource.replace('./lane-controls.js', new URL('../assets/lane-controls.js', import.meta.url).href);
 const mutationCases = [
   ['enemy-movement-disabled', 'dt(this.targets,O);', '/* intentionally disabled movement */', assertMovement],
   ['friendly-movement-disabled', 'packet.z-(packet.gold?24:16)*O', 'packet.z', assertMovement],
@@ -338,13 +340,13 @@ const mutationCases = [
 const mutations = [];
 for (const [id, needle, replacement, oracle] of mutationCases) {
   assert.equal(fixedSource.split(needle).length - 1, 1, `mutation anchor changed: ${id}`);
-  const variant = await import(`data:text/javascript;base64,${Buffer.from(fixedSource.replace(needle, replacement)).toString('base64')}`);
+  const variant = await import(`data:text/javascript;base64,${Buffer.from(mutationSource.replace(needle, replacement)).toString('base64')}`);
   let detected = false, observed, observedRun;
   try { oracle(variant); } catch (error) { detected = true; observed = error.message; observedRun = error.observedRun; }
   mutations.push({ id, detected, observed, ...(observedRun ? { observedRun } : {}) });
 }
 const files = ['assets/index-B9hF-kwP.js', 'assets/stage-2-Bu_ezQ6n.js', 'assets/stage2-simulation.js',
-  'tools/check_actual_bundles.mjs', 'tools/actual_bundle_loader.mjs'];
+  'assets/lane-controls.js', 'tools/check_actual_bundles.mjs', 'tools/actual_bundle_loader.mjs'];
 const hashes = Object.fromEntries(await Promise.all(files.map(async file => [file, sha256(await readFile(path.join(root, file)))])));
 assert.equal(hashes['assets/stage2-simulation.js'], fixed.metadata.sourceSha256, 'engine changed while this suite was running');
 const scope = 'Actual supplied game engine code: legacy bundle spans and the edited runtime module. No old SPEC reference simulator. No browser/WebGL/rendered gameplay claim.';

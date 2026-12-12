@@ -4,6 +4,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { dragLanes } from '../assets/lane-controls.js';
 import { gt, E, O, RULES } from '../assets/stage2-simulation.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,7 +20,7 @@ function mount(source = ui, preferences = {}) {
     if (!elements.has(id)) {
       const captured = new Set();
       const el = {
-        id, textContent: '', hidden: false, open: false, disabled: false, clientWidth: 1024,
+        id, textContent: '', hidden: false, open: false, disabled: false, clientWidth: 1024, clientHeight: 768,
         value: '', style: {}, dataset: {}, firstElementChild: { style: {} }, attrs: {},
         setAttribute(key, value) { this.attrs[key] = String(value); },
         addEventListener() {}, showModal() { this.open = true; }, close() { this.open = false; },
@@ -35,7 +36,7 @@ function mount(source = ui, preferences = {}) {
   const music = [];
   const audio = class { stopMusic() {} startMusic(restart = false) { music.push(restart ? "restart" : "resume"); } muted = false; play() {} clear() { music.push("stop"); } unlock() {} };
   const context = vm.createContext({
-    gt, E, O, RULES, DesertAudio: audio, document, console,
+    gt, E, O, RULES, dragLanes, DesertAudio: audio, document, console,
     performance: { now: () => clock.now },
     matchMedia: () => ({ matches: false }),
     requestAnimationFrame() {},
@@ -103,6 +104,101 @@ test('hidden tab cannot advance combat', () => {
   assert.equal(game.tick, tick + 1);
 });
 
+test('tap and hold choose one adjacent lane, including quick reversals and touch', () => {
+  const h = mount(), game = enterDesert(h);
+  const press = (code, repeat=false) => h.listeners.get('keydown')({ code, repeat, preventDefault() {} });
+  const release = code => h.listeners.get('keyup')({code});
+  press('ArrowLeft'); release('ArrowLeft');
+  h.frame(50);
+  assert(game.x > -4 && game.x < 0);
+  h.api.pause();
+  h.api.resume();
+  for(let i=4;i<=30;i++) h.frame(i*1000/60);
+  assert.equal(game.x,-4);
+  press('KeyD');
+  for(let i=31;i<=90;i++) { press('KeyD',true); h.frame(i*1000/60); }
+  assert.equal(game.x,0);
+  release('KeyD');
+  press('ArrowRight');release('ArrowRight');
+  press('KeyA');release('KeyA');
+  assert.equal(h.api.target,0);
+  const touch = {pointerId:2, pointerType:'touch', isPrimary:true, button:0,clientY:200};
+  const field = h.get('field');
+  field.onpointerdown({...touch,clientX:50});
+  field.onpointermove({...touch,clientX:120});
+  field.onpointerup({...touch,clientX:420});
+  assert.equal(h.api.target,4);
+});
+
+for (const pointerType of ['touch', 'mouse']) test(pointerType + ' tracks one or two lanes and reverses before release', () => {
+  const h = mount(), field = h.get('field');
+  enterDesert(h);
+  h.listeners.get('keydown')({ code: 'KeyA', preventDefault() {} });
+  const drag = clientX => ({ pointerId: 1, isPrimary: true, button: 0, pointerType, clientX, clientY: 100 });
+  field.onpointerdown(drag(100));
+  field.onpointermove(drag(120));
+  assert.equal(h.api.target, -4);
+  field.onpointermove(drag(121));
+  assert.equal(h.api.target, 0);
+  field.onpointermove(drag(370));
+  assert.equal(h.api.target, 4);
+  field.onpointermove(drag(100));
+  assert.equal(h.api.target, -4);
+  field.onpointerup(drag(400));
+  assert.equal(h.api.target, 4);
+});
+
+for (const phase of ['desert', 'battle']) test(phase + ' uses Stage 3 lane timing', () => {
+  const h = mount(), game = enterDesert(h);
+  if (phase === 'battle') game.enterCombat('battle');
+  h.listeners.get('keydown')({ code: 'KeyD', preventDefault() {} });
+  const step = phase === 'battle' ? .32 : .26;
+  for (let i = 1; i <= 14; i++) {
+    h.frame(i * 1000 / 60);
+    assert(Math.abs(game.x / 4 - Math.min(1, i * step / 3.6)) < 1e-9);
+  }
+  assert.equal(game.x, 4);
+});
+
+// Exercise the real pointer entry with only the three reachable lane centers.
+function routeLane(game, maximum, dodge) {
+  if (game.phase === 'desert') {
+    const alive = id => game.targets.some(t => t.id === id && t.hp > 0);
+    if (game.party.shots < 10) return -4;
+    if (alive('front')) return 0;
+    if (!game.party.gold || (maximum && game.party.shots < 307)) return 4;
+    if (alive('brute0')) return -4;
+    if (alive('brute1')) return 4;
+    return 0;
+  }
+  if (game.phase !== 'battle') return game.targetX;
+  const a = game.attack;
+  if (!dodge || !a || a.age >= a.warn + a.hold) return 0;
+  if (a.age < .25) return game.targetX;
+  if (a.kind === 'split') return a.safeX;
+  if (Math.abs(a.x) > 2.1) return 0;
+  return game.attackSequence % 2 ? 4 : -4;
+}
+
+for (const [maximum, dodge] of [[false, true], [true, true], [true, false]]) {
+  test(`swipe campaign (maximum: ${maximum}, dodge: ${dodge})`, () => {
+    const h = mount(), field = h.get('field'), game = h.api.game;
+    const touch = { pointerId: 1, isPrimary: true, button: 0, pointerType: 'touch', clientX: 500, clientY: 300 };
+    for (let tick = 1; tick <= 60 * 300 && h.api.mode === 'play'; tick++) {
+      const x = routeLane(game, maximum, dodge);
+      if (game.controllable && h.api.target !== x) {
+        field.onpointerdown(touch);
+        field.onpointerup({ ...touch, clientX: touch.clientX + (x - h.api.target) * 40 });
+        assert.equal(h.api.target, x);
+      }
+      h.frame(tick * 1000 / 60);
+    }
+    assert.equal(game.party.shots, maximum ? 307 : 10);
+    assert.equal(game.phase, dodge ? 'won' : 'lost');
+    return { result: game.phase, seconds: game.elapsed, lives: game.lives };
+  });
+}
+
 function checkHeldInput(source) {
   const h = mount(source); const game = enterDesert(h);
   h.listeners.get('keydown')({ code: 'KeyD', repeat: false, preventDefault() {} });
@@ -126,9 +222,9 @@ test('active drag capture survives normal wave clear', () => {
   h.frame(1000 / 60);
   assert.equal(game.phase, 'march'); assert.equal(h.api.pointer, 7);
   assert(canvas.hasPointerCapture(7));
-  const before = h.api.target;
-  canvas.onpointermove({ pointerId: 7, clientX: 600 });
-  assert(h.api.target > before);
+  assert.equal(h.api.target, 4);
+  canvas.onpointermove({ pointerId: 7, clientX: 200 });
+  assert.equal(h.api.target, -4);
 });
 
 test('HUD names the actual split safe lane and remaining pressure', () => {

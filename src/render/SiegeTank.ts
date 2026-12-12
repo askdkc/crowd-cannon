@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { TankExplosion } from './TankExplosion';
+import { tankExplosion } from './TankExplosion';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { balance } from '../game/balance';
 import type { EliteState } from '../game/types';
@@ -114,7 +114,7 @@ function signal(geo: THREE.BufferGeometry, color: number) {
 export class SiegeTank {
   readonly root = new THREE.Group();
   private hull = tankHull();
-  private explosion?: TankExplosion;
+  private explosion?: ReturnType<typeof tankExplosion>;
   private lanes = balance.road.laneX.map((x) => {
     const barrel = cannon();
     const height = x === 0 ? 2.53 : 2.01;
@@ -170,12 +170,12 @@ export class SiegeTank {
     }
   }
 
-  showDestruction(time: number) {
+  showDestruction(time: number, reduced = false) {
     if (!this.explosion) {
-      this.explosion = new TankExplosion();
+      this.explosion = tankExplosion();
       this.root.add(this.explosion.root);
     }
-    this.explosion.update(time);
+    this.explosion.update(time, reduced);
     const collapse = THREE.MathUtils.smoothstep(time, 0.54, 1.45);
     this.hull.position.y = -0.52 * collapse;
     this.hull.rotation.z = 0.085 * collapse;

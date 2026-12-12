@@ -76,25 +76,16 @@ export class Renderer {
     this.camera.updateProjectionMatrix();
   };
 
-  render(alpha: number, cameraFollowX: number, destructionTime = 0): void {
+  render(dt: number, cameraFollowX: number, destructionTime = 0): void {
     if (!this.supported || this.disposed) return;
-    // Weak follow of the formation: 25% of player X, smoothed.
-    const targetX = 1.65 + cameraFollowX * 0.5;
-    this.camera.position.x += (targetX - this.camera.position.x) * (0.05 + alpha * 0.05);
+    // Frame-rate independent follow keeps the horizon steady across lane changes.
+    const targetX = 1.65 + cameraFollowX * 0.27;
+    this.camera.position.x += (targetX - this.camera.position.x) * (1 - Math.exp(-6 * dt));
     const focus = THREE.MathUtils.smoothstep(destructionTime, 0, 1.0);
     this.camera.position.y = 12.5 - focus * 2.2;
     this.camera.position.z = 11 - focus * 4.0;
-    this.camera.lookAt(cameraFollowX * 0.1 * (1 - focus), focus * 1.4, -10 - focus * 4);
+    this.camera.lookAt(cameraFollowX * 0.1 * (1 - focus), focus * 1.4, -8.75 - focus * 5.25);
     this.gl.render(this.scene, this.camera);
-  }
-
-  // Converts screen-pixel horizontal movement to world X for drag input.
-  worldPerPixel(): number {
-    this.camera.updateMatrixWorld();
-    const left = new THREE.Vector3(-1, 0, 0).project(this.camera);
-    const right = new THREE.Vector3(1, 0, 0).project(this.camera);
-    const pixelsPerUnit = ((right.x - left.x) * this.host.clientWidth) / 4;
-    return 1 / Math.max(1, pixelsPerUnit);
   }
 
   dispose(): void {

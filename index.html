@@ -17,7 +17,8 @@
         >
         <nav aria-label="Game navigation">
           <button id="nav-mission" class="nav-active">Mission control</button
-          ><button data-guide>Field guide</button>
+          ><button id="stages">Stages</button>
+          <button data-guide>Field guide</button>
         </nav>
         <div class="utilities">
           <button id="btn-mute" class="sound" aria-label="Mute sound" aria-pressed="false">
@@ -129,6 +130,15 @@
       </footer>
     </main>
     </div>
+    <dialog id="stage-picker" aria-labelledby="stage-label">
+      <div class="dialog-head">
+        <span id="stage-label" class="mission-tag">Select stage</span>
+        <button class="icon-btn" data-close aria-label="Close stage selection"><i data-icon="close"></i></button>
+      </div>
+      <button id="stage-one"><b>01</b> Rubicon River Bridge</button>
+      <a href="./stage-2.html"><b>02</b> Ash Return</a>
+      <a href="./stage-3.html"><b>03</b> Frost Crown</a>
+    </dialog>
     <dialog id="controls-dialog">
       <div class="dialog-head">
         <span class="mission-tag">Field manual</span
@@ -139,16 +149,16 @@
       <h2>Controls</h2>
       <dl class="bindings">
         <div>
-          <dt>Move squad</dt>
+          <dt>Move one lane</dt>
           <dd><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd></dd>
         </div>
         <div>
           <dt>Touch</dt>
-          <dd>Swipe one lane left or right</dd>
+          <dd>Swipe 1 or 2 lanes</dd>
         </div>
         <div>
           <dt>Mouse</dt>
-          <dd>Drag left or right</dd>
+          <dd>Drag 1 or 2 lanes</dd>
         </div>
         <div>
           <dt>Pause mission</dt>
@@ -178,6 +188,7 @@
           <span><i data-icon="rotate"></i> Drag to rotate</span>
         </div>
         <div class="dossier">
+          <small class="pilot-label">Tank pilot · All stages</small>
           <div class="switcher">
             <button data-operator="mica" aria-pressed="true">Mica</button
             ><button data-operator="rook" aria-pressed="false">Rook</button>

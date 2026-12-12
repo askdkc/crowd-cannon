@@ -97,6 +97,30 @@ function packetState() {
   return sim;
 }
 
+test('the pilot follows the visible carrier across every upgrade and the boss detail stays on its original nodes', () => {
+  const sim = battle();
+  const rider = renderer.carrier.getObjectByName('mica');
+  assert(rider?.isMesh);
+  for (const [index, shots] of [1, 3, 9, 10].entries()) {
+    sim.party = { shots, power: 1, gold: index === 3 };
+    renderer.draw(sim, false, false, O, 1.25, .8);
+    assert.equal(renderer.guns[index].visible, true);
+    assert(rider.visible && rider.parent === renderer.carrier);
+    close(renderer.carrier.position.x, 1.25);
+    assert.notEqual(renderer.carrier.rotation.z, 0);
+    assert.equal(sim.x, 0);
+  }
+  for (const [i, spec] of E.entries()) {
+    const names = i === 3 ? ['SkeletonRoot', 'SpinePivot', 'ArmSwing'] : [spec.model];
+    for (const name of names) {
+      const detail = renderer.bossVisuals[i].getObjectByName(name + '-detail');
+      assert.equal(detail.parent.name, name);
+      assert(detail.geometry.attributes.position.array.every(Number.isFinite));
+    }
+  }
+  assert.equal(renderer.landmarks[3].getObjectByName('WeaponAnchor').parent.name, 'ArmSwing');
+});
+
 test('the desert defense stripe marks the breach and disappears in boss arenas', () => {
   const sim = new gt();
   sim.enterCombat('desert');

@@ -1,14 +1,22 @@
 {
   "purpose": "Generated inspection/handoff snapshot. Runtime source of truth is assets/stage2-simulation.js; do not edit this JSON to tune the game.",
-  "sourceSha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
+  "sourceSha256": "ab51bf5a3f9b7beb94c294119078b6300bf17f8490e66b13844cbaf433faaef9",
   "fixedStepHz": 60,
   "shotsPerSecond": 5,
   "playerX": [
     -4.9,
     4.9
   ],
-  "keyboardSpeed": 8,
-  "pointerSpeed": 18,
+  "laneCenters": [
+    -4,
+    0,
+    4
+  ],
+  "laneStepPerTick": {
+    "normal": 0.2888888888888889,
+    "boss": 0.35555555555555557
+  },
+  "verificationSpeed": 8,
   "friendlySpeed": {
     "blue": 16,
     "gold": 24

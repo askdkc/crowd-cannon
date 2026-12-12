@@ -14,6 +14,20 @@ function createBattleView() {
   return { scene, view };
 }
 
+it('changes only the active rider mesh and keeps it on the rover through a restart', () => {
+  const { scene, view } = createBattleView();
+  const sim = new Simulation();
+  const rider = scene.getObjectByName('mica') as THREE.Mesh;
+  const original = rider.geometry;
+  view.setPilot('rook');
+  view.resetStage();
+  view.update(sim, 1, 0);
+  expect(scene.getObjectByName('rook')).toBe(rider);
+  expect(rider.geometry).not.toBe(original);
+  expect(rider.position.x).toBe(sim.playerX);
+  expect(scene.getObjectByName('mica')).toBeUndefined();
+});
+
 it('raises the ace’s arms before contact and shows the impact on the damage tick', () => {
   const { scene, view } = createBattleView();
   const sim = new Simulation();

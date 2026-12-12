@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
 export async function exists(filename) { try { await readFile(filename); return true; } catch { return false; } }
@@ -27,7 +28,7 @@ export async function loadStage2(directory, { original = false } = {}) {
   const extracted = path.join(directory, 'assets/stage2-simulation.js');
   if (!original && await exists(extracted)) {
     const source = await readFile(extracted, 'utf8');
-    const exports = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+    const exports = await import(pathToFileURL(extracted).href);
     return { ...exports, metadata: sourceSpan(source, 0, source.length, extracted), rawLogic: source };
   }
   const filename = path.join(directory, 'assets/stage-2-Bu_ezQ6n.js');

@@ -442,3 +442,17 @@ select {
     min-height: 44px;
   }
 }
+
+#next-frost {
+  display: none;
+}
+#panel[data-kind='won'] #next-frost {
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  border-radius: 5px;
+  background: linear-gradient(110deg, #bafff9, #76d4ff);
+  color: #0a2944;
+  text-decoration: none;
+  font-weight: bold;
+}

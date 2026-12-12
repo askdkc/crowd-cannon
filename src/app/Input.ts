@@ -1,3 +1,4 @@
+import { dragLanes } from '../../mob-rush-fixed/assets/lane-controls.js';
 import { balance } from '../game/balance';
 import type { InputFrame } from '../game/types';
 
@@ -5,14 +6,9 @@ import type { InputFrame } from '../game/types';
 // requests into a single sampled input frame.
 export class Input {
   targetX = 0;
-  private keys = new Set<string>();
   private pointerId: number | null = null;
   private pointerStartScreenX = 0;
-  private pointerStartScreenY = 0;
-  private swipeConsumed = false;
   private pointerStartTargetX = 0;
-  // screen px -> world X sensitivity; calibrated by GameApp on resize.
-  worldPerPixel = 0.02;
   onPauseToggle: (() => void) | null = null;
 
   constructor(private host: HTMLElement) {
@@ -22,7 +18,6 @@ export class Input {
     host.addEventListener('pointercancel', this.onPointerUp);
     host.addEventListener('lostpointercapture', this.onPointerUp);
     window.addEventListener('keydown', this.onKeyDown);
-    window.addEventListener('keyup', this.onKeyUp);
     window.addEventListener('blur', this.onBlur);
   }
 
@@ -34,7 +29,6 @@ export class Input {
     host.removeEventListener('pointercancel', this.onPointerUp);
     host.removeEventListener('lostpointercapture', this.onPointerUp);
     window.removeEventListener('keydown', this.onKeyDown);
-    window.removeEventListener('keyup', this.onKeyUp);
     window.removeEventListener('blur', this.onBlur);
   }
 
@@ -43,52 +37,43 @@ export class Input {
   }
 
   reset(): void {
+    if (this.pointerId !== null && this.host.hasPointerCapture(this.pointerId)) {
+      this.host.releasePointerCapture(this.pointerId);
+    }
     this.pointerId = null;
-    this.keys.clear();
   }
 
   sample(): InputFrame {
-    let axis: -1 | 0 | 1 = 0;
-    if (this.keys.has('ArrowLeft') || this.keys.has('KeyA')) axis = -1;
-    if (this.keys.has('ArrowRight') || this.keys.has('KeyD')) axis = 1;
-    return { targetX: this.targetX, moveAxis: axis };
+    return { targetX: this.targetX, moveAxis: 0 };
   }
 
   private onPointerDown = (e: PointerEvent): void => {
-    if (this.pointerId !== null || e.button !== 0) return; // first pointer wins
+    if (document.body.dataset.phase !== 'playing' || !e.isPrimary || e.button !== 0 || this.pointerId !== null) return;
     if ((e.target as HTMLElement).closest('button, .overlay')) return;
     this.pointerId = e.pointerId;
     this.host.setPointerCapture(e.pointerId);
     this.pointerStartScreenX = e.clientX;
-    this.pointerStartScreenY = e.clientY;
-    this.swipeConsumed = false;
     this.pointerStartTargetX = this.targetX;
   };
 
   private onPointerMove = (e: PointerEvent): void => {
-    if (this.pointerId !== e.pointerId) return;
-    const dx = e.clientX - this.pointerStartScreenX;
-    if (e.pointerType !== 'touch') {
-      this.targetX = this.pointerStartTargetX + dx * this.worldPerPixel;
-      return;
-    }
-    if (this.swipeConsumed) return;
-    const dy = e.clientY - this.pointerStartScreenY;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < balance.input.swipeThresholdPx) return;
-    this.swipeConsumed = true;
-    if (Math.abs(dx) <= Math.abs(dy)) return;
+    if (this.pointerId !== e.pointerId || document.body.dataset.phase !== 'playing') return;
+    this.shiftLane(this.pointerStartTargetX, dragLanes(e.clientX - this.pointerStartScreenX, this.host));
+  };
+
+  private shiftLane(from: number, direction: number) {
     const lanes = balance.road.laneX;
-    const distance = (index: number) => Math.abs(lanes[index] - this.pointerStartTargetX);
+    const distance = (index: number) => Math.abs(lanes[index] - from);
     const nearest = lanes.reduce<number>(
       (best, _, index) => (distance(index) < distance(best) ? index : best),
       0,
     );
-    this.targetX = lanes[Math.max(0, Math.min(lanes.length - 1, nearest + Math.sign(dx)))];
-  };
+    this.targetX = lanes[Math.max(0, Math.min(lanes.length - 1, nearest + direction))];
+  }
 
   private onPointerUp = (e: PointerEvent): void => {
     if (this.pointerId !== e.pointerId) return;
-    if (e.type === 'pointerup' && e.pointerType === 'touch') this.onPointerMove(e);
+    if (e.type === 'pointerup') this.onPointerMove(e);
     this.pointerId = null;
   };
 
@@ -99,17 +84,13 @@ export class Input {
       return;
     }
     if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'KeyA' || e.code === 'KeyD') {
-      this.keys.add(e.code);
+      if (document.body.dataset.phase !== 'playing') return;
       e.preventDefault();
+      if (!e.repeat) this.shiftLane(this.targetX, e.code === 'ArrowLeft' || e.code === 'KeyA' ? -1 : 1);
     }
   };
 
-  private onKeyUp = (e: KeyboardEvent): void => {
-    this.keys.delete(e.code);
-  };
-
   private onBlur = (): void => {
-    this.keys.clear();
-    this.pointerId = null;
+    this.reset();
   };
 }

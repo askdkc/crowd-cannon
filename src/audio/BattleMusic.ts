@@ -2,7 +2,10 @@ import battleUrl from './tracks/bridge-drive.mp3';
 import bossUrl from './tracks/crimson-regent.mp3';
 import titleUrl from './tracks/sortie-signal.mp3';
 
-const cues = { title: titleUrl, battle: battleUrl, boss: bossUrl };
+import aurora from './tracks/aurora.mp3';
+import whiteout from './tracks/whiteout.mp3';
+
+const cues = { title: titleUrl, battle: battleUrl, boss: bossUrl, aurora, whiteout };
 export type MusicCue = keyof typeof cues;
 const fadeSeconds = 0.08;
 const musicLevel = 0.46;
@@ -14,9 +17,10 @@ export class BattleMusic {
   private offset = 0;
   private voice?: { source: AudioBufferSourceNode; gain: GainNode; started: number };
 
-  constructor(private context: AudioContext, private output: GainNode) {
+  constructor(private context: AudioContext, private output: GainNode, frost = false) {
     // Decode both short loops ahead of combat so the boss entrance hits on cue.
-    for (const cue of ['battle', 'boss'] as const) void this.load(cue).catch(() => {});
+    const preload: MusicCue[] = frost ? ['aurora', 'whiteout'] : ['battle', 'boss'];
+    for (const cue of preload) void this.load(cue).catch(() => {});
   }
 
   set(cue: MusicCue | null): void {
@@ -67,7 +71,7 @@ export class BattleMusic {
     source.buffer = buffer;
     source.loop = true;
     gain.gain.setValueAtTime(0, time);
-    gain.gain.linearRampToValueAtTime(musicLevel, time + fadeSeconds);
+    gain.gain.linearRampToValueAtTime(cue === 'whiteout' ? .34 : musicLevel, time + fadeSeconds);
     source.connect(gain);
     gain.connect(this.output);
     source.onended = () => {
@@ -85,7 +89,7 @@ export class BattleMusic {
     const age = time - started;
     this.offset = (this.offset + age) % source.buffer!.duration;
     gain.gain.cancelScheduledValues(time);
-    gain.gain.setValueAtTime(musicLevel * Math.min(1, age / fadeSeconds), time);
+    gain.gain.setValueAtTime((this.lastCue === 'whiteout' ? .34 : musicLevel) * Math.min(1, age / fadeSeconds), time);
     gain.gain.linearRampToValueAtTime(0, time + fadeSeconds);
     source.stop(time + fadeSeconds);
     this.voice = undefined;

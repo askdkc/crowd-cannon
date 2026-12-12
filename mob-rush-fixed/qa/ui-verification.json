@@ -1,7 +1,7 @@
 {
   "scope": "Shipped stage2 entry functions in Node VM with DOM, audio and draw boundaries stubbed; real simulation imported. No browser/WebGL run.",
-  "entrySha256": "27e262a3683bf7dd7f725dfd77121b23d2afcc2f43a6bc6d757d661699f17d54",
-  "simulationSha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
+  "entrySha256": "897cba70153f682ed40dfb5ea5cf8f44019b08ab1bba3b6632cf6c6168204feb",
+  "simulationSha256": "ab51bf5a3f9b7beb94c294119078b6300bf17f8490e66b13844cbaf433faaef9",
   "results": [
     {
       "name": "fixed clock at 10Hz",
@@ -56,11 +56,58 @@
       "status": "passed"
     },
     {
+      "name": "tap and hold choose one adjacent lane, including quick reversals and touch",
+      "status": "passed"
+    },
+    {
+      "name": "touch tracks one or two lanes and reverses before release",
+      "status": "passed"
+    },
+    {
+      "name": "mouse tracks one or two lanes and reverses before release",
+      "status": "passed"
+    },
+    {
+      "name": "desert uses Stage 3 lane timing",
+      "status": "passed"
+    },
+    {
+      "name": "battle uses Stage 3 lane timing",
+      "status": "passed"
+    },
+    {
+      "name": "swipe campaign (maximum: false, dodge: true)",
+      "status": "passed",
+      "detail": {
+        "result": "won",
+        "seconds": 221.2666666667349,
+        "lives": 1
+      }
+    },
+    {
+      "name": "swipe campaign (maximum: true, dodge: true)",
+      "status": "passed",
+      "detail": {
+        "result": "won",
+        "seconds": 99.99999999999561,
+        "lives": 3
+      }
+    },
+    {
+      "name": "swipe campaign (maximum: true, dodge: false)",
+      "status": "passed",
+      "detail": {
+        "result": "lost",
+        "seconds": 40.31666666666566,
+        "lives": 0
+      }
+    },
+    {
       "name": "held movement survives wave clear",
       "status": "passed",
       "detail": {
-        "xAtClear": 0.13333333333333333,
-        "xDuringMarch": 2.6666666666666665
+        "xAtClear": 0.2888888888888889,
+        "xDuringMarch": 4
       }
     },
     {

@@ -1,3 +1,4 @@
+import { laneStep, moveToLane } from '../../mob-rush-fixed/assets/lane-controls.js';
 import { balance } from './balance';
 import type { Stage, StageElites } from './stages/bridge-01';
 import { bridge01 } from './stages/bridge-01';
@@ -299,8 +300,9 @@ export class Simulation {
       this.playerTargetX = input.targetX;
     }
     this.playerTargetX = Math.max(-ROAD_HALF + 0.9, Math.min(ROAD_HALF - 0.9, this.playerTargetX));
-    const k = 1 - Math.exp(-dt / balance.input.followTime);
-    this.playerX += (this.playerTargetX - this.playerX) * k;
+    const boss = this.elites.some((e) => e.kind === 'boss' && e.alive);
+    const step = laneStep(balance.road.laneX[2], boss) * (dt / STEP);
+    this.playerX = moveToLane(this.playerX, this.playerTargetX, step);
 
     // 2. supply, shooting, remember previous positions
     this.spawnWaves(dt);

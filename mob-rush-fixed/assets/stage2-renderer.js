@@ -1,6 +1,7 @@
 // Existing Three.js renderer and supplied GLB assets.
 import { $ as e, A as t, At as n, B as r, Bt as i, C as a, Ct as o, Dt as s, E as c, Et as l, F as u, Ft as d, G as f, H as p, Ht as m, I as h, It as g, J as ee, K as te, L as ne, Lt as re, M as ie, Mt as ae, N as oe, Nt as se, Ot as ce, P as le, Pt as ue, Q as de, R as fe, Rt as pe, S as me, St as he, Tt as _, U as ge, Vt as v, W as _e, X as ve, Y as y, Z as b, _ as ye, _t as be, a as xe, at as x, bt as Se, c as Ce, ct as we, d as Te, dt as Ee, et as De, f as Oe, ft as ke, g as S, gt as Ae, h as je, ht as Me, i as Ne, j as Pe, jt as Fe, k as Ie, kt as Le, l as Re, lt as ze, m as Be, mt as Ve, n as He, nt as C, o as Ue, ot as w, p as We, pt as Ge, q as Ke, r as qe, rt as T, s as Je, st as Ye, t as Xe, tt as Ze, ut as Qe, v as $e, vt as et, wt as tt, x as nt, xt as rt, y as it, yt as at, z as ot } from "./WorldLabels-D45QKlU7.js";
 import { canyonFloor, canyonLandmarks, weatherRoad, defenseStripe, hatchDanger } from "./canyon.js";
+import { desertPilot, dressEnemy, infantry } from "./desert-characters.js";
 import { BossCelebration } from "./boss-celebration.js";
 import { E, ct, RULES } from "./stage2-simulation.js";
 
@@ -216,8 +217,9 @@ var vn = class {
         let t = n.object(`cannon_` + e);
         this.carrier.add(t), this.guns.push(t);
       }
+      this.carrier.add(desertPilot());
       for (const spec of E) {
-        const root = new t(), visual = n.object(spec.model), materials = [];
+        const root = new t(), visual = dressEnemy(n.object(spec.model), spec.model), materials = [];
         root.scale.setScalar(spec.scale);
         root.rotation.y = Math.PI;
         root.position.z = spec.anchor + spec.local;
@@ -250,7 +252,7 @@ var vn = class {
       }
       i.traverse(e => {
         e instanceof C && e.material instanceof w && (e.material = e.material.clone(), this.skullMaterials.push(e.material));
-      }), this.brutePreview = n.object(`enemy_brute`), this.brutePreview.rotation.y = Math.PI, this.brutePreview.position.z = -41, this.brutePreview.scale.setScalar(1.65), this.scene.add(this.brutePreview), this.secondBrute = this.brutePreview.clone(), this.secondBrute.position.set(2, 0, -54), this.scene.add(this.secondBrute);
+      }), this.brutePreview = dressEnemy(n.object("enemy_brute"), "enemy_brute"), this.brutePreview.rotation.y = Math.PI, this.brutePreview.position.z = -41, this.brutePreview.scale.setScalar(1.65), this.scene.add(this.brutePreview), this.secondBrute = this.brutePreview.clone(), this.secondBrute.position.set(2, 0, -54), this.scene.add(this.secondBrute);
       for (let [e, t] of [[this.brutePreview, `500`], [this.secondBrute, `3000`]]) {
         let n = new d(new g({
           map: Xe(t),
@@ -293,7 +295,7 @@ var vn = class {
         });
       }
       for (let [e, t] of [[`mob_red_lod`, 3600], [`mob_blue_lod`, 1200], [`projectile_gold`, 1200], [`mob_blue`, 48], [`mob_red`, 32]]) {
-        let r = n.mesh(e),
+        let r = e.startsWith("mob_red") ? infantry(e === "mob_red_lod") : n.mesh(e),
           i = new u(r.geometry, r.material, t);
         i.frustumCulled = !1, i.instanceMatrix.setUsage(me), this.scene.add(i), this.pool.set(e, i);
       }
@@ -474,7 +476,7 @@ var vn = class {
         },
         o = ``;
       if ((e.kind === `gate` || e.kind === `add`) && (o = `gate_frame`), e.kind === `pickup` && (o = `pickup_panel`), [`wood`, `gold`, `silver`].includes(e.kind) && (o = `upgrade_pedestal`), e.kind === `brute` && (o = `enemy_brute`), o) {
-        let t = this.models.object(o);
+        let t = dressEnemy(this.models.object(o), o);
         a.model = t;
         if (n.add(t), (e.kind === `gate` || e.kind === `add`) && (t.scale.x = e.width / 3.5, (e.value === 100 || e.kind === `add`) && t.traverse(t => {
           t instanceof C && (t.material = new w({
@@ -587,7 +589,7 @@ var vn = class {
         }
       }
     }
-    draw(e, t, n, r) {
+    draw(e, t, n, r, displayX = e.x, steering = 0) {
       this.victoryTail = e.phase === "won" ? Math.min(1.2, this.victoryTail + r) : 0;
       this.celebration.draw(r, n, e.z);
       this.resize(), this.animateSkeleton(e, t);
@@ -631,11 +633,15 @@ var vn = class {
       for (let t of this.skullMaterials) t.emissive.setHex(i ? 0xbe3019 : 0), t.emissiveIntensity = n ? .25 : .33 + .17 * Math.sin(e.elapsed * 5);
       // The landing target list already contains all three brutes; never draw duplicates.
       this.brutePreview.visible = this.secondBrute.visible = false;
-      this.carrier.position.set(e.x, e.y + .04 + (e.invincible > 0 ? (n ? .04 : .16) * Math.sin(e.invincible * 16) : 0), e.z);
+      this.carrier.position.set(displayX, e.y + .04 + (e.invincible > 0 ? (n ? .04 : .16) * Math.sin(e.invincible * 16) : 0), e.z);
       this.carrier.rotation.set(e.phase === `flight` ? (n ? .08 : .31) * Math.sin(e.time * 2) : 0, 0, e.phase === `flight` ? (n ? .02 : .08) * Math.sin(e.time * 3) : 0);
+      if (!n && e.controllable) {
+        this.carrier.rotation.y = -.14 * steering;
+        this.carrier.rotation.z = -.085 * steering;
+      }
       let a = e.party.gold ? 3 : e.party.shots > 3 ? 2 : +(e.party.shots > 1);
       for (let e = 0; e < this.guns.length; e++) this.guns[e].visible = e === a;
-      this.carrier.scale.setScalar(1.65), e.phase === `landing` && (this.carrier.scale.y *= 1 - .18 * Math.sin(Math.PI * e.time / .2)), this.guns[a].position.z = e.combat ? Math.max(0, 1 - e.tick % 12 / 4) * .11 : 0, this.shadow.position.set(e.x, .035, e.z), this.shadow.scale.set(1.55 + e.y * .05, 1.16 + e.y * .03, 1);
+      this.carrier.scale.setScalar(1.65), e.phase === `landing` && (this.carrier.scale.y *= 1 - .18 * Math.sin(Math.PI * e.time / .2)), this.guns[a].position.z = e.combat ? Math.max(0, 1 - e.tick % 12 / 4) * .11 : 0, this.shadow.position.set(displayX, .035, e.z), this.shadow.scale.set(1.55 + e.y * .05, 1.16 + e.y * .03, 1);
       let o = e.phase === `landing` || e.phase === `flight` && e.z > -135;
       this.syncTargets(o ? this.landingTargets : e.targets, o ? 0 : e.anchor, e.elapsed, n);
       this.crowds(e, t, n);
@@ -660,7 +666,7 @@ var vn = class {
         this.camera.fov = Math.max(49, 2 * Math.atan(.24 / s) * 180 / Math.PI) + t * 9;
         let r = 1 - De.smoothstep(Math.abs(n), 0, 65),
           i = s < .67 ? 1.65 : 4;
-        this.camera.position.set(3.1 + (i - 3.1) * r + e.x * .11, 24 - 6 * r + t * 7, n + 37 - 8 * r + t * 4), this.camera.lookAt(.15, 5 - 4 * r + t * 5, n - 11 + 3 * r);
+        this.camera.position.set(3.1 + (i - 3.1) * r + displayX * .11, 24 - 6 * r + t * 7, n + 37 - 8 * r + t * 4), this.camera.lookAt(.15, 5 - 4 * r + t * 5, n - 7.1 + 2.8 * r);
       }
       this.camera.updateProjectionMatrix(), this.sky.position.copy(this.camera.position), this.gl.render(this.scene, this.camera);
     }

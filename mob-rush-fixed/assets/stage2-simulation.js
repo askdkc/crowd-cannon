@@ -1,4 +1,5 @@
 // Gameplay recovered from the supplied distribution; graphics/audio stay separate.
+import { laneStep, moveToLane } from './lane-controls.js';
 const O = 1 / 60;
 const pt = x => x * x * (3 - 2 * x);
 const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
@@ -134,7 +135,11 @@ class gt {
     this.lives=entry?.lives??3;this.x=entry?.x??0;this.targetX=entry?.targetX??this.x;
     this.defeatedBosses=structuredClone(entry?.defeatedBosses??{});this.enterCombat(entry?.phase??'intro');
   }
-  steer(x){this.targetX=clamp(x,-4.9,4.9);this.x+=clamp(this.targetX-this.x,-18*O,18*O);}
+  steer(x){
+    this.targetX=clamp(x,-4.9,4.9);
+    const boss=this.phase==='battle'||this.phase==='intro';
+    this.x=moveToLane(this.x,this.targetX,laneStep(4,boss));
+  }
   march(index){this.entryX=this.x;this.marchZ=this.z;this.index=index;this.targets=[];this.change('march');}
   fly(){
     const next=st.findIndex(point=>point[0]>=this.time),[start,x0,y0,z0]=st[Math.max(0,next-1)];

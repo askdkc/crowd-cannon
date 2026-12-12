@@ -19,3 +19,11 @@ it('continues from the bridge victory report to the desert stage', () => {
   expect(stage).toContain('src="./mob-rush-fixed/assets/stage-2-fixed.js"');
   expect(stage).toContain('href="./"');
 });
+
+it('offers Frost Crown in stage selection and after the desert victory', () => {
+  for (const name of ['index.html', 'stage-2.html'])
+    expect(page(name)).toContain('href="./stage-3.html"');
+  expect(page('src/campaign/campaign.css')).toContain("#panel[data-kind='won'] #next-frost");
+  expect(page('stage-3.html')).toContain('src="/src/frost/main.ts"');
+  expect(page('vite.config.ts')).toContain('stage-3.html');
+});

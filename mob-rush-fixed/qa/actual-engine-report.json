@@ -6,9 +6,10 @@
   "sourceSha256": {
     "assets/index-B9hF-kwP.js": "804d40a4db1ee13a1d13485fd3cc254b3f07dd7aca480242029855b60a411d83",
     "assets/stage-2-Bu_ezQ6n.js": "553d0c9532e21a5d224807f251db7811e3c440b0570c55361e78583fb57f1cf0",
-    "assets/stage2-simulation.js": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
-    "tools/check_actual_bundles.mjs": "902791cb9b1334cd4eadc204e8bad599ba11bdd6f9359d9298ecf81a2a9c480a",
-    "tools/actual_bundle_loader.mjs": "51079482140fff15f5934c81f8667fe626098232b982c4a8602a620ca748306f"
+    "assets/stage2-simulation.js": "ab51bf5a3f9b7beb94c294119078b6300bf17f8490e66b13844cbaf433faaef9",
+    "assets/lane-controls.js": "c0465249101e16d576c019739152b22318295838c0e6d4a1f496ccdaca278b8b",
+    "tools/check_actual_bundles.mjs": "a1ed40f1fa8239a96a0c4a612d2ddb0dbf02f69508cfbbf55f440e941f04e321",
+    "tools/actual_bundle_loader.mjs": "8fad1765a5795236a2e51b4c6826e8e87fe2ca56309a471b75eb33c88901c12a"
   },
   "stage1Source": {
     "file": "/Users/dkc/temp/game-plan/mob-rush-fixed/assets/index-B9hF-kwP.js",
@@ -31,11 +32,11 @@
   "repairedSource": {
     "file": "/Users/dkc/temp/game-plan/mob-rush-fixed/assets/stage2-simulation.js",
     "firstCharacter": 0,
-    "lastCharacterExclusive": 15522,
+    "lastCharacterExclusive": 15664,
     "firstByte": 0,
-    "lastByteExclusive": 15708,
-    "sourceSha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3",
-    "extractedSha256": "f2f9abda387856e2a8019b4d58a5f8949144e0c1eb41b79376c1e036125310b3"
+    "lastByteExclusive": 15850,
+    "sourceSha256": "ab51bf5a3f9b7beb94c294119078b6300bf17f8490e66b13844cbaf433faaef9",
+    "extractedSha256": "ab51bf5a3f9b7beb94c294119078b6300bf17f8490e66b13844cbaf433faaef9"
   },
   "stage1Checks": [
     {

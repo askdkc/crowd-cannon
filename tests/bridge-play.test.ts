@@ -1,11 +1,33 @@
 import { afterAll, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
+import { FrostBattle } from '../src/frost/Battle';
 import { Simulation } from '../src/game/Simulation';
 import { bridge01 } from '../src/game/stages/bridge-01';
 import { WorldView } from '../src/render/WorldView';
 import type { Renderer } from '../src/render/Renderer';
 
 const dt = 1 / 60;
+
+it.each([false, true])('matches Stage 3 travel across a lane on every tick (boss: %s)', (boss) => {
+  const sim = new Simulation();
+  sim.start();
+  sim.playerX = sim.playerTargetX = 0;
+  const frost = new FrostBattle();
+  if (boss) {
+    sim.units.clear();
+    sim.elites.length = 0;
+    sim.allWavesSpawned = true;
+    sim.checkOutcome();
+    expect(sim.elites[0].kind).toBe('boss');
+    frost.section = 2;
+  }
+  for (let i = 0; i < 15; i++) {
+    sim.step(dt, { targetX: 3.4, moveAxis: 0 });
+    frost.step(2);
+    expect(sim.playerX / 3.4).toBeCloseTo(frost.x / 3.6, 10);
+  }
+  expect(sim.playerX).toBe(3.4);
+});
 
 it('follows a dragged target and holds the new lane after release', () => {
   const sim = new Simulation();

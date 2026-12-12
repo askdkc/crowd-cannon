@@ -1,8 +1,9 @@
+import type { Operator } from './Pilot';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 type Point = [number, number, number];
-export type Operator = 'mica' | 'rook';
+
 const ink = '#182631',
   suit = '#2a3943',
   ivory = '#e6e3ce',
@@ -14,7 +15,7 @@ export const armorMaterial = new THREE.MeshLambertMaterial({
 });
 
 // Bake the color and pose into a single indexed mesh so the same sculpture
-// can appear in the close-up viewer and in a formation with one draw call.
+// can appear in a formation with one draw call.
 class Sculpture {
   parts: THREE.BufferGeometry[] = [];
   strideSide = 0;
@@ -379,12 +380,6 @@ function sculptOperator(kind: Operator, s: Sculpture, arms: Sculpture) {
   }
 }
 
-export function makeOperator(kind: Operator) {
-  const body = new Sculpture();
-  sculptOperator(kind, body, body);
-  return body.finish();
-}
-
 export function makeEliteParts() {
   const body = new Sculpture();
   const arms = new Sculpture();
@@ -433,7 +428,7 @@ export function makeRover() {
   return s.finish();
 }
 
-// The aces use the same geometry as the dossier. Only the leg vertices
+// The bridge aces have separate arm and body meshes. Only the leg vertices
 // swing about their hips, with the left and right strides in opposition.
 export function walkingArmor() {
   const material = armorMaterial.clone();

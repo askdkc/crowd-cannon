@@ -16,10 +16,10 @@ assert hashlib.sha256(span.encode()).hexdigest()==renderer['loaderSpanSha256']
 assert heal['sourceSha256']==sha('assets/stage2-simulation.js')
 assert json.loads((ROOT/'data/runtime-tuning.json').read_text())['sourceSha256']==sha('assets/stage2-simulation.js')
 report={
- 'date':'2026-12-07','scope':'actual supplied distribution repaired in place; rebuilt readable modules',
+ 'date':'2026-12-12','scope':'actual supplied distribution repaired in place; rebuilt readable modules',
  'browser':'Desktop Brave playthrough and screenshots: qa/PLAYCHECK.md; physical phone and listening tests pending',
  'automated':{'stage1':len(engine['stage1Checks']),'stage2':engine['passed'],'ui':len(ui['results']),'renderer':renderer['passed'],'assetChecks':len(assets['checks']),'models':len(assets['models']),'sourceMutationsDetected':len(engine['mutations'])+len(ui['mutations']),'rendererBaselineCounterexamples':len(renderer['baseline']['expectedFailures'])},
- 'sourceSha256':{name:sha(name) for name in ['assets/stage2-simulation.js','assets/stage2-renderer.js','assets/stage-2-fixed.js','stage-2.html','index.html','assets/canyon.js','assets/stage2-fixes.css','art/ash-return.webp']},
+ 'sourceSha256':{name:sha(name) for name in ['assets/lane-controls.js','assets/stage2-simulation.js','assets/stage2-renderer.js','assets/stage-2-fixed.js','stage-2.html','index.html','assets/canyon.js','assets/blast.js','assets/tank-explosion.js','assets/boss-celebration.js','assets/sound-effects.js','assets/desert-audio.js','assets/figure.js','assets/pilots.js','assets/desert-characters.js','assets/stage2-fixes.css','art/ash-return.webp']},
  'runtime':{'node':subprocess.check_output(['node','-v'],text=True).strip(),'python':sys.version.split()[0]},
  'scenarios':{'standardDodge':heal['afterStandardDodge'],'maximumDodge':heal['afterMaximumDodge'],'maximumNoDodge':heal['afterMaximumNoDodge']},
  'reports':['qa/actual-engine-report.json','qa/actual-original-baseline.json','qa/ui-verification.json','qa/renderer-report.json','qa/assets-verification.json','qa/no-heal-regression.json'],
@@ -29,7 +29,7 @@ report={
 rows='\n'.join('| '+name+' | `'+digest+'` |' for name,digest in report['sourceSha256'].items())
 text=f'''# 検証結果 — 実配布版の修正
 
-2026-12-07。`npm test` をパッケージのディレクトリで実行して全検査に合格。旧仕様の参照モデルではなく、同梱する実アプリのコードを実行した。実行環境は Node.js {report['runtime']['node']} / Python {report['runtime']['python']}。
+2026-12-12。`npm test` をパッケージのディレクトリで実行して全検査に合格。旧仕様の参照モデルではなく、同梱する実アプリのコードを実行した。実行環境は Node.js {report['runtime']['node']} / Python {report['runtime']['python']}。
 
 ## 実行した検査
 
@@ -54,17 +54,19 @@ text=f'''# 検証結果 — 実配布版の修正
 
 砂漠では左で増員し、中央の先鋒を迎撃してから右の強化台を狙う。左右の大型敵を迎撃した後、中央の残敵を倒す。ボス戦では反応時間0.2秒、移動速度8m/sで回避する。表の時間は一定の入力手順による実エンジンでの計算結果。
 
+これとは別に、実際の入力処理にスワイプを送り、3レーンだけで連戦を検査した。標準強化と最大強化で回避すると勝利し、最大強化でもボス戦で回避しないと敗北した。
+
 撃破時に回復する処理を追加した対照も検査した。残ライフ1で撃破すると2に戻る退行を検出できた。
 
 ## 修正前について確認できたこと
 
-元のStage 2にも敵移動、敵0の同tick進軍、ボス攻撃は存在した。これらが完全に欠落していたとは報告しない。新契約と旧コードの23件の不一致には、追加した要件も含む。
+元のStage 2にも敵移動、敵0の同tick進軍、ボス攻撃は存在した。これらが完全に欠落していたとは報告しない。新契約と旧コードの{len(engine['baselineFailedRequirements'])}件の不一致には、追加した要件も含む。
 
 実コードで再現した差は、死亡1.2秒＋進軍3秒の操作待ち、中央への強制復帰、毎ボスのライフ3化、未出現の大型敵を残した早期クリア、強い導入fixtureが吹き飛ばしを飛ばして勝利する経路など。詳細は `qa/ACTUAL_APP_AUDIT.md` と修正前のレポートを参照。
 
 ## ブラウザーでの確認
 
-Brave で第2ステージを起動し、縦・横画面でタイトルと3D戦闘を確認した。画面の入力と確認範囲は [プレイ記録](qa/PLAYCHECK.md) を参照。
+従来版では Brave で第2ステージを起動し、縦・横画面でタイトルと3D戦闘を確認した。画面の入力と確認範囲は [プレイ記録](qa/PLAYCHECK.md) を参照。
 
 Stage 1の放置試験は未強化の開幕から実行する。戦車撃破後の勝利遷移は専用fixtureで検査する。Stage 2の全行程は通常constructorから最終結果まで同じ実simulationを連続実行している。
 

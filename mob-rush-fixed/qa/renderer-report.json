@@ -6,12 +6,17 @@
     "Canvas2D text/ring canvas calls",
     "modulepreload link feature detection"
   ],
-  "rendererSha256": "0cf775a41221903170c18a49b0455f8dd1f055bea9cf22d43084cbc2a9770766",
+  "rendererSha256": "77f19d5bb019b09f84e8e5689618daf4b2007d2b77e75c4433f3cb9021176b4e",
   "loaderSpanSha256": "b263c2042fc46be6ccc1f82065565bd3d2263da2f3ae7bd9dd9668b8fc8cb7b0",
   "threeBundleSha256": "01b3f44361ec131d78bdf089f518cbaf47aef1ebbb33a2f67d27e73c79cbb618",
-  "passed": 18,
+  "passed": 19,
   "failed": 0,
   "results": [
+    {
+      "name": "the pilot follows the visible carrier across every upgrade and the boss detail stays on its original nodes",
+      "status": "passed",
+      "detail": null
+    },
     {
       "name": "the desert defense stripe marks the breach and disappears in boss arenas",
       "status": "passed",

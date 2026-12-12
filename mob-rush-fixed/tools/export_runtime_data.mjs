@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { laneStep } from '../assets/lane-controls.js';
 import { RULES, E, ct, st } from '../assets/stage2-simulation.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = fs.readFileSync(path.join(root, 'assets/stage2-simulation.js'));
@@ -9,7 +10,8 @@ const snapshot = {
   purpose: 'Generated inspection/handoff snapshot. Runtime source of truth is assets/stage2-simulation.js; do not edit this JSON to tune the game.',
   sourceSha256: createHash('sha256').update(source).digest('hex'),
   fixedStepHz: 60, shotsPerSecond: 5, playerX: [-4.9,4.9],
-  keyboardSpeed: RULES.keyboardSpeed, pointerSpeed: 18, friendlySpeed: { blue:16,gold:24 },
+  laneCenters: [-4, 0, 4], laneStepPerTick: { normal: laneStep(4, false), boss: laneStep(4, true) },
+  verificationSpeed: RULES.keyboardSpeed, friendlySpeed: { blue:16,gold:24 },
   rules: RULES, intro: { bossHp:1000, slamSec:10.8, flightSec:4.7, landingSec:.2, flightPath:st },
   desertTargets: ct(), bosses:E,
   lifeRecoveryOnBossKill: 0,

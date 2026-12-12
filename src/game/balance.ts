@@ -3,7 +3,7 @@
 export const balance = {
   simulationHz: 60,
   road: { width: 10.8, length: 110, playerZ: 0, laneX: [-3.4, 0, 3.4] },
-  input: { maxSpeed: 12, followTime: 0.075, swipeThresholdPx: 24 },
+  input: { maxSpeed: 12 },
   defense: { capacity: 100, lineZ: 0.8, warningDistance: 2.8 },
   cannon: {
     initialCount: 1,

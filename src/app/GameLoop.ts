@@ -7,7 +7,7 @@ const STEP = 1 / balance.simulationHz;
 const MAX_STEPS_PER_FRAME = 5;
 
 export interface LoopHooks {
-  onRender: (alpha: number) => void;
+  onRender: (alpha: number, playerX: number, lean: number) => void;
   onPhaseChanged: () => void;
 }
 
@@ -16,6 +16,7 @@ export interface LoopHooks {
 export class GameLoop {
   private accumulator = 0;
   private last = 0;
+  private lean = 0;
   private raf = 0;
   private running = false;
   private phaseBeforeHidden: string | null = null;
@@ -41,7 +42,10 @@ export class GameLoop {
         while (this.accumulator >= STEP && steps < MAX_STEPS_PER_FRAME) {
           const before: GamePhase = this.simulation.phase;
           const frameInput = this.input.sample();
+          const previousX = this.simulation.playerX;
           this.simulation.step(STEP, frameInput);
+          const speed = (this.simulation.playerX - previousX) / (STEP * balance.input.maxSpeed);
+          this.lean += (Math.max(-1, Math.min(1, speed)) - this.lean) * 0.26;
           this.input.setTarget(this.simulation.playerTargetX);
           this.accumulator -= STEP;
           steps++;
@@ -58,7 +62,8 @@ export class GameLoop {
       } else {
         this.accumulator = 0;
       }
-      this.hooks.onRender(this.accumulator / STEP);
+      // Troops interpolate, but player input is visible on the current tick.
+      this.hooks.onRender(this.accumulator / STEP, this.simulation.playerX, this.lean);
       this.raf = requestAnimationFrame(frame);
     };
     this.raf = requestAnimationFrame(frame);
@@ -71,6 +76,7 @@ export class GameLoop {
   }
 
   resetClock(): void {
+    this.lean = 0;
     this.last = performance.now();
     this.accumulator = 0;
   }
