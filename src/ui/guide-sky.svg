@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 432" fill="none">
+  <defs>
+    <path id="spark" d="M0 -7 Q.6 -.8 4 0 Q.6 .7 0 7 Q-.6 .7 -4 0 Q-.6 -.8 0 -7" fill="#fff3cc"/>
+    <pattern id="dust" width="127" height="153" patternUnits="userSpaceOnUse">
+      <g fill="#e0fff7">
+        <circle cx="21" cy="49" r=".8"/><circle cx="81" cy="7" r=".7"/>
+        <circle cx="45" cy="27" r=".4"/><circle cx="111" cy="82" r=".75"/>
+        <circle cx="56" cy="91" r=".6"/><circle cx="14" cy="125" r="1"/>
+        <circle cx="94" cy="113" r=".48"/><circle cx="86" cy="144" r=".68"/>
+      </g>
+    </pattern>
+  </defs>
+  <path fill="url(#dust)" opacity=".64" d="M0 0h365v432H0z"/>
+  <g stroke="#ffe8ac" stroke-width=".65" opacity=".32">
+    <circle cx="182" cy="205" r="158"/>
+    <circle cx="182" cy="205" r="164" stroke-dasharray="1 6"/>
+    <path d="M-28 323 Q232 309 389 54M-14 342 Q202 285 377 89"/>
+    <path d="M18 65l29 25 15-39 44 8M349 126l-26-27-23 47 42 10"/>
+  </g>
+  <g opacity=".86">
+    <use href="#spark" x="47" y="90"/><use href="#spark" x="323" y="99"/>
+    <use href="#spark" x="34" y="260"/><use href="#spark" x="310" y="298"/>
+    <use href="#spark" x="92" y="335"/><use href="#spark" x="240" y="52"/>
+    <use href="#spark" x="334" y="188"/><use href="#spark" x="169" y="15"/>
+  </g>
+</svg>

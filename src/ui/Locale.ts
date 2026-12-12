@@ -59,13 +59,15 @@ const copy: Record<string, string> = {
   Understood: '閉じる',
   'Your cannon fires automatically. Break the left barrier and catch the blue panels to grow your squad. Intercept infantry before they cross the gold line behind you. If bridge defense reaches zero, the mission ends.':
     '砲台は自動で射撃します。まず左の防壁を壊し、流れてくる青いパネルを拾って砲台を増やしましょう。背後の金色の防衛線を敵兵が越える前に迎撃してください。橋の耐久が0になると敗北です。',
+  'Full body': '全身',
+  'Portrait': '顔・上半身',
   'Drag to rotate': 'ドラッグで回転',
   'Vanguard / Squad leader': '前衛部隊・隊長',
   'Crimson Legion / Assault ace': '紅蓮軍団・突撃隊長',
   'Mica commands the launch rover. Steer her toward a barrier to open a supply lane, then catch its panels to reinforce the formation.':
     'ミカは前衛部隊の砲手。砲台を左右に操り、防壁を壊して補給路を開く。流れてくるパネルを拾うたびに、新しい砲台が隊列に加わる。',
-  'Rook leads the Crimson Legion across Rubicon River Bridge. His red crest and amber visor mark the assault squad. Choosing his armor keeps the rover’s firepower and handling unchanged.':
-    'ルビコン川橋に攻め込む紅蓮軍団の突撃隊長。赤い兜飾りと琥珀色のバイザーが目印。ルークを選んでも戦車の火力と操作性は変わりません。',
+  'Rook leads the Crimson Legion across Rubicon River Bridge. Look for his swept-back red hair and dark jacket. Switching pilots keeps the rover’s firepower and handling unchanged.':
+    'ルビコン川橋に攻め込む紅蓮軍団の突撃隊長。逆立つ赤髪と黒いジャケットが目印。ルークを選んでも戦車の火力と操作性は変わりません。',
   'Break the left barrier': '左の防壁を壊そう',
   'Catch the +1 panels on the left': '左の「+1」で砲台を増やそう',
   'Shift right to open the gold lane': '右の防壁を壊して金色の補給路を開こう',

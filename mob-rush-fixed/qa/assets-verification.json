@@ -178,6 +178,10 @@
       "passed": true
     },
     {
+      "name": "reference:assets/pilots.js:./pilot-head.js",
+      "passed": true
+    },
+    {
       "name": "reference:assets/pilots.js:./figure.js",
       "passed": true
     },

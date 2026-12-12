@@ -7,7 +7,7 @@
     "stage2": 54,
     "ui": 22,
     "renderer": 19,
-    "assetChecks": 308,
+    "assetChecks": 309,
     "models": 25,
     "sourceMutationsDetected": 8,
     "rendererBaselineCounterexamples": 3
@@ -25,8 +25,9 @@
     "assets/boss-celebration.js": "120c7c165ccf941331b70a57748a04fa2d727dc7f0511760bbb1c3be45c1d277",
     "assets/sound-effects.js": "273e8f90fbe9f3f7e7eb347ea66261fbcc4a9a1d8fdfc54af6fe96e00e857937",
     "assets/desert-audio.js": "7e258324fd2393c188ba53f609958517187755fded93257649a7bd028199c7e6",
-    "assets/figure.js": "46f5dbd84cf942e6b900f2c41c708e3b1f047fdf0d85d69ed6644f5f2d08e790",
-    "assets/pilots.js": "7701e81abc1a24bb43456172f2266372970ce42b12fddce0dd299018a3fc0b89",
+    "assets/figure.js": "c9e7eef7313c3a889e3aff31ca7cb02030406b727b86af536e4d6c0de9b8d4ef",
+    "assets/pilot-head.js": "e9e60832642e2785a6e9110b8f8768b21a5106fcd4181ac433b48d76054dee68",
+    "assets/pilots.js": "507d2364924360edfa555ccebb494cff61ce6b9254ec03a889809c8ea642e047",
     "assets/desert-characters.js": "dc1fec503cab878e65022b21fe5295660c8ce442cf6caad2955fca157ff217f6",
     "assets/stage2-fixes.css": "f6ab412f0d82cb5cdb06b62010433f46f9f9dc1d94ee67c7a332edab439e38a6",
     "art/ash-return.webp": "22ca69fdd1aa5f5bc4fcb857afc7cba1803b96ecf2488cd3d68352a1fa3cd0f5"

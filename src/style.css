@@ -649,9 +649,29 @@ kbd {
 }
 .model-bay {
   position: relative;
-  background: radial-gradient(ellipse at center, #314d53, #142127 78%);
+  --sky-glow: #6dbebd;
+  --sky-mid: #285873;
+  background:
+    url('./ui/guide-sky.svg') center / cover,
+    radial-gradient(ellipse at 45% 47%, var(--sky-glow), transparent 62%),
+    linear-gradient(165deg, #15213e, var(--sky-mid) 50%, #12182f);
   border: 1px solid #3c5355;
 }
+.model-bay:has([data-pilot="rook"]) {
+  --sky-glow: #eb9679;
+  --sky-mid: #754260;
+}
+#pilot-framing {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 7px 10px;
+  font: 12px var(--mono);
+  border: 1px solid #658a88;
+  color: var(--paper);
+  background: #0e1b20df;
+}
+#pilot-framing:hover { border-color: var(--mint); }
 .model-bay > span {
   position: absolute;
   bottom: 10px;
@@ -664,7 +684,8 @@ kbd {
   font: 10px var(--mono);
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #b4c6c1;
+  color: #e1f4ec;
+  text-shadow: 0 1px 4px #07171a, 0 1px 2px #07171a;
   pointer-events: none;
 }
 .model-bay > span i {

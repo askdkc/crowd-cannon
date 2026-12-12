@@ -10,7 +10,7 @@
 | Stage 2 | 54/54 PASS | 実simulation。前進、相対衝突、clear、導入、4ボス、回避、retry、ライフ、連戦 |
 | UI・時計・入力 | 22/22 PASS | 実entryのUI関数。10/30/60/120Hz、pause、非表示、入力継承、HUD、勝利表示 |
 | Three.js描画データ | 19/19 PASS | 25個の実GLBを実GLTFLoaderでparse。実scene、instance行列、AnimationMixer、攻撃範囲 |
-| アセット・参照 | 308/308 PASS | ファイル参照、GLB構造、既存素材のSHA-256一致 |
+| アセット・参照 | 309/309 PASS | ファイル参照、GLB構造、既存素材のSHA-256一致 |
 | 退行の検出 | 8/8検出 | 敵/味方の停止、48秒待ち、攻撃遅延、中央復帰、自動回復、入力消去、低FPS時の更新不足 |
 
 描画側でも旧rendererを実行し、先頭表示とpacket位置のずれ、X付き護衛を渡した際の中央描画、後列の過大な表示奥行きの3件を検出した。護衛は今回の追加要素なので、旧アプリに護衛が存在したという意味ではない。
@@ -59,8 +59,9 @@ Stage 1の放置試験は未強化の開幕から実行する。戦車撃破後�
 | assets/boss-celebration.js | `120c7c165ccf941331b70a57748a04fa2d727dc7f0511760bbb1c3be45c1d277` |
 | assets/sound-effects.js | `273e8f90fbe9f3f7e7eb347ea66261fbcc4a9a1d8fdfc54af6fe96e00e857937` |
 | assets/desert-audio.js | `7e258324fd2393c188ba53f609958517187755fded93257649a7bd028199c7e6` |
-| assets/figure.js | `46f5dbd84cf942e6b900f2c41c708e3b1f047fdf0d85d69ed6644f5f2d08e790` |
-| assets/pilots.js | `7701e81abc1a24bb43456172f2266372970ce42b12fddce0dd299018a3fc0b89` |
+| assets/figure.js | `c9e7eef7313c3a889e3aff31ca7cb02030406b727b86af536e4d6c0de9b8d4ef` |
+| assets/pilot-head.js | `e9e60832642e2785a6e9110b8f8768b21a5106fcd4181ac433b48d76054dee68` |
+| assets/pilots.js | `507d2364924360edfa555ccebb494cff61ce6b9254ec03a889809c8ea642e047` |
 | assets/desert-characters.js | `dc1fec503cab878e65022b21fe5295660c8ce442cf6caad2955fca157ff217f6` |
 | assets/stage2-fixes.css | `f6ab412f0d82cb5cdb06b62010433f46f9f9dc1d94ee67c7a332edab439e38a6` |
 | art/ash-return.webp | `22ca69fdd1aa5f5bc4fcb857afc7cba1803b96ecf2488cd3d68352a1fa3cd0f5` |
