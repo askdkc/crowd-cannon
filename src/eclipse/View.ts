@@ -4,6 +4,7 @@ import { selectedPilot } from '../render/Pilot';
 import { bossZ, playerZ, flightTicks, laneX, spacing, type EclipseBattle } from './Battle';
 import { fighter, heroX, heroZ } from './Squad';
 import { empress, amber, cyan } from './Empress';
+import { eruptionTime } from './Rebirth';
 import { observatory } from './Observatory';
 
 function spell(scene: T.Scene) {
@@ -63,8 +64,9 @@ function spell(scene: T.Scene) {
     const z = T.MathUtils.lerp(bossZ, playerZ, progress);
     const front = attack?.move === 'front';
     waves.visible = front;
-    rain.visible = target.visible = attack?.move === 'back';
-    secondRow.visible = rain.visible && game.form === 2;
+    rain.visible = attack?.move === 'back';
+    target.visible = rain.visible && game.form !== 3;
+    secondRow.visible = rain.visible && game.form >= 2;
     target.scale.x = scale;
     rain.position.set(0, 7.4 * (1 - progress * progress), playerZ - 1.1);
     rain.scale.set(scale, fade, 1);
@@ -72,17 +74,20 @@ function spell(scene: T.Scene) {
     secondRow.scale.copy(rain.scale);
     waves.position.z = z;
     waves.scale.set(scale, 0.93 * fade, 1);
-    spikes.visible = game.form === 2;
+    spikes.visible = game.form >= 2;
     arc.color.setHex(front ? cyan : amber);
     veil.color.copy(arc.color);
     arc.opacity = 0.94 * fade;
     veil.opacity = 0.26 * fade;
-    edges[1].visible = game.form === 2;
+    edges[1].visible = game.form >= 2;
     for (const [i, { group, plane, bar }] of bands.entries()) {
       group.visible = attack?.safe !== undefined;
       group.scale.x = scale;
       bar.position.set(laneX(i), 0.13, z);
       const safe = attack?.safe === i;
+      plane.visible = game.form !== 3;
+      bar.scale.y = game.form === 3 ? 5 : 1;
+      bar.material.color.setHex(game.form === 3 ? 0xff2862 : 0xffe79e);
       plane.material.color.setHex(safe ? 0xffd455 : 0xff1746);
       plane.material.opacity = (safe ? 0.26 : 0.57) * fade;
       bar.visible = !safe;
@@ -90,7 +95,7 @@ function spell(scene: T.Scene) {
   };
 }
 
-export function createView(canvas: HTMLCanvasElement, low: boolean, reduced: boolean) {
+export function createView(canvas: HTMLCanvasElement, low: boolean, reduced: boolean, final: boolean) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: !low });
   renderer.setPixelRatio(Math.min(devicePixelRatio, low ? 1 : 1.75));
   const scene = new T.Scene(),
@@ -102,8 +107,8 @@ export function createView(canvas: HTMLCanvasElement, low: boolean, reduced: boo
   rim.position.set(4, 7, -10);
   scene.add(sun, rim, new T.HemisphereLight(0xffefff, 0xa38bff, 1.75));
   const map = glowTexture(),
-    world = observatory(scene, map),
-    queen = empress(map),
+    world = observatory(scene, map, final),
+    queen = empress(map, final),
     magic = spell(scene);
   const lead = selectedPilot();
   const party = [fighter(lead, 0, map), fighter(lead === 'mica' ? 'rook' : 'mica', 1, map)];
@@ -128,20 +133,34 @@ export function createView(canvas: HTMLCanvasElement, low: boolean, reduced: boo
   let width = 0,
     height = 0,
     menu = false,
+    cinematic = false,
     t = 0,
     scale = 1;
-  function resize(home: boolean) {
+  function resize(home: boolean, intro?: number) {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
-    if (!w || !h || (width === w && height === h && menu === home)) return;
+    if (!w || !h || (width === w && height === h && menu === home && !cinematic && intro === undefined))
+      return;
+    if (width !== w || height !== h) renderer.setSize(w, h, false);
     width = w;
     height = h;
     menu = home;
-    renderer.setSize(w, h, false);
+    cinematic = intro !== undefined;
     const a = w / h;
     camera.clearViewOffset();
     camera.aspect = a;
-    if (home) {
+    if (intro !== undefined) {
+      const approach = reduced
+        ? 0
+        : T.MathUtils.smoothstep(intro, 0, eruptionTime) - T.MathUtils.smoothstep(intro, eruptionTime, 3.9);
+      camera.fov = 40;
+      camera.position.set(
+        0,
+        4.65 + 1.4 * approach,
+        bossZ + Math.max(16.9 - 7.8 * approach, (13.6 - 6.7 * approach) / a),
+      );
+      camera.rotation.x = 0;
+    } else if (home) {
       const portrait = a < 0.92;
       camera.fov = 40;
       camera.position.set(
@@ -154,24 +173,25 @@ export function createView(canvas: HTMLCanvasElement, low: boolean, reduced: boo
     } else {
       const narrow = T.MathUtils.clamp((0.92 - a) / 0.52, 0, 1);
       camera.position.set(0, 7.95 + 1.45 * narrow, 17.5 + 1.35 * narrow);
-      camera.rotation.x = -0.288 - 0.067 * narrow;
-      camera.fov = 42 + 6 * narrow;
+      // Frame the higher wing tips while leaving room for a backward roll.
+      camera.rotation.x = (final ? -0.276 : -0.288) - 0.067 * narrow;
+      camera.fov = (final ? 45.5 : 42) + 6 * narrow;
       scale = Math.min(1, a * 1.29);
       world.bridge.scale.x = scale;
     }
     camera.updateProjectionMatrix();
   }
-  return (game: EclipseBattle, home: boolean, dt: number, ending: number) => {
-    resize(home);
+  return (game: EclipseBattle, home: boolean, dt: number, ending: number, intro?: number) => {
+    resize(home, intro);
     if (!reduced) t += dt;
-    world.animate(t, reduced ? 0 : dt, game.form === 2);
-    queen.animate(game, t, reduced);
+    world.animate(t, reduced ? 0 : dt, game.form >= 2);
+    queen.animate(game, t, reduced, home ? 0 : intro);
     queen.root.rotation.y = home ? -0.19 + 0.055 * Math.sin(t) : 0;
     const won = game.result === 'won';
     queen.root.scale.setScalar(won ? 1 - T.MathUtils.smoothstep(ending, 0.09, 0.55) : 1);
     for (const hero of party) {
-      hero.group.visible = !home;
-      if (!home) hero.animate(game, t, scale, reduced);
+      hero.group.visible = !home && !cinematic;
+      if (hero.group.visible) hero.animate(game, t, scale, reduced);
     }
     magic(game, scale);
     for (const [i, mesh] of tracers.entries()) {
@@ -191,8 +211,19 @@ export function createView(canvas: HTMLCanvasElement, low: boolean, reduced: boo
       mesh.lookAt(0, 4.39, bossZ + 1);
       mesh.material.color.setHex(shot.hero ? 0xffc846 : cyan);
     }
-    const age = won ? ending : game.transform ? (90 - game.transform) / 60 : -1;
+    const eruption = intro !== undefined && intro >= eruptionTime && intro < eruptionTime + 1.5;
+    const age = eruption
+      ? intro - eruptionTime
+      : won
+        ? ending
+        : game.transform
+          ? (90 - game.transform) / 60
+          : -1;
     burst.visible = age >= 0;
+    if (final) {
+      burst.material.color.setHex(eruption ? 0xff397d : 0xffcd78);
+      hit.material.color.setHex(eruption ? 0xdb2074 : 0xffb52e);
+    }
     if (burst.visible) {
       for (let i = 0; i < burst.count; i++) {
         const angle = i * 2.4,

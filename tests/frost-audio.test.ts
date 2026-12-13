@@ -3,7 +3,7 @@ import { Audio } from '../src/audio/Audio';
 
 afterEach(() => vi.unstubAllGlobals());
 
-it('pairs every threatened lane with its own pitch and stereo position', () => {
+function captureTones() {
   const tones: number[] = [];
   const pans: number[] = [];
   class Context {
@@ -44,6 +44,18 @@ it('pairs every threatened lane with its own pitch and stereo position', () => {
   vi.stubGlobal('fetch', async () => new Response(null, { status: 404 }));
   const audio = new Audio();
   audio.unlock();
+  return { audio, tones, pans };
+}
+
+it('plays a centered dissonant pulse during a Stage 5 hold', () => {
+  const { audio, tones, pans } = captureTones();
+  audio.eclipseDelay();
+  expect(tones).toEqual([147, 156, 622]);
+  expect(pans).toEqual([]);
+});
+
+it('pairs every threatened lane with its own pitch and stereo position', () => {
+  const { audio, tones, pans } = captureTones();
   audio.frostWarning([0, 1]);
   expect(tones).toEqual([392, 784, 587.33, 1174.66]);
   expect(pans).toEqual([-0.86, -0.86]);

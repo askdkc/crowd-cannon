@@ -3,15 +3,16 @@ import { Sculpture, glow } from '../frost/Art';
 import { createRng } from '../game/rng';
 import { bossZ, spacing } from './Battle';
 
-function twilight() {
+function twilight(final: boolean) {
   const canvas = document.createElement('canvas');
   canvas.width = 2048;
   canvas.height = 1280;
   const c = canvas.getContext('2d')!;
   const bg = c.createLinearGradient(0, 0, 0, 1280);
-  ['#1a123f', '#653369', '#da5577', '#ffa658', '#ffc082', '#673973', '#23153c'].forEach((color, i) =>
-    bg.addColorStop([0, 0.19, 0.32, 0.41, 0.47, 0.67, 1][i], color),
-  );
+  const sky = final
+    ? ['#08021e', '#240d4d', '#741057', '#eb2750', '#ff645d', '#482350', '#180d30']
+    : ['#1a123f', '#653369', '#da5577', '#ffa658', '#ffc082', '#673973', '#23153c'];
+  sky.forEach((color, i) => bg.addColorStop([0, 0.19, 0.32, 0.41, 0.47, 0.67, 1][i], color));
   c.fillStyle = bg;
   c.fillRect(0, 0, 2048, 1280);
   const rng = createRng(428),
@@ -26,6 +27,7 @@ function twilight() {
       c.fillRect(x, y - 5, 1, 11);
     }
   }
+  if (final) c.globalAlpha = 0.27;
   for (let j = 0; j < 6; j++) {
     c.fillStyle = ['#fc938697', '#ffcf978a', '#8f477f77', '#713267aa', '#4d245da8', '#361f52'][j];
     for (let i = 0; i < 75; i++) {
@@ -50,8 +52,8 @@ function twilight() {
   return texture;
 }
 
-export function observatory(scene: T.Scene, map: T.Texture) {
-  scene.background = twilight();
+export function observatory(scene: T.Scene, map: T.Texture, final: boolean) {
+  scene.background = twilight(final);
   const gold = 0xf6b45b,
     stone = 0x332546,
     shade = 0x21172f,
@@ -147,6 +149,11 @@ export function observatory(scene: T.Scene, map: T.Texture) {
     if (long) halo.gem(light, r * Math.sin(a), r * Math.cos(a), 0.03, 0.25, 0.074, 0.042, -a, true);
   }
   const dial = halo.finish();
+  if (final) {
+    dial.traverse((mesh) => {
+      if (mesh instanceof T.Mesh) mesh.material.color.setHex(0xff3981);
+    });
+  }
   sun.add(dial);
   sun.position.set(0, 5.42, bossZ - 3.55);
   scene.add(sun);
@@ -168,7 +175,7 @@ export function observatory(scene: T.Scene, map: T.Texture) {
     bridge,
     animate(t: number, dt: number, second: boolean) {
       dial.rotation.z = t * 0.053;
-      disk.material.color.setHex(second ? 0x741034 : 0x33132f);
+      disk.material.color.setHex(final ? 0x1a062f : second ? 0x741034 : 0x33132f);
       for (let i = 1; i < points.length; i += 3)
         points[i] = ((points[i] + dt * (0.6 + (i % 5) * 0.24) + 3) % 15) - 3;
       stars.attributes.position.needsUpdate = true;

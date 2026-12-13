@@ -1,14 +1,17 @@
 import { Audio } from '../audio/Audio';
 import { installIcons } from '../ui/Icons';
 import { EclipseBattle, maxHealth, swipe, type Move } from './Battle';
+import { eruptionTime, introDuration } from './Rebirth';
 import { createView } from './View';
 
 const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = get<HTMLCanvasElement>('field'),
   panel = get<HTMLDialogElement>('panel'),
-  film = get<HTMLVideoElement>('intro'),
+  film = document.querySelector<HTMLVideoElement>('#intro'),
   deploy = get<HTMLButtonElement>('deploy'),
   bar = get<HTMLProgressElement>('health');
+const final = document.body.classList.contains('rebirth');
+const newBattle = () => new EclipseBattle(Math.random, final ? 5 : 4);
 const audio = new Audio(true);
 const ja = navigator.language.startsWith('ja');
 const tr = (en: string, jp: string) => (ja ? jp : en);
@@ -24,7 +27,7 @@ let low = false,
   reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const prefs = 'mob-rush.preferences';
 function sound() {
-  film.muted = audio.muted;
+  if (film) film.muted = audio.muted;
   get('sound').querySelector('span')!.textContent = audio.muted
     ? tr('Sound off', '音声オフ')
     : tr('Sound on', '音声オン');
@@ -42,7 +45,7 @@ try {
 } catch {
   /* Optional local preferences. */
 }
-film.volume = 0.52;
+if (film) film.volume = 0.52;
 sound();
 get('sound').onclick = () => {
   audio.unlock();
@@ -58,9 +61,10 @@ get('sound').onclick = () => {
   }
 };
 
-let game = new EclipseBattle(),
+let game = newBattle(),
   render: ReturnType<typeof createView>;
 let mode: 'home' | 'film' | 'battle' | 'error' = 'home';
+let introTime = 0;
 let last = 0,
   acc = 0,
   ending = 0;
@@ -88,12 +92,14 @@ function write(id: string, text: string) {
 function hud() {
   bar.max = maxHealth;
   bar.value = game.hp;
-  write('chapter', 'STAGE 04  ·  ' + (game.form === 1 ? 'PHASE I' : 'PHASE II'));
+  if (!final) write('chapter', 'STAGE 04  ·  ' + (game.form === 1 ? 'PHASE I' : 'PHASE II'));
   write('lives', '♥'.repeat(game.lives));
   write('power', tr('Dodges ', '回避 ') + game.dodges);
   const a = game.attack,
     prev = game.lastStrike;
   const age = game.elapsed - (prev?.time ?? -100);
+  document.body.classList.toggle('hurt', !reduced && age < 14 && !prev?.dodged);
+  if (final) return;
   const count = a && a.count > 1 ? a.index + '/' + a.count + '　' : '';
   let hint = tr('Watch her hands', '手の動きに注目'),
     move = '';
@@ -110,18 +116,17 @@ function hud() {
   const tag = get('hint');
   if (move) tag.dataset.move = move;
   else delete tag.dataset.move;
-  document.body.classList.toggle('hurt', !reduced && age < 14 && !prev?.dodged);
 }
 function start() {
   panel.close();
   resetClock();
-  film.pause();
+  film?.pause();
   get('cinema').hidden = true;
   document.body.classList.remove('showing');
   document.body.classList.add('play');
   get('hud').hidden = get('pause').hidden = false;
   mode = 'battle';
-  game = new EclipseBattle();
+  game = newBattle();
   ending = 0;
   audio.resetMusic();
   music();
@@ -132,6 +137,10 @@ function endFilm() {
   if (mode === 'film' && !panel.open) start();
 }
 function playFilm() {
+  if (!film) {
+    if (!introTime) audio.eclipseRebirth();
+    return;
+  }
   if (film.error || film.ended) return endFilm();
   void film.play().catch(() => {
     if (!panel.open) endFilm();
@@ -139,6 +148,7 @@ function playFilm() {
 }
 deploy.onclick = () => {
   audio.unlock();
+  resetClock();
   mode = 'film';
   get('home').hidden = true;
   get('cinema').hidden = get('pause').hidden = false;
@@ -146,11 +156,13 @@ deploy.onclick = () => {
   get('skip').focus({ preventScroll: true });
   playFilm();
 };
-film.onended = film.onerror = get('skip').onclick = endFilm;
+if (film) film.onended = film.onerror = endFilm;
+get('skip').onclick = endFilm;
 function dialog() {
   resetClock();
-  film.pause();
+  film?.pause();
   audio.setMusic(null);
+  if (final) audio.stopEffects();
   const failed = mode === 'error',
     won = game.result === 'won';
   write(
@@ -158,7 +170,9 @@ function dialog() {
     failed
       ? tr('Graphics unavailable', '描画できません')
       : won
-        ? tr('Eclipse broken', '女王を撃破！')
+        ? final
+          ? tr('Dawn returns', '黒蝕の終焉')
+          : tr('Eclipse broken', '女王を撃破！')
         : game.result
           ? tr('Squad down', '部隊全滅')
           : tr('Paused', '一時停止'),
@@ -168,21 +182,27 @@ function dialog() {
     failed
       ? tr('Check WebGL 2 and reload.', 'WebGL 2 の設定を確認して再読み込みしてください。')
       : won
-        ? tr('Mica and Rook reclaim the observatory.', 'ミカとルークは天文台を奪還した。') +
+        ? (final
+            ? tr('Sunlight returns to the observatory.', '天文台に、朝の光が戻った。')
+            : tr('Selene falls. The eclipse lingers.', 'セレーネは倒れた。だが、日蝕はまだ終わらない。')) +
           '\n' +
           (game.elapsed / 60).toFixed(1) +
           ' s  ·  ♥ ' +
           game.lives +
           '  ·  ' +
           get('power').textContent
-        : tr(
-            'Roll up on the high chime, down on the low one. Follow the side arrows to the gold lane.',
-            '高い音で上にスワイプして前ロリ。低い音で下にスワイプして後ろロリ。左右の矢印が出たら金のレーンへ。',
-          ),
+        : final
+          ? ''
+          : tr(
+              'Roll up on the high chime, down on the low one. Follow the side arrows to the gold lane.',
+              '高い音で上にスワイプして前ロリ。低い音で下にスワイプして後ろロリ。左右の矢印が出たら金のレーンへ。',
+            ),
   );
+  get('detail').hidden = final && !won && !failed;
+  if (!final) get('next-rebirth').hidden = !won || failed;
   get('resume').hidden = failed || !!game.result;
   get('retry').hidden = mode === 'film' || failed;
-  get('retry').classList.toggle('primary', !!game.result);
+  get('retry').classList.toggle('primary', !!game.result && (final || !won));
   get('guide').hidden = mode === 'film';
   if (failed) write('guide', tr('Reload', '再読み込み'));
   if (!panel.open) panel.showModal();
@@ -198,7 +218,7 @@ function resume() {
   if (mode === 'film') return playFilm();
   audio.unlock();
   music();
-  if (game.released && game.attack) audio.eclipseCue(game.attack.move);
+  if (!final && game.released && game.attack) audio.eclipseCue(game.attack.move);
 }
 get('pause').onclick = pause;
 get('resume').onclick = resume;
@@ -259,6 +279,9 @@ function tick() {
   game.step();
   for (const e of game.events) {
     switch (e) {
+      case 'delay':
+        audio.eclipseDelay();
+        break;
       case 'cue':
         audio.eclipseCue(game.attack!.move);
         break;
@@ -301,7 +324,19 @@ function frame(now: number) {
     }
     hud();
   }
-  if (mode !== 'film' && !panel.open) {
+  if (mode === 'film' && final && !panel.open) {
+    const previous = introTime;
+    introTime += dt;
+    if (previous < eruptionTime && introTime >= eruptionTime) {
+      audio.wallBreak();
+      audio.eclipseRebirth();
+    }
+    get('reveal').style.opacity = String(
+      Math.max(0, Math.min(1, (introTime - 3) * 2, (introDuration - introTime) * 2)),
+    );
+    render(game, false, dt, 0, introTime);
+    if (introTime >= introDuration) endFilm();
+  } else if (mode !== 'film' && !panel.open) {
     if (game.result) {
       ending += dt;
       if (ending > (game.result === 'won' ? 1.7 : 0.55)) dialog();
@@ -317,7 +352,7 @@ function failure(error: unknown) {
 }
 canvas.addEventListener('webglcontextlost', failure);
 try {
-  render = createView(canvas, low, reduced);
+  render = createView(canvas, low, reduced, final);
   deploy.disabled = false;
   deploy.querySelector('span')!.textContent = tr('Deploy squad', '出撃する');
   requestAnimationFrame(frame);

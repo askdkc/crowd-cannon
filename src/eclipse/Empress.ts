@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { Sculpture, glow } from '../frost/Art';
+import { rebirth } from './Rebirth';
 import type { EclipseBattle } from './Battle';
 
 const gold = 0xffbb50,
@@ -12,7 +13,7 @@ export const cyan = 0x45fff2,
 const sides = [-1, 1];
 
 // Paint the eyes on the curved face so they follow the head in profile.
-function face() {
+function portrait(fallen = false) {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 512;
@@ -56,8 +57,28 @@ function face() {
   ctx.fillStyle = '#b2254a';
   ctx.fill(new Path2D('M-28 82 Q-6 85 0 81 Q9 85 28 79 Q0 102 -28 82'));
   oval('#ffaf9d', 0, 89, 9, 2);
+  if (fallen) {
+    ctx.fillStyle = '#57266270';
+    ctx.fillRect(-256, -256, 1024, 512);
+    for (const s of sides) {
+      ctx.save();
+      ctx.scale(s, 1);
+      ctx.fillStyle = '#1a061e';
+      ctx.fill(new Path2D('M13 5 Q65 -10 141 -42 L106 7 L85 60 L81 29 Q45 43 13 5'));
+      ctx.fillStyle = '#ff1252';
+      ctx.fill(new Path2D('M21 9 Q66 7 109 -13 Q73 52 21 9'));
+      oval('#fff9a6', 66, 12, 5, 11);
+      ctx.restore();
+    }
+    ctx.fillStyle = '#49052b';
+    ctx.fill(new Path2D('M-39 73 Q0 93 39 73 Q0 114 -39 73'));
+  }
   const map = new T.CanvasTexture(canvas);
   map.colorSpace = T.SRGBColorSpace;
+  return map;
+}
+
+function face(map: T.Texture) {
   const geo = new T.SphereGeometry(1, 64, 40);
   const p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) {
@@ -138,7 +159,6 @@ function crown() {
   head.gem(ruby, 0, 0.92, 0.9, 0.15, 0.5, 0.08, 0, true);
   head.gem(gold, 0, 0.35, 0.85, 0.1, 0.21, 0.09);
   const group = head.finish();
-  group.add(face());
   group.position.y = 6.65;
   return group;
 }
@@ -271,10 +291,14 @@ function wings() {
   return group;
 }
 
-export function empress(map: T.Texture) {
+export function empress(map: T.Texture, final: boolean) {
   const root = new T.Group(),
     head = crown(),
     plume = wings();
+  const original = portrait();
+  const fallen = final ? portrait(true) : null;
+  const faceMesh = face(original);
+  head.add(faceMesh);
   root.add(gown(), head, plume);
   const white = new T.Color(0xffffff);
   const arms = sides.map((s) => {
@@ -293,36 +317,54 @@ export function empress(map: T.Texture) {
     root.add(joint);
     return { s, joint, orb, stone, flare };
   });
+  const transform = final ? rebirth(root, head, map) : undefined;
   return {
     root,
-    animate(game: EclipseBattle, t: number, reduced: boolean) {
+    animate(game: EclipseBattle, t: number, reduced: boolean, intro?: number) {
+      const dark = transform?.(t, intro, reduced);
+      if (dark) faceMesh.material.map = dark.change > 0.5 ? fallen : original;
       const attack = game.attack;
       const charge = attack
-        ? T.MathUtils.smoothstep(attack.windup + attack.travel - attack.remaining, 0, 14)
+        ? T.MathUtils.smoothstep(
+            attack.windup + attack.travel - attack.remaining,
+            0,
+            final ? Math.min(14, attack.windup - 1) : 14,
+          )
         : 0;
       const cast = attack ? T.MathUtils.smoothstep(attack.travel - attack.remaining, 0, 14) : 0;
       const reach = charge * (1 - cast);
       const flash =
-        game.released && attack && !reduced
+        game.released && attack && !reduced && !final
           ? 1 - T.MathUtils.smoothstep(attack.travel - attack.remaining, 0, 13)
           : 0;
-      const spread = game.form === 2 ? T.MathUtils.smoothstep(90 - game.transform, 0, reduced ? 1 : 69) : 0;
+      const spread = dark
+        ? 1 - dark.change
+        : game.form === 2
+          ? T.MathUtils.smoothstep(90 - game.transform, 0, reduced ? 1 : 69)
+          : 0;
       plume.visible = spread > 0;
       plume.scale.set(spread, spread * (1 + 0.046 * Math.sin(t * 3)), 1);
-      root.position.y = 0.19 + 0.11 * Math.sin(t * 2.2) + spread * 0.25;
-      head.rotation.set(0.09 + reach * 0.13, 0.08 * Math.sin(t * 1.42), 0.055 * Math.cos(t * 2.3));
+      root.position.y = 0.19 + 0.11 * Math.sin(t * 2.2) + (spread + (dark?.spread ?? 0)) * 0.25;
+      head.rotation.set(
+        0.09 + reach * 0.13 + (dark?.veil ?? 0) * 0.51,
+        0.08 * Math.sin(t * 1.42),
+        0.055 * Math.cos(t * 2.3),
+      );
       for (const { s, joint, orb, stone, flare } of arms) {
         const vertical = attack?.move === 'front' ? 1 : attack?.move === 'back' ? -1 : 0;
         const active = !!attack && (vertical !== 0 || (attack.move === 'left' ? -1 : 1) === s);
         joint.rotation.z =
-          s * (0.05 * Math.sin(t * 2.2 + s) + (active ? (vertical || 1) * reach * 0.34 - 0.22 * cast : 0));
+          s *
+          (0.05 * Math.sin(t * 2.2 + s) -
+            (dark?.veil ?? 0) * 0.63 +
+            (active ? (vertical || 1) * reach * 0.34 - 0.22 * cast : 0));
         joint.rotation.x = active ? -0.32 * cast : 0;
-        const color = active ? (vertical > 0 ? cyan : vertical < 0 ? amber : pearl) : ruby;
+        const color = final ? ruby : active ? (vertical > 0 ? cyan : vertical < 0 ? amber : pearl) : ruby;
         stone.material.color.setHex(color).lerp(white, active ? flash : 0);
         flare.material.color.setHex(color);
         flare.scale.setScalar(2.7 + (active ? flash * 4 : 0));
         orb.rotation.z = t * 0.83 * s;
-        orb.scale.setScalar(active ? 1 + reach * 0.34 + cast * 0.5 : 0.78);
+        orb.scale.setScalar(active && !final ? 1 + reach * 0.34 + cast * 0.5 : 0.78);
       }
     },
   };

@@ -16,6 +16,7 @@ const copy: Record<string, string> = {
   'Ash Return': '灰砂の帰還',
   'Frost Crown': '氷の王冠',
   'Eclipse Waltz': '日蝕の輪舞',
+  'Dark Rebirth': '黒蝕の再臨',
   'Mission control': '作戦本部',
   'Squad leader · All stages': '全ステージ共通の隊長',
   'Field guide': '隊員名鑑',

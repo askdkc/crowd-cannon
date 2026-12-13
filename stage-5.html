@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#130920" />
+    <title>Crowd Cannon — Stage 5 · Dark Rebirth</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/eclipse/rebirth.css" />
+  </head>
+  <body class="rebirth">
+    <canvas id="field" aria-label="Dark Rebirth" tabindex="0"></canvas>
+    <header>
+      <a href="./" class="wordmark"><i></i>CROWD CANNON</a>
+      <button id="sound"><i data-icon="volume"></i><span></span></button>
+      <button id="pause" data-ja="一時停止" aria-label="Pause" hidden><i data-icon="pause"></i></button>
+    </header>
+    <main id="home">
+      <div class="mission">STAGE 05 <b></b> THE OBSERVATORY</div>
+      <h1>DARK<br /><em>REBIRTH</em></h1>
+      <p data-ja="倒れたはずのセレーネが、再び目を開く。天文台に、二度目の日蝕が訪れた。">
+        Selene opens her eyes. Above the observatory, a second eclipse begins.
+      </p>
+      <button class="primary" id="deploy" disabled>
+        <i data-icon="play"></i><span data-ja="準備中…">Loading…</span>
+      </button>
+    </main>
+    <section id="cinema" hidden>
+      <div id="reveal">
+        <span data-ja="悪の化身">Evil Incarnate</span>
+        <strong data-ja="セレーネ">Selene</strong>
+      </div>
+      <button id="skip" data-ja="スキップ  ▸▸">Skip ▸▸</button>
+    </section>
+    <section id="hud" hidden>
+      <div id="status">
+        <small id="chapter">STAGE 05</small>
+        <strong id="objective" data-ja="悪の化身 セレーネ">Selene, Evil Incarnate</strong>
+        <progress id="health" aria-labelledby="objective"></progress>
+      </div>
+      <div id="stats"><span id="lives"></span><span id="power"></span></div>
+    </section>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="mission">STAGE 05 <b></b> DARK REBIRTH</div>
+      <h2 id="panel-title"></h2>
+      <p id="detail"></p>
+      <button class="primary" id="resume" data-ja="続ける">Resume</button>
+      <button id="retry" data-ja="再挑戦">Retry</button>
+      <button id="guide" data-ja="ステージ冒頭へ">Stage opening</button>
+      <a href="./" data-ja="タイトルへ">Title screen</a>
+    </dialog>
+    <script type="module" src="/src/eclipse/main.ts"></script>
+  </body>
+</html>

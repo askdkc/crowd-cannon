@@ -40,9 +40,13 @@ export class Audio {
 
   resetMusic(): void {
     this.music?.reset();
+    this.stopEffects();
+    this.lastShot = 0;
+  }
+
+  stopEffects(): void {
     for (const voice of this.effects) voice.stop();
     this.effects.clear();
-    this.lastShot = 0;
   }
 
   setMuted(muted: boolean): void {
@@ -93,6 +97,20 @@ export class Audio {
       this.blip(note, .29, 'triangle', .36, 0, i * .074);
       this.blip(note * 2, .12, 'sine', .09, 0, i * .074);
     });
+  }
+
+  eclipseDelay(): void {
+    // A dissonant, centered pulse. No pitch or stereo mapping to the next move.
+    this.blip(147, 0.2, 'triangle', 0.39);
+    this.blip(156, 0.19, 'triangle', 0.31);
+    this.blip(622, 0.1, 'sine', 0.17);
+  }
+
+  eclipseRebirth(): void {
+    for (const note of [73.42, 110, 155.56, 220]) {
+      this.blip(note, 3, 'triangle', 0.26);
+      this.blip(note * 1.016, 2.6, 'sine', 0.17);
+    }
   }
 
   eclipseRoll(): void {

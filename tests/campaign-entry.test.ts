@@ -36,3 +36,12 @@ it('links Stage 4 from the picker and the Frost Crown victory screen', () => {
   expect(page('stage-4.html')).toContain('src="./movies/eclipse.mp4"');
   expect(page('vite.config.ts')).toContain('stage-4.html');
 });
+
+it('links Stage 5 from the picker and Stage 4 victory, without a dodge tutorial', () => {
+  for (const name of ['index.html', 'stage-4.html'])
+    expect(page(name)).toContain('href="./stage-5.html"');
+  expect(page('vite.config.ts')).toContain('stage-5.html');
+  const final = page('stage-5.html');
+  expect(final).toContain('id="cinema"');
+  expect(final).not.toMatch(/id="hint"|class="moves"|<kbd>|スワイプ|金のレーン|chime/);
+});

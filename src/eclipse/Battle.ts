@@ -22,19 +22,20 @@ export type Attack = {
   move: Move;
   safe?: number;
   windup: number;
+  delayTicks?: number;
   travel: number;
   remaining: number;
   index: number;
   count: number;
 };
 export type Shot = { hero: number; x: number; age: number };
-type Event = 'shot' | 'hit' | 'roll' | 'cue' | 'dodge' | 'hurt' | 'transform' | 'won' | 'lost';
+type Event = 'shot' | 'hit' | 'roll' | 'delay' | 'cue' | 'dodge' | 'hurt' | 'transform' | 'won' | 'lost';
 
 export class EclipseBattle {
   hp = maxHealth;
   lives = maxLives;
   elapsed = 0;
-  form = 1;
+  form: 1 | 2 | 3;
   transform = 0;
   dodges = 0;
   x = 0;
@@ -45,10 +46,16 @@ export class EclipseBattle {
   result: 'won' | 'lost' | null = null;
   shots: Shot[] = [];
   events: Event[] = [];
+  private held = 0;
   private rest = 40;
   private chain = 0;
   private count = 1;
-  constructor(private random = Math.random) {}
+  constructor(
+    private random = Math.random,
+    stage: 4 | 5 = 4,
+  ) {
+    this.form = stage === 5 ? 3 : 1;
+  }
 
   get released() {
     return !!this.attack && this.attack.remaining <= this.attack.travel;
@@ -64,20 +71,23 @@ export class EclipseBattle {
     return min + Math.floor(this.random() * (max - min + 1));
   }
   private prepare() {
-    const second = this.form === 2;
-    if (!this.chain) this.count = second ? this.between(2, 3) : 1;
+    const chained = this.form >= 2;
+    if (!this.chain) this.count = chained ? this.between(2, 3) : 1;
     // Draw each strike independently, including repeats within a chain.
     const choice = this.random();
     const current = laneAt(this.x);
     const safe = choice < 0.8 ? undefined : current === 1 ? this.between(0, 1) * 2 : 1;
     const move = safe === undefined ? (choice < 0.4 ? 'front' : 'back') : safe < current ? 'left' : 'right';
-    const windup = this.chain ? this.between(10, 32) : this.between(20, second ? 55 : 70);
-    const travel = second ? this.between(28, 32) : this.between(32, 36);
+    const windup = this.chain ? this.between(10, 32) : this.between(20, chained ? 55 : 70);
+    const travel = chained ? this.between(28, 32) : this.between(32, 36);
+    this.held = 0;
     this.attack = {
       move,
       safe,
       windup,
       travel,
+      // Never round the 1.88 s limit up past the last whole 60 Hz tick.
+      delayTicks: this.form === 3 && this.random() >= 0.5 ? this.between(9, Math.floor(1.88 * 60)) : 0,
       remaining: windup + travel,
       index: ++this.chain,
       count: this.count,
@@ -102,6 +112,17 @@ export class EclipseBattle {
     }
     if (this.chain === this.count) this.chain = 0;
     this.rest = this.chain ? this.between(5, 13) : this.between(23, 48);
+  }
+  private advanceAttack(attack: Attack) {
+    // Freeze only the cast at the end of the windup. Each strike draws its own hold.
+    if (attack.remaining === attack.travel + 1 && this.held < (attack.delayTicks ?? 0)) {
+      if (this.held % 12 === 0) this.events.push('delay');
+      this.held++;
+      return;
+    }
+    attack.remaining--;
+    if (attack.remaining === attack.travel && this.form !== 3) this.events.push('cue');
+    if (!attack.remaining) this.strike(attack);
   }
   private shoot() {
     if (!this.roll && this.elapsed % 5 === 0) {
@@ -142,7 +163,6 @@ export class EclipseBattle {
     }
     if (!this.attack) {
       if (--this.rest <= 0) this.prepare();
-    } else if (--this.attack.remaining === this.attack.travel) this.events.push('cue');
-    else if (!this.attack.remaining) this.strike(this.attack);
+    } else this.advanceAttack(this.attack);
   }
 }
